@@ -1,11 +1,20 @@
 {
-  "generatedAt": "2026-12-10T23:35:19.294Z",
+  "generatedAt": "2026-12-10T23:42:35.291Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.69",
+      "name": "FORTIXAM v8.5.69",
+      "publishedAt": "2026-12-10T23:42:34.000Z",
+      "notes": [
+        "fix(ci): espejos de Maven delante del central"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.69"
+    },
+    {
       "version": "8.5.68",
       "name": "FORTIXAM v8.5.68",
-      "publishedAt": "2026-12-10T23:35:18.000Z",
+      "publishedAt": "2026-12-10T23:35:19.000Z",
       "notes": [
         "docs: plan diario — F12.1 v8.5.67",
         "docs: plan diario — abre la Fase 13 (widget, salud, CSV, fotos, volumen y control remoto)",
@@ -115,16 +124,6 @@
         "feat(ajustes): recordatorio diario de entreno con notificación local"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.58"
-    },
-    {
-      "version": "8.5.57",
-      "name": "FORTIXAM v8.5.57",
-      "publishedAt": "2026-10-30T08:16:33.000Z",
-      "notes": [
-        "docs: plan diario — F8.1 v8.5.56",
-        "feat(peso): tendencia de 7 días y objetivo con lo que falta"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.57"
     }
   ]
 }
