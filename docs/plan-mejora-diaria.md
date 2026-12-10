@@ -595,15 +595,25 @@ Estas tareas miran el artefacto, no el código fuente.
 > mantiene encendida durante el entreno (`useWakeLock`) y los recordatorios
 > diarios son la v8.5.58.
 
-- [ ] **F13.1** **La sesión de hoy, en la pantalla de inicio del móvil**: abrir
+- [x] **F13.1** **La sesión de hoy, en la pantalla de inicio del móvil**: abrir
   la app para saber qué toca es fricción innecesaria. Debe existir un widget de
   Android (AppWidget + Glance o RemoteViews) que muestre el nombre de la sesión
   de hoy, su duración y la racha, resuelto con `sesionDeHoy()` para que coincida
   con la home; en día de descanso lo dice, y sin plan invita a elegirlo. Al
   tocarlo abre `/workout/hoy`. Se actualiza al terminar un entreno, al cambiar
   de plan y cada medianoche.
-  *(Criterio: el widget existe, muestra lo mismo que la home y no miente con un
-  plan borrado.)*
+  *(v8.5.69 · `src/lib/home-widget.ts` resume la semana entera en un snapshot
+  usando la misma `sesionDeHoy()` que la home, así que el widget no puede
+  contradecirla; `HomeWidgetSync` lo empuja al nativo, que lo guarda en
+  SharedPreferences y pinta con `HomeWidgetProvider` (AppWidgetProvider +
+  RemoteViews, sin dependencias nuevas). A medianoche cambia de día con una
+  alarma, sin abrir la app. Estados de entreno, descanso, descanso opcional, sin
+  plan y HECHO HOY; el toque lanza `fortixam://workout/hoy`, que
+  `NotificationOpenHandler` resuelve. Se actualiza al terminar un entreno, al
+  cambiar de plan y cada medianoche. 18 pruebas nuevas (**682** en Vitest),
+  `assembleDebug` en verde y verificado en emulador Android 16: el snapshot
+  aparece en `shared_prefs/fortixam_home_widget.xml`, el widget se coloca y
+  pinta «Descanso opcional · Empuje · Tirón (recomendado)».)*
 
 - [ ] **F13.2** **Las calorías del entreno llegan a Health Connect**: hoy el
   gasto se calcula pero se queda dentro de la app. Debe escribirse una sesión de
