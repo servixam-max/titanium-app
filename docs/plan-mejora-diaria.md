@@ -585,9 +585,80 @@ Estas tareas miran el artefacto, no el código fuente.
   `design-system`, `contrast` y `weight-trend`: **78 pasan** —las dos de
   contraste de Estadísticas en oscuro necesitaron reintento, como ya pasaba—.)*
 
+## Fase 13 — Del móvil al día a día
+
+> Fase 12 cerró el plan anterior el 11 de noviembre y el cron se quedó dormido
+> 29 días porque el monitor no tenía nada nuevo que leer. Esta fase existe para
+> que la app deje de ser algo que abres y pase a ser algo que está: en la
+> pantalla de inicio, en la notificación, en tu reloj y en tu historial de salud.
+> Dos de las ideas originales ya estaban hechas y no se repiten: la pantalla se
+> mantiene encendida durante el entreno (`useWakeLock`) y los recordatorios
+> diarios son la v8.5.58.
+
+- [ ] **F13.1** **La sesión de hoy, en la pantalla de inicio del móvil**: abrir
+  la app para saber qué toca es fricción innecesaria. Debe existir un widget de
+  Android (AppWidget + Glance o RemoteViews) que muestre el nombre de la sesión
+  de hoy, su duración y la racha, resuelto con `sesionDeHoy()` para que coincida
+  con la home; en día de descanso lo dice, y sin plan invita a elegirlo. Al
+  tocarlo abre `/workout/hoy`. Se actualiza al terminar un entreno, al cambiar
+  de plan y cada medianoche.
+  *(Criterio: el widget existe, muestra lo mismo que la home y no miente con un
+  plan borrado.)*
+
+- [ ] **F13.2** **Las calorías del entreno llegan a Health Connect**: hoy el
+  gasto se calcula pero se queda dentro de la app. Debe escribirse una sesión de
+  ejercicio en Health Connect al terminar un entreno (tipo, inicio, fin y
+  calorías estimadas), pidiendo el permiso en ese momento y explicando en claro
+  si se deniega; sin permiso la app sigue funcionando igual. La escritura va
+  detrás de un interruptor en Ajustes, apagado por defecto.
+  *(Criterio: una sesión terminada aparece en Health Connect con datos
+  coherentes; desactivado no escribe nada; sin permiso no falla.)*
+
+- [ ] **F13.3** **El historial se puede abrir en una hoja de cálculo**: la copia
+  de seguridad es un JSON que no se puede leer en Excel. Debe poder exportarse
+  el historial a CSV —una fila por serie, con fecha, rutina, ejercicio, peso,
+  reps, RPE y volumen— respetando el filtro activo, con coma decimal española y
+  codificación que Excel abra sin romper acentos. Usa el mismo camino nativo de
+  `backup-save.ts` para guardarlo y compartirlo.
+  *(Criterio: el CSV se abre en Excel y en Numbers, los acentos salen bien y las
+  filas cuadran con lo que muestra el Historial.)*
+
+- [ ] **F13.4** **Fotos de progreso con comparador**: el peso dice una parte y
+  el espejo la otra. Debe poder adjuntarse una foto por fecha (cámara o galería),
+  guardada en el dispositivo, con una vista que ponga dos fechas lado a lado y
+  su diferencia de peso. Sin subida a servidor. La foto se comprime antes de
+  guardarla y se puede borrar desde la propia ficha.
+  *(Criterio: dos fotos de fechas distintas se ven a la vez, la app no pide
+  permiso de cámara hasta que se usa y borrar una foto libera el espacio.)*
+
+- [ ] **F13.5** **Un objetivo semanal de volumen, no solo diario**: ahora se ve
+  el volumen por sesión y por mes, pero no si la semana va como debía. Nueva
+  tarjeta en Estadísticas con el volumen efectivo de la semana en curso frente a
+  la media de las cuatro anteriores, con el mismo reparto por grupo muscular y
+  un aviso cuando la semana va por debajo del 60 % a falta de dos días. Reutiliza
+  `accumulateMuscleStats` para no duplicar el cálculo.
+  *(Criterio: las cifras coinciden con la comparativa mensual y el aviso no sale
+  los días de descanso ni en semanas sin historial.)*
+
+- [ ] **F13.6** **El entreno se controla sin sacar el móvil del bolsillo**: con
+  la pantalla bloqueada no hay forma de pasar de serie ni de saltar el descanso.
+  Debe añadirse una notificación persistente durante la sesión con acciones
+  (completar serie, saltar descanso, terminar) que funcione con el móvil
+  bloqueado, y controles por los botones de volumen cuando la app está en primer
+  plano. Se retira sola al terminar o abandonar el entreno.
+  *(Criterio: con la pantalla apagada se completa una serie y se salta el
+  descanso; la notificación desaparece al terminar; sin sesión activa no hay
+  notificación.)*
+
+---
+
 ## Prioridad
 
-Fase 0 → Fase 1 → Fase 2 → Fase 3 → Fase 4 → Fase 5 → Fase 6 → Fase 7 → Fase 8 → Fase 9 → Fase 10 → Fase 11 → Fase 12. Dentro de cada fase, de arriba abajo.
+Fase 0 → Fase 1 → Fase 2 → Fase 3 → Fase 4 → Fase 5 → Fase 6 → Fase 7 → Fase 8 → Fase 9 → Fase 10 → Fase 11 → Fase 12 → Fase 13. Dentro de cada fase, de arriba abajo.
+
+**Fase activa: 13.** Las fases 0 a 12 están cerradas (45 tareas, última v8.5.67).
+Si al terminar la 13 no hay fase siguiente, el cron debe avisar en vez de
+quedarse dormido: ver la nota de mantenimiento del monitor.
 Si una tarea resulta inviable o demasiado grande, se divide en una tarea nueva
 justo debajo y se documenta el motivo.
 
