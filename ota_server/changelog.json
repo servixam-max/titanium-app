@@ -1,7 +1,18 @@
 {
-  "generatedAt": "2026-11-11T08:15:42.951Z",
+  "generatedAt": "2026-12-10T23:35:19.294Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
+    {
+      "version": "8.5.68",
+      "name": "FORTIXAM v8.5.68",
+      "publishedAt": "2026-12-10T23:35:18.000Z",
+      "notes": [
+        "docs: plan diario — F12.1 v8.5.67",
+        "docs: plan diario — abre la Fase 13 (widget, salud, CSV, fotos, volumen y control remoto)",
+        "feat(widget): la sesión de hoy en la pantalla de inicio"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.68"
+    },
     {
       "version": "8.5.67",
       "name": "FORTIXAM v8.5.67",
@@ -114,16 +125,6 @@
         "feat(peso): tendencia de 7 días y objetivo con lo que falta"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.57"
-    },
-    {
-      "version": "8.5.56",
-      "name": "FORTIXAM v8.5.56",
-      "publishedAt": "2026-10-29T08:04:37.000Z",
-      "notes": [
-        "docs: plan diario — F7.3c v8.5.55",
-        "feat(historial): filtrar por grupo muscular"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.56"
     }
   ]
 }
