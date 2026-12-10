@@ -4,4 +4,13 @@
     <string name="title_activity_main">FORTIXAM</string>
     <string name="package_name">com.servixam.titanium</string>
     <string name="custom_url_scheme">com.servixam.titanium</string>
+    <string name="widget_descripcion">Sesión de hoy, duración y racha de FORTIXAM</string>
+    <string name="widget_elige_plan">Elige tu plan</string>
+    <string name="widget_sin_plan_detalle">Abre FORTIXAM y elige tu plan semanal</string>
+    <string name="widget_hecho">HECHO HOY</string>
+    <string name="widget_racha_cero">Sin racha todavía</string>
+    <plurals name="widget_racha">
+        <item quantity="one">Racha %d día</item>
+        <item quantity="other">Racha %d días</item>
+    </plurals>
 </resources>

@@ -63,8 +63,13 @@ export function computeSessionTotals(session: WorkoutSession): SessionTotals {
   return { sets, reps, volume, durationSeconds };
 }
 
-/** Racha de días consecutivos entrenando (permite que hoy aún no cuente). */
-export function calculateStreak(sessions: WorkoutSession[]): number {
+/**
+ * Racha de días consecutivos entrenando (permite que hoy aún no cuente).
+ *
+ * `hoy` es opcional para que quien construye un snapshot con una fecha fija
+ * (el widget) calcule la racha con esa misma fecha y no con la del reloj.
+ */
+export function calculateStreak(sessions: WorkoutSession[], hoy: Date = new Date()): number {
   const completed = completedSessions(sessions);
   if (completed.length === 0) return 0;
 
@@ -72,7 +77,7 @@ export function calculateStreak(sessions: WorkoutSession[]): number {
     .map((d) => new Date(d))
     .sort((a, b) => b.getTime() - a.getTime());
 
-  const today = new Date();
+  const today = hoy;
   let streak = 0;
   const check = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 

@@ -42,6 +42,7 @@ import { calculateStreak, buildWeeklyStats, sameDay } from "@/lib/metrics";
 import { filterCatalog } from "@/lib/catalog-filter";
 import { sesionDeHoy, yaEntrenadoHoy } from "@/lib/weekly-plan";
 import { PLAN_SEMANAL_STORAGE_KEY, leerPlanSemanalId } from "@/lib/notification-route";
+import { EVENTO_PLAN_WIDGET } from "@/lib/home-widget";
 import { PLANES_SEMANALES } from "@/lib/weekly-plans";
 import WeeklyPlanPicker from "@/components/dashboard/WeeklyPlanPicker";
 
@@ -96,6 +97,13 @@ export default function Dashboard() {
       else localStorage.removeItem(PLAN_SEMANAL_STORAGE_KEY);
     } catch {
       /* modo privado: la elección dura la sesión, no es un error */
+    }
+    // Avisa al widget de inicio (F13.1): el plan no está en el store, así que
+    // un evento es la forma de que reciba el cambio al instante.
+    try {
+      window.dispatchEvent(new Event(EVENTO_PLAN_WIDGET));
+    } catch {
+      /* sin window (SSR) no hay widget que actualizar */
     }
   }, []);
 

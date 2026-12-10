@@ -6,6 +6,7 @@ import AuthModal from "@/components/auth/AuthModal";
 import AndroidBackButton from "@/components/system/AndroidBackButton";
 import TrainingReminderScheduler from "@/components/system/TrainingReminderScheduler";
 import NotificationOpenHandler from "@/components/system/NotificationOpenHandler";
+import HomeWidgetSync from "@/components/system/HomeWidgetSync";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -114,6 +115,7 @@ export default function RootLayout({
         <AndroidBackButton />
         <TrainingReminderScheduler />
         <NotificationOpenHandler />
+        <HomeWidgetSync />
         {children}
       </body>
     </html>
