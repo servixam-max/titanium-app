@@ -1,9 +1,17 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
+// Maven Central devuelve 429 (Too Many Requests) a los runners de GitHub con
+// frecuencia desde diciembre de 2026, y tumbaba el build de release sin que
+// hubiera nada mal en el código. Los espejos van DELANTE de mavenCentral():
+// Gradle prueba en orden y, si el espejo responde, nunca llega al central.
+// Si algún día los espejos desaparecen, mavenCentral() sigue ahí como respaldo.
+
 buildscript {
-    
     repositories {
         google()
+        maven { url = uri('https://maven.aliyun.com/repository/public') }
+        maven { url = uri('https://maven.aliyun.com/repository/google') }
+        maven { url = uri('https://maven.aliyun.com/repository/gradle-plugin') }
         mavenCentral()
     }
     dependencies {
@@ -20,6 +28,9 @@ apply from: "variables.gradle"
 allprojects {
     repositories {
         google()
+        maven { url = uri('https://maven.aliyun.com/repository/public') }
+        maven { url = uri('https://maven.aliyun.com/repository/google') }
+        maven { url = uri('https://maven.aliyun.com/repository/gradle-plugin') }
         mavenCentral()
     }
 }
