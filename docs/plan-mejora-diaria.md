@@ -615,7 +615,7 @@ Estas tareas miran el artefacto, no el código fuente.
   aparece en `shared_prefs/fortixam_home_widget.xml`, el widget se coloca y
   pinta «Descanso opcional · Empuje · Tirón (recomendado)».)*
 
-- [ ] **F13.2** **Las calorías del entreno llegan a Health Connect**: hoy el
+- [x] **F13.2** **Las calorías del entreno llegan a Health Connect**: hoy el
   gasto se calcula pero se queda dentro de la app. Debe escribirse una sesión de
   ejercicio en Health Connect al terminar un entreno (tipo, inicio, fin y
   calorías estimadas), pidiendo el permiso en ese momento y explicando en claro
@@ -623,6 +623,17 @@ Estas tareas miran el artefacto, no el código fuente.
   detrás de un interruptor en Ajustes, apagado por defecto.
   *(Criterio: una sesión terminada aparece en Health Connect con datos
   coherentes; desactivado no escribe nada; sin permiso no falla.)*
+  *(v8.5.70 · interruptor «Salud» en Ajustes que pide el permiso al encenderse y
+  lo apaga solo si se revoca; `src/lib/calorias.ts` estima con MET (fuerza 5,
+  HIIT 8, cardio 7), acota el peso a 30–250 kg y la duración a 5 h, y
+  `src/lib/health-connect.ts` escribe por el plugin nativo
+  `HealthConnectPlugin` → `HealthConnectBridge` (ExerciseSessionRecord +
+  TotalCaloriesBurnedRecord, idempotente por el id de la sesión). Alias
+  `ViewPermissionUsageActivity` para Android 14+ y pantalla de privacidad.
+  **702 pruebas** en Vitest (20 nuevas) y `assembleDebug` en verde. Verificado
+  en emulador Android 16: tras terminar «Día 1: Empuje» el plugin responde
+  `ok:true` con dos `recordIds` y Health Connect lo lista como «9:05–9:06 ·
+  FORTIXAM · Strength training · Día 1: Empuje» con 3 kcal.)*
 
 - [ ] **F13.3** **El historial se puede abrir en una hoja de cálculo**: la copia
   de seguridad es un JSON que no se puede leer en Excel. Debe poder exportarse
@@ -736,3 +747,4 @@ justo debajo y se documenta el motivo.
 | v8.5.65 | F11.1 | **La auditoría de diseño ya entra en Peso con pesajes**: la suite visitaba `/weight` solo vacío, así que la tarjeta del último pesaje no se medía nunca. Al restaurar una copia real (10 pesajes y objetivo 75 kg) destapó tres defectos: las etiquetas de mínimo, máximo y objetivo de la gráfica se pintaban a **8 px**; el número grande de 48 px metía **51 px de tinta en una caja de 48**; y el bloque de la gráfica llevaba el `border-t` que el sistema prohíbe. Ahora las tres etiquetas miden **12 px** con los desplazamientos ajustados (medido a 375 y 412 px: sin solapes y dentro del lienzo), el número usa `leading-[1.15]` (**55,2 px** de caja) y el separador es una hairline de 1 px. `design-system` gana la prueba «Peso con datos», con `openSettings`/`restoreBackup` extraídos a `e2e/helpers/backup.js`; los dos specs afectados quedan **28/28** en escritorio y móvil y Vitest en **646**. Capturas a 375 y 412 px en claro y oscuro. |
 | v8.5.66 | F11.2 | **La auditoría de contraste ya entra en Peso con pesajes**: `/weight` solo se medía vacío, así que la tarjeta del último pesaje quedaba fuera. Nueva prueba en `contrast.spec.js` que restaura 10 pesajes y objetivo de 75 kg, exige las tres etiquetas de la gráfica pintadas y audita la pantalla en los dos temas. En claro destapó las dos previstas: «76,0» en cian crudo a **1,59:1** y «80,1» en ámbar crudo a **2,15:1** sobre la tarjeta blanca. Ahora etiquetas, marcadores y media 7d usan `--chart-min`/`--chart-max`, que salen de los tonos de estado como texto: cian y ámbar en oscuro, **cyan-700 (5,4:1)** y **amber-800 (7,1:1)** en claro. La copia con pesajes vive en `e2e/helpers/peso-datos.js`, compartida con la auditoría de diseño. Los tres specs afectados: **40/40 en escritorio y 40/40 en móvil**; Vitest **646**. |
 | v8.5.67 | F12.1 | **La altura del IMC se configura en Ajustes**: Control de Peso calculaba el IMC con 1,75 m fijos, así que el dato no era el de nadie. Ahora la altura real (120–230 cm) se guarda por usuario en el dispositivo, se aplica al instante en la tarjeta del último pesaje y la pantalla dice qué altura usa —«1,75 m · est.» si no hay ninguna—. Ajustes gana una sección con campo de 16 px y botones de 48 px; el cambio viaja por evento, así que al cerrar Ajustes el IMC ya está recalculado. 14 pruebas de lógica y 4 de componente (**664** en Vitest); `altura-imc.spec.js` **6/6** en escritorio y móvil. La auditoría de diseño destapó que, al crecer la celda, la fila IMC/Mínimo/Máximo llevaba un `border-t`: pasa a hairline de 1 px. |
+| v8.5.70 | F13.2 | **Las calorías del entreno llegan a Health Connect, detrás de un interruptor**: Ajustes → Salud, apagado por defecto; al encenderlo se pide el permiso de escritura y, si se deniega o se revoca después, vuelve a apagado con un aviso claro sin tocar el entreno. Al terminar una sesión se escribe el ejercicio (tipo, inicio, fin y título) y las calorías estimadas con MET y el último peso del usuario, de forma idempotente por el id de la sesión. Puente nativo propio (`HealthConnectPlugin` → `HealthConnectBridge`) con alias de Android 14+ y pantalla de privacidad. 10 pruebas de `calorias.ts` y 10 de `health-connect.ts` (**702** en Vitest), `assembleDebug` en verde y verificado en emulador Android 16: tras «Día 1: Empuje» el plugin responde `ok:true` con dos `recordIds` y Health Connect lo lista como «9:05–9:06 · FORTIXAM · Strength training · Día 1: Empuje» con 3 kcal. |
