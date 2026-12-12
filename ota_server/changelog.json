@@ -1,11 +1,21 @@
 {
-  "generatedAt": "2026-12-10T23:42:35.291Z",
+  "generatedAt": "2026-12-12T08:07:33.811Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.70",
+      "name": "FORTIXAM v8.5.70",
+      "publishedAt": "2026-12-12T08:07:33.000Z",
+      "notes": [
+        "docs: plan diario — F13.1 v8.5.69",
+        "feat(salud): las calorías del entreno llegan a Health Connect"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.70"
+    },
+    {
       "version": "8.5.69",
       "name": "FORTIXAM v8.5.69",
-      "publishedAt": "2026-12-10T23:42:34.000Z",
+      "publishedAt": "2026-12-10T23:42:35.000Z",
       "notes": [
         "fix(ci): espejos de Maven delante del central"
       ],
@@ -114,16 +124,6 @@
         "feat(actualizaciones): el aviso espera a que termine el entreno"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.59"
-    },
-    {
-      "version": "8.5.58",
-      "name": "FORTIXAM v8.5.58",
-      "publishedAt": "2026-11-01T08:15:29.000Z",
-      "notes": [
-        "docs: plan diario — F8.2 v8.5.57",
-        "feat(ajustes): recordatorio diario de entreno con notificación local"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.58"
     }
   ]
 }

@@ -7,8 +7,8 @@ android {
         applicationId "com.servixam.titanium"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 8020082
-        versionName "8.5.69"
+        versionCode 8020083
+        versionName "8.5.70"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
