@@ -57,6 +57,7 @@ import { inkParaFondo } from "@/lib/avatar-ink";
 import ChangelogList from "@/components/ui/ChangelogList";
 import TrainingReminderSection from "@/components/ui/TrainingReminderSection";
 import BodyHeightSection from "@/components/ui/BodyHeightSection";
+import HealthConnectSection from "@/components/ui/HealthConnectSection";
 import { ChangelogEntry, fetchChangelog } from "@/lib/changelog";
 import {
   buildBackupPayload,
@@ -699,6 +700,9 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
 
                 {/* Training reminder (F8.3) */}
                 <TrainingReminderSection userId={currentUser?.id} sessions={sessions} />
+
+                {/* Health Connect (F13.2) */}
+                <HealthConnectSection userId={currentUser?.id} />
 
                 {/* Updates */}
                 <section className="flex flex-col gap-stack-gap">

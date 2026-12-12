@@ -17,6 +17,7 @@ import { calculateAdaptiveRest } from "./workout";
 import { applyExerciseNote } from "./workout-notes";
 import { countSetsDonePerRound, decideSupersetAdvance } from "./supersets";
 import { AppTheme, applyTheme, getStoredTheme } from "./theme";
+import { sincronizarEntrenoConSalud } from "./health-connect";
 
 interface AppState {
   // Authentication & Profile
@@ -873,6 +874,12 @@ export const useAppStore = create<AppState>()(
 
         // El envío al servidor lo hace el motor de sync (cola en IndexedDB):
         // una sola vía, con el detalle del entrenamiento incluido.
+
+        // Health Connect (F13.2): solo si el usuario lo encendió en Ajustes.
+        // Sin permiso o sin servicio devuelve un estado; nunca interrumpe el
+        // cierre del entreno ni la navegación al resumen.
+        void sincronizarEntrenoConSalud(completedSession, { userId: currentUserId });
+
         return { sessionId: completedSession.id, completedSession };
         })();
         try {
