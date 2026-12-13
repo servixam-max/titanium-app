@@ -635,7 +635,7 @@ Estas tareas miran el artefacto, no el código fuente.
   `ok:true` con dos `recordIds` y Health Connect lo lista como «9:05–9:06 ·
   FORTIXAM · Strength training · Día 1: Empuje» con 3 kcal.)*
 
-- [ ] **F13.3** **El historial se puede abrir en una hoja de cálculo**: la copia
+- [x] **F13.3** **El historial se puede abrir en una hoja de cálculo**: la copia
   de seguridad es un JSON que no se puede leer en Excel. Debe poder exportarse
   el historial a CSV —una fila por serie, con fecha, rutina, ejercicio, peso,
   reps, RPE y volumen— respetando el filtro activo, con coma decimal española y
@@ -643,6 +643,17 @@ Estas tareas miran el artefacto, no el código fuente.
   `backup-save.ts` para guardarlo y compartirlo.
   *(Criterio: el CSV se abre en Excel y en Numbers, los acentos salen bien y las
   filas cuadran con lo que muestra el Historial.)*
+  *(v8.5.71 · botón «Exportar a CSV» en el Historial con el número de series que
+  se van a exportar; una fila por serie con fecha, rutina, ejercicio, serie,
+  peso, reps, RPE, volumen y completada, en el mismo orden y con los mismos
+  filtros que la lista. `src/lib/history-csv.ts` es puro: separador `;`, coma
+  decimal, BOM UTF-8 y CRLF (RFC 4180), neutraliza fórmulas y cae a las reps
+  prescritas del catálogo. Reutiliza el camino nativo de `backup-save.ts`
+  (`saveTextFileViaShare`) y la descarga clásica en web. **19 pruebas** nuevas y
+  e2e `history-csv.spec.js` que descarga el archivo real y comprueba BOM,
+  cabecera, decimales y filas filtradas; **721** en Vitest. El archivo
+  descargado se validó además con un lector CSV: UTF-8 con BOM, CRLF y 11
+  columnas por fila.)*
 
 - [ ] **F13.4** **Fotos de progreso con comparador**: el peso dice una parte y
   el espejo la otra. Debe poder adjuntarse una foto por fecha (cámara o galería),
@@ -748,3 +759,4 @@ justo debajo y se documenta el motivo.
 | v8.5.66 | F11.2 | **La auditoría de contraste ya entra en Peso con pesajes**: `/weight` solo se medía vacío, así que la tarjeta del último pesaje quedaba fuera. Nueva prueba en `contrast.spec.js` que restaura 10 pesajes y objetivo de 75 kg, exige las tres etiquetas de la gráfica pintadas y audita la pantalla en los dos temas. En claro destapó las dos previstas: «76,0» en cian crudo a **1,59:1** y «80,1» en ámbar crudo a **2,15:1** sobre la tarjeta blanca. Ahora etiquetas, marcadores y media 7d usan `--chart-min`/`--chart-max`, que salen de los tonos de estado como texto: cian y ámbar en oscuro, **cyan-700 (5,4:1)** y **amber-800 (7,1:1)** en claro. La copia con pesajes vive en `e2e/helpers/peso-datos.js`, compartida con la auditoría de diseño. Los tres specs afectados: **40/40 en escritorio y 40/40 en móvil**; Vitest **646**. |
 | v8.5.67 | F12.1 | **La altura del IMC se configura en Ajustes**: Control de Peso calculaba el IMC con 1,75 m fijos, así que el dato no era el de nadie. Ahora la altura real (120–230 cm) se guarda por usuario en el dispositivo, se aplica al instante en la tarjeta del último pesaje y la pantalla dice qué altura usa —«1,75 m · est.» si no hay ninguna—. Ajustes gana una sección con campo de 16 px y botones de 48 px; el cambio viaja por evento, así que al cerrar Ajustes el IMC ya está recalculado. 14 pruebas de lógica y 4 de componente (**664** en Vitest); `altura-imc.spec.js` **6/6** en escritorio y móvil. La auditoría de diseño destapó que, al crecer la celda, la fila IMC/Mínimo/Máximo llevaba un `border-t`: pasa a hairline de 1 px. |
 | v8.5.70 | F13.2 | **Las calorías del entreno llegan a Health Connect, detrás de un interruptor**: Ajustes → Salud, apagado por defecto; al encenderlo se pide el permiso de escritura y, si se deniega o se revoca después, vuelve a apagado con un aviso claro sin tocar el entreno. Al terminar una sesión se escribe el ejercicio (tipo, inicio, fin y título) y las calorías estimadas con MET y el último peso del usuario, de forma idempotente por el id de la sesión. Puente nativo propio (`HealthConnectPlugin` → `HealthConnectBridge`) con alias de Android 14+ y pantalla de privacidad. 10 pruebas de `calorias.ts` y 10 de `health-connect.ts` (**702** en Vitest), `assembleDebug` en verde y verificado en emulador Android 16: tras «Día 1: Empuje» el plugin responde `ok:true` con dos `recordIds` y Health Connect lo lista como «9:05–9:06 · FORTIXAM · Strength training · Día 1: Empuje» con 3 kcal. |
+| v8.5.71 | F13.3 | **El historial se abre en una hoja de cálculo**: nuevo «Exportar a CSV» en el Historial, con el número de series que se van a exportar. Una fila por serie —fecha, hora, rutina, modo, ejercicio, número de serie, peso, reps, RPE, volumen y si se completó—, en el mismo orden y con los mismos filtros que la lista (modo, periodo, grupo y búsqueda). `src/lib/history-csv.ts` decide el archivo sin React: separador `;` y coma decimal española (lo que espera Excel en español), BOM UTF-8 para que los acentos no se rompan, CRLF y escapado RFC 4180, con neutralización de fórmulas; si una serie no guardó las reps, usa las prescritas del catálogo. Se guarda y comparte por la misma ruta nativa que la copia de seguridad (`saveTextFileViaShare`, extraído de `backup-save.ts`) y en web descarga con `Blob`. **19 pruebas** nuevas (**721** en Vitest) y e2e `history-csv.spec.js` **4/4** en escritorio y móvil: descarga real, BOM comprobado byte a byte, cabecera de 11 columnas, `62,5` y `500` en su fila, y filtro Pecho que deja solo sus 2 series. El archivo descargado se validó con un lector CSV (UTF-8 con BOM, CRLF, 11 columnas, acentos intactos). `design-system` **22/22** y `contrast` **52/52**, `/history` incluida en ambos temas. |
