@@ -16,7 +16,10 @@ import {
   ArrowRight,
   NotebookPen,
   Check,
+  FileSpreadsheet,
+  Download,
 } from "lucide-react";
+import { Capacitor } from "@capacitor/core";
 import TopAppBar from "@/components/ui/TopAppBar";
 import TopAppBarSpacer from "@/components/ui/TopAppBarSpacer";
 import BottomNav from "@/components/ui/BottomNav";
@@ -26,6 +29,12 @@ import { routines } from "@/lib/data";
 import { useAppStore } from "@/lib/store";
 import { haptics } from "@/lib/haptics";
 import { normalizeNote } from "@/lib/workout-notes";
+import { downloadTextFile, saveTextFileViaShare } from "@/lib/backup-save";
+import {
+  buildHistoryCsv,
+  countHistoryCsvRows,
+  historyCsvFileName,
+} from "@/lib/history-csv";
 import { TrainingMode } from "@/lib/types";
 import { MAJOR_GROUPS, type MajorGroupKey } from "@/lib/muscle-engine";
 import { formatThousands } from "@/lib/share-summary";
@@ -48,6 +57,8 @@ export default function HistoryPage() {
   const [expandedSession, setExpandedSession] = useState<string | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
   const [exerciseDeleteConfirm, setExerciseDeleteConfirm] = useState<string | null>(null);
+  const [exportState, setExportState] = useState<"idle" | "working" | "success" | "error">("idle");
+  const [exportMessage, setExportMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
   const load = useCallback(async () => {
@@ -185,6 +196,68 @@ export default function HistoryPage() {
     await deleteExerciseFromSession(sessionId, exerciseIndex);
     setExerciseDeleteConfirm(null);
     await load();
+  };
+
+  // F13.3: una fila por serie de lo que se está viendo (filtros incluidos).
+  const csvRows = useMemo(() => countHistoryCsvRows(filteredSessions), [filteredSessions]);
+
+  const handleExportCsv = async () => {
+    if (exportState === "working" || csvRows === 0) return;
+    setExportState("working");
+    setExportMessage("Preparando el archivo…");
+    try {
+      const csv = buildHistoryCsv(filteredSessions, {
+        // El mismo nombre que pinta la tarjeta del historial.
+        routineLabel: (session) => {
+          const routine = routines.find((r) => r.day === session.routineId);
+          if (routine) return `Día ${routine.day} • ${routine.title}`;
+          return session.routineName || undefined;
+        },
+        // Si la serie no guardó las reps, las prescritas del catálogo.
+        baseReps: (session, exercise) => {
+          const routine = routines.find((r) => r.day === session.routineId);
+          const definition = routine?.exercises.find((e) => e.id === exercise.exerciseId);
+          const reps = parseReps(definition?.reps);
+          return reps > 0 ? reps : undefined;
+        },
+      });
+
+      const fileName = historyCsvFileName(currentUser?.username, new Date().toISOString());
+
+      // APK: misma ruta nativa que la copia de seguridad (escribir + compartir).
+      if (Capacitor.isNativePlatform()) {
+        const result = await saveTextFileViaShare(fileName, csv, {
+          title: "Historial de FORTIXAM",
+          text: "Tu historial de entrenamientos en CSV, listo para Excel o Numbers.",
+          dialogTitle: "Guardar o compartir el historial",
+        });
+        if (result.cancelled) {
+          setExportState("idle");
+          setExportMessage("Cerraste la hoja: el CSV no se ha guardado fuera de la app.");
+          return;
+        }
+        if (!result.ok) {
+          throw new Error(result.error || "No se pudo guardar el CSV");
+        }
+        setExportState("success");
+        setExportMessage("CSV listo: elige dónde guardarlo y ábrelo con Excel o Numbers.");
+        return;
+      }
+
+      // Web/PWA: descarga directa.
+      if (!downloadTextFile(fileName, csv, "text/csv;charset=utf-8")) {
+        throw new Error("El navegador no pudo descargar el archivo");
+      }
+      setExportState("success");
+      setExportMessage("CSV descargado: ábrelo con Excel o Numbers.");
+    } catch (err) {
+      setExportState("error");
+      setExportMessage(
+        err instanceof Error && err.message
+          ? `No se pudo exportar: ${err.message}`
+          : "No se pudo exportar el historial.",
+      );
+    }
   };
 
   return (
@@ -434,6 +507,46 @@ export default function HistoryPage() {
             </div>
           )}
         </section>
+
+        {/* Exportar a CSV (F13.3): una fila por serie, con los filtros de arriba */}
+        {csvRows > 0 && (
+          <section className="flex flex-col gap-1.5">
+            <button
+              type="button"
+              data-testid="export-history-csv"
+              data-rows={csvRows}
+              onClick={handleExportCsv}
+              disabled={exportState === "working"}
+              className="w-full min-h-12 fx-card rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 text-left shadow-sm active:scale-[0.99] transition-all disabled:opacity-60"
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <span className="w-9 h-9 rounded-lg bg-success-soft text-primary flex items-center justify-center flex-shrink-0">
+                  <FileSpreadsheet className="w-4 h-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-bold text-slate-900 dark:text-white">
+                    {exportState === "working" ? "Preparando el CSV…" : "Exportar a CSV"}
+                  </span>
+                  <span className="block text-[12px] text-slate-500 dark:text-zinc-400">
+                    {csvRows} {csvRows === 1 ? "serie" : "series"} · con los filtros de arriba
+                  </span>
+                </span>
+              </span>
+              <Download className="w-4 h-4 text-slate-400 dark:text-zinc-400 flex-shrink-0" />
+            </button>
+            {exportMessage && (
+              <p
+                role="status"
+                data-testid="export-history-csv-status"
+                className={`px-1 text-[12px] leading-snug ${
+                  exportState === "error" ? "text-danger" : "text-slate-500 dark:text-zinc-400"
+                }`}
+              >
+                {exportMessage}
+              </p>
+            )}
+          </section>
+        )}
 
         {/* Sessions List */}
         <section className="flex flex-col gap-3">

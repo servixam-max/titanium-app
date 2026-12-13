@@ -54,6 +54,29 @@ export async function saveBackupViaShare(
   fileName: string,
   jsonText: string,
 ): Promise<SaveBackupResult> {
+  return saveTextFileViaShare(fileName, jsonText, {
+    title: "Copia de seguridad de FORTIXAM",
+    text: "Copia de seguridad de tus entrenamientos y pesajes.",
+    dialogTitle: "Guardar o compartir tu copia",
+  });
+}
+
+/** Cómo se presenta un archivo de texto en la hoja nativa. */
+export interface ShareTextFileOptions {
+  title: string;
+  text?: string;
+  dialogTitle?: string;
+}
+
+/**
+ * Camino genérico de F3.1 reutilizado por otras exportaciones (el CSV del
+ * historial, F13.3): escribe el texto en la caché y lo entrega al sistema.
+ */
+export async function saveTextFileViaShare(
+  fileName: string,
+  contents: string,
+  options: ShareTextFileOptions,
+): Promise<SaveBackupResult> {
   if (!Capacitor.isNativePlatform()) {
     return { ok: false, method: "none", error: "no es plataforma nativa" };
   }
@@ -62,7 +85,7 @@ export async function saveBackupViaShare(
   try {
     const written = await Filesystem.writeFile({
       path: fileName,
-      data: jsonText,
+      data: contents,
       directory: Directory.Cache,
       encoding: Encoding.UTF8,
     });
@@ -79,10 +102,10 @@ export async function saveBackupViaShare(
 
   try {
     await Share.share({
-      title: "Copia de seguridad de FORTIXAM",
-      text: "Copia de seguridad de tus entrenamientos y pesajes.",
+      title: options.title,
+      text: options.text,
       files: [fileUri],
-      dialogTitle: "Guardar o compartir tu copia",
+      dialogTitle: options.dialogTitle,
     });
     return { ok: true, method: "native-share", fileUri };
   } catch (error) {
@@ -107,9 +130,18 @@ export async function saveBackupViaShare(
  * donde sí funciona; en el WebView del APK no se usa.
  */
 export function downloadBackupFile(fileName: string, jsonText: string): boolean {
+  return downloadTextFile(fileName, jsonText, "application/json");
+}
+
+/** Descarga genérica para texto (JSON, CSV…). */
+export function downloadTextFile(
+  fileName: string,
+  contents: string,
+  mimeType: string,
+): boolean {
   if (typeof document === "undefined") return false;
   try {
-    const blob = new Blob([jsonText], { type: "application/json" });
+    const blob = new Blob([contents], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
