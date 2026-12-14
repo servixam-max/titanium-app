@@ -655,13 +655,28 @@ Estas tareas miran el artefacto, no el código fuente.
   descargado se validó además con un lector CSV: UTF-8 con BOM, CRLF y 11
   columnas por fila.)*
 
-- [ ] **F13.4** **Fotos de progreso con comparador**: el peso dice una parte y
+- [x] **F13.4** **Fotos de progreso con comparador**: el peso dice una parte y
   el espejo la otra. Debe poder adjuntarse una foto por fecha (cámara o galería),
   guardada en el dispositivo, con una vista que ponga dos fechas lado a lado y
   su diferencia de peso. Sin subida a servidor. La foto se comprime antes de
   guardarla y se puede borrar desde la propia ficha.
   *(Criterio: dos fotos de fechas distintas se ven a la vez, la app no pide
   permiso de cámara hasta que se usa y borrar una foto libera el espacio.)*
+  *(v8.5.72 · tarjeta «Fotos de progreso» en Control de Peso, debajo de la
+  tendencia: una foto por fecha con `input type="file" capture` —la cámara del
+  sistema se abre solo al tocar «Hacer foto», sin permiso de cámara en el
+  manifiesto ni `getUserMedia`—, comprimida en el móvil a 1280 px de lado y JPEG
+  al 72 % antes de guardarla. El comparador pone la más antigua y la más
+  reciente lado a lado (o las fechas que se elijan) con la diferencia de peso y
+  los días; el peso de cada fecha se rellena solo desde los pesajes. Las fotos
+  viven en su propia base IndexedDB (`fortixam-progress-photos`), fuera de la
+  sincronización y de la copia de seguridad; borrar una foto la elimina de
+  verdad (sin lápida) y el contador de espacio baja. **19 pruebas** nuevas
+  (**740** en Vitest) y `e2e/progress-photos.spec.js` **4/4** en escritorio y
+  móvil: 1500×2000 → 960×1280, bytes menores que el original, comprobado contra
+  IndexedDB, −4,1 kg en 27 días, persistencia tras recargar, borrado con el
+  espacio liberado y 0 peticiones de cámara. `design-system` y `contrast` de
+  `/weight` en verde en los dos temas.)*
 
 - [ ] **F13.5** **Un objetivo semanal de volumen, no solo diario**: ahora se ve
   el volumen por sesión y por mes, pero no si la semana va como debía. Nueva
@@ -760,3 +775,4 @@ justo debajo y se documenta el motivo.
 | v8.5.67 | F12.1 | **La altura del IMC se configura en Ajustes**: Control de Peso calculaba el IMC con 1,75 m fijos, así que el dato no era el de nadie. Ahora la altura real (120–230 cm) se guarda por usuario en el dispositivo, se aplica al instante en la tarjeta del último pesaje y la pantalla dice qué altura usa —«1,75 m · est.» si no hay ninguna—. Ajustes gana una sección con campo de 16 px y botones de 48 px; el cambio viaja por evento, así que al cerrar Ajustes el IMC ya está recalculado. 14 pruebas de lógica y 4 de componente (**664** en Vitest); `altura-imc.spec.js` **6/6** en escritorio y móvil. La auditoría de diseño destapó que, al crecer la celda, la fila IMC/Mínimo/Máximo llevaba un `border-t`: pasa a hairline de 1 px. |
 | v8.5.70 | F13.2 | **Las calorías del entreno llegan a Health Connect, detrás de un interruptor**: Ajustes → Salud, apagado por defecto; al encenderlo se pide el permiso de escritura y, si se deniega o se revoca después, vuelve a apagado con un aviso claro sin tocar el entreno. Al terminar una sesión se escribe el ejercicio (tipo, inicio, fin y título) y las calorías estimadas con MET y el último peso del usuario, de forma idempotente por el id de la sesión. Puente nativo propio (`HealthConnectPlugin` → `HealthConnectBridge`) con alias de Android 14+ y pantalla de privacidad. 10 pruebas de `calorias.ts` y 10 de `health-connect.ts` (**702** en Vitest), `assembleDebug` en verde y verificado en emulador Android 16: tras «Día 1: Empuje» el plugin responde `ok:true` con dos `recordIds` y Health Connect lo lista como «9:05–9:06 · FORTIXAM · Strength training · Día 1: Empuje» con 3 kcal. |
 | v8.5.71 | F13.3 | **El historial se abre en una hoja de cálculo**: nuevo «Exportar a CSV» en el Historial, con el número de series que se van a exportar. Una fila por serie —fecha, hora, rutina, modo, ejercicio, número de serie, peso, reps, RPE, volumen y si se completó—, en el mismo orden y con los mismos filtros que la lista (modo, periodo, grupo y búsqueda). `src/lib/history-csv.ts` decide el archivo sin React: separador `;` y coma decimal española (lo que espera Excel en español), BOM UTF-8 para que los acentos no se rompan, CRLF y escapado RFC 4180, con neutralización de fórmulas; si una serie no guardó las reps, usa las prescritas del catálogo. Se guarda y comparte por la misma ruta nativa que la copia de seguridad (`saveTextFileViaShare`, extraído de `backup-save.ts`) y en web descarga con `Blob`. **19 pruebas** nuevas (**721** en Vitest) y e2e `history-csv.spec.js` **4/4** en escritorio y móvil: descarga real, BOM comprobado byte a byte, cabecera de 11 columnas, `62,5` y `500` en su fila, y filtro Pecho que deja solo sus 2 series. El archivo descargado se validó con un lector CSV (UTF-8 con BOM, CRLF, 11 columnas, acentos intactos). `design-system` **22/22** y `contrast` **52/52**, `/history` incluida en ambos temas. |
+| v8.5.72 | F13.4 | **Fotos de progreso con comparador**: Control de Peso gana una tarjeta con una foto por fecha, tomada con la cámara o elegida de la galería. La cámara solo se abre al tocar «Hacer foto» (`input[type=file][capture]` → app de cámara del sistema; FORTIXAM no declara permiso de cámara ni llama a `getUserMedia`), y la foto se comprime en el móvil antes de guardarla —1280 px de lado, JPEG al 72 %—: en el e2e, 1500×2000 queda en 960×1280 y ocupa menos que el original. El comparador pone la fecha más antigua y la más reciente lado a lado (o las que se elijan con los selectores) con la diferencia de peso y los días —«−4,1 kg en 27 días», 80,1 → 76,0 kg—, rellenando el peso de cada fecha desde los pesajes. Las fotos viven en su propia base IndexedDB (`fortixam-progress-photos`), separadas de la base sincronizada: no se suben, no entran en la copia de seguridad y borrar una la elimina de verdad, con el contador de espacio bajando. `src/lib/progress-photos.ts` (helpers puros + almacén) y `src/lib/photo-compress.ts`; **19 pruebas** nuevas (**740** en Vitest) y `e2e/progress-photos.spec.js` **4/4** en escritorio y móvil, con `design-system` y `contrast` de `/weight` en verde en los dos temas. |
