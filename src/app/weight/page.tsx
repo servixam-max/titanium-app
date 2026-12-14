@@ -16,6 +16,7 @@ import TopAppBar from "@/components/ui/TopAppBar";
 import TopAppBarSpacer from "@/components/ui/TopAppBarSpacer";
 import BottomNav from "@/components/ui/BottomNav";
 import { SkeletonWeightEntry } from "@/components/ui/Skeleton";
+import ProgressPhotos from "@/components/ui/ProgressPhotos";
 import { saveWeight, getWeights, deleteWeight, getWeightStats, LocalWeightEntry } from "@/lib/db";
 import { useAppStore } from "@/lib/store";
 import { haptics } from "@/lib/haptics";
@@ -812,6 +813,9 @@ export default function WeightPage() {
             )}
           </div>
         </section>
+
+        {/* Fotos de progreso con comparador (F13.4) */}
+        <ProgressPhotos userId={currentUser?.id} weights={weights} />
 
         {/* Weights History List */}
         <section className="flex flex-col gap-3 mt-1">
