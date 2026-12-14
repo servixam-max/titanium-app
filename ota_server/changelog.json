@@ -1,7 +1,17 @@
 {
-  "generatedAt": "2026-12-13T08:24:14.758Z",
+  "generatedAt": "2026-12-14T08:21:14.589Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
+    {
+      "version": "8.5.72",
+      "name": "FORTIXAM v8.5.72",
+      "publishedAt": "2026-12-14T08:21:14.000Z",
+      "notes": [
+        "docs: plan diario — F13.3 v8.5.71",
+        "feat(peso): fotos de progreso con comparador"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.72"
+    },
     {
       "version": "8.5.71",
       "name": "FORTIXAM v8.5.71",
@@ -113,16 +123,6 @@
         "feat(actualizaciones): «Ahora no» se recuerda hasta mañana"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.61"
-    },
-    {
-      "version": "8.5.60",
-      "name": "FORTIXAM v8.5.60",
-      "publishedAt": "2026-11-03T08:27:38.000Z",
-      "notes": [
-        "docs: plan diario — F9.1 v8.5.59",
-        "feat(recordatorio): tocar el aviso abre la sesión de hoy"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.60"
     }
   ]
 }
