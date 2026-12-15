@@ -109,9 +109,11 @@ principales visibles sin scroll.
   con `prefers-reduced-motion`.
 - **V4.5 · Material y voz** (hecho): reflejos de cristal en CTA y controles
   (banda especular, destello diagonal al pulsar, canto inferior sólido y anillo
-  de luz giratorio), inclinación de esquina de 2,5° en el héroe siguiendo el
-  dedo, foto con parallax mínimo, y **locuciones Phonon** (`phonon:40m-es`, voz
-  Alba) para frases de entrenamiento y 156 ejercicios, generadas en local con
+  de luz giratorio), reflejo radial que sigue al dedo y parallax mínimo de la
+  foto en el héroe. Se probó inclinar la tarjeta 2,5° y **se descartó**: el
+  WebView de Android dejaba de pintar las miniaturas de ejercicios dentro de un
+  ancestro con transform 3D. Locuciones **Phonon** (`phonon:40m-es`, voz Alba)
+  para frases de entrenamiento y 156 ejercicios, generadas en local con
   `npm run voice:generate`; el TTS del sistema queda solo como respaldo. Se
   corrigió de paso que `--fx-font-ui` se invalidaba al referenciar una variable
   de fuente ausente y los botones caían en Times.

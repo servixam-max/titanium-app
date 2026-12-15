@@ -75,19 +75,16 @@ export default function HeroWorkoutCard({
     const y = e.clientY - r.top;
     el.style.setProperty("--mx", `${x}px`);
     el.style.setProperty("--my", `${y}px`);
+    // Solo parallax de la foto: nada de transformar la tarjeta entera, que en
+    // el WebView de Android dejaba de pintar las miniaturas de ejercicios.
     el.style.setProperty("--px", `${((x / r.width) - 0.5) * -12}px`);
     el.style.setProperty("--py", `${((y / r.height) - 0.5) * -9}px`);
-    // Inclinación de esquina muy corta: 2,5° como máximo. Se resetea al soltar.
-    el.style.setProperty("--ry", `${((x / r.width) - 0.5) * 5}deg`);
-    el.style.setProperty("--rx", `${((y / r.height) - 0.5) * -5}deg`);
     el.dataset.glare = "true";
   };
   const clearGlare = () => {
     const el = root.current;
     if (!el) return;
     el.dataset.glare = "false";
-    el.style.setProperty("--rx", "0deg");
-    el.style.setProperty("--ry", "0deg");
   };
 
   return (
