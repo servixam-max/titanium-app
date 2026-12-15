@@ -4,6 +4,7 @@
 
 import { haptics } from "./haptics";
 import { registerPlugin, Capacitor } from "@capacitor/core";
+import voiceClipManifest from "./voice-clips.json";
 
 export interface NativeTTSPluginInterface {
   speak(options: { text: string; rate?: number; pitch?: number; flush?: boolean }): Promise<{ success: boolean; id: string }>;
@@ -409,6 +410,128 @@ export function playBoxingBell(): void {
 let speechQueue: { text: string; pitch: number; rate: number; onEnd?: () => void }[] = [];
 let isSpeakingNow = false;
 
+// ── Locuciones pregrabadas (Phonon, voz Alba) ─────────────────
+// La voz del sistema Android suena metálica. Para las frases de entrenamiento
+// usamos MP3 generados en local con el mismo modelo que habla en Hermes; si la
+// frase no está pregrabada, se cae al TTS nativo sin cambiar el resto del flujo.
+type VoiceClips = {
+  cues: Record<string, string>;
+  rest: Record<string, string>;
+  remaining: Record<string, string>;
+  prefixes: Record<string, string>;
+  exercises: Record<string, string>;
+};
+const CLIPS = voiceClipManifest as VoiceClips;
+
+function normalizeVoiceText(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9ñ]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+export function resolveVoiceClips(text: string): string[] {
+  const n = normalizeVoiceText(text);
+  if (!n) return [];
+  if (CLIPS.cues[n]) return [CLIPS.cues[n]];
+  if (CLIPS.exercises[n]) return [CLIPS.exercises[n]];
+
+  let m = n.match(/^a por (.+)$/);
+  if (m && CLIPS.exercises[m[1]]) {
+    return [CLIPS.prefixes.a_por, CLIPS.exercises[m[1]]];
+  }
+  m = n.match(/^preparate para (.+)$/);
+  if (m && CLIPS.exercises[m[1]]) {
+    return [CLIPS.prefixes.preparate_para, CLIPS.exercises[m[1]]];
+  }
+  m = n.match(/^siguiente ejercicio:?\s*(.+)$/);
+  if (m && CLIPS.exercises[m[1]]) {
+    return [CLIPS.prefixes.siguiente_ejercicio, CLIPS.exercises[m[1]]];
+  }
+  m = n.match(/^diez segundos preparate para (.+)$/);
+  if (m && CLIPS.exercises[m[1]]) {
+    return [
+      CLIPS.prefixes.diez_segundos,
+      CLIPS.prefixes.preparate_para,
+      CLIPS.exercises[m[1]],
+    ];
+  }
+  m = n.match(/^descansa (\d+) segundos$/);
+  if (m && CLIPS.rest[m[1]]) return [CLIPS.rest[m[1]]];
+  m = n.match(/^quedan (\d+) segundos$/);
+  if (m && CLIPS.remaining[m[1]]) return [CLIPS.remaining[m[1]]];
+
+  // Frases compuestas ("Prepárate, tres, dos, uno, a entrenar"): si cada trozo
+  // está grabado por separado, se encadenan sin pasar por el TTS del sistema.
+  const parts = text
+    .split(/[.,;!?]+/)
+    .map(normalizeVoiceText)
+    .filter(Boolean);
+  if (parts.length > 1) {
+    const sequence = parts.map((part) => CLIPS.cues[part] || CLIPS.exercises[part]);
+    if (sequence.every(Boolean)) return sequence as string[];
+  }
+  return [];
+}
+
+const clipBuffers = new Map<string, AudioBuffer>();
+const activeClipSources = new Set<AudioBufferSourceNode>();
+
+async function loadClip(url: string): Promise<AudioBuffer | null> {
+  const cached = clipBuffers.get(url);
+  if (cached) return cached;
+  const ctx = getAudioContext();
+  if (!ctx) return null;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const data = await res.arrayBuffer();
+    const buffer = await ctx.decodeAudioData(data);
+    clipBuffers.set(url, buffer);
+    return buffer;
+  } catch {
+    return null;
+  }
+}
+
+/** Devuelve true si la frase se reprodujo con locuciones pregrabadas. */
+async function playVoiceClips(urls: string[]): Promise<boolean> {
+  if (typeof window === "undefined") return false;
+  const ctx = getAudioContext();
+  if (!ctx) return false;
+  try {
+    await resumeContext();
+    const buffers = (await Promise.all(urls.map(loadClip))).filter(
+      (b): b is AudioBuffer => b !== null,
+    );
+    if (buffers.length === 0) return false;
+
+    const gain = ctx.createGain();
+    gain.gain.value = 0.94;
+    gain.connect(ctx.destination);
+
+    let at = ctx.currentTime + 0.03;
+    for (const buffer of buffers) {
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(gain);
+      source.onended = () => activeClipSources.delete(source);
+      activeClipSources.add(source);
+      source.start(at);
+      at += buffer.duration + 0.07;
+    }
+    const ms = (at - ctx.currentTime) * 1000 + 40;
+    await new Promise((resolve) => setTimeout(resolve, ms));
+    gain.disconnect();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function processQueue() {
   if (speechQueue.length === 0) {
     isSpeakingNow = false;
@@ -424,6 +547,24 @@ function processQueue() {
   const item = speechQueue.shift();
   if (!item) return;
 
+  // 0. Locución pregrabada: voz natural y consistente entre dispositivos.
+  const clips = resolveVoiceClips(item.text);
+  if (clips.length > 0) {
+    void playVoiceClips(clips).then((played) => {
+      if (played) {
+        if (item.onEnd) item.onEnd();
+        setTimeout(processQueue, 120);
+      } else {
+        speakWithEngine(item);
+      }
+    });
+    return;
+  }
+
+  speakWithEngine(item);
+}
+
+function speakWithEngine(item: { text: string; pitch: number; rate: number; onEnd?: () => void }) {
   // 1. Android Native TTS Engine (Google Neural Spanish with Navigation Guidance Focus)
   if (Capacitor.isNativePlatform()) {
     NativeTTS.speak({
@@ -533,6 +674,14 @@ export function speakWithQueue(
 export function stopSpeaking(): void {
   speechQueue = [];
   isSpeakingNow = false;
+  activeClipSources.forEach((source) => {
+    try {
+      source.stop();
+    } catch {
+      // ya había terminado
+    }
+  });
+  activeClipSources.clear();
   if (Capacitor.isNativePlatform()) {
     NativeTTS.stop().catch(() => {});
   }

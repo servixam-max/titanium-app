@@ -143,11 +143,11 @@
   --fx-radius-card: 22px;
   --fx-radius-control: 14px;
 
-  /* Tipografía del sistema (SF Pro en iOS/macOS), caída a Geist/Inter */
-  --fx-font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui,
-    var(--font-geist-sans), var(--font-inter), sans-serif;
-  --fx-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui,
-    var(--font-geist-sans), var(--font-inter), sans-serif;
+  /* Tipografía del sistema. Sin `var(--font-geist-sans)` aquí: si esa variable
+     no está en <html>, el custom property se invalida entero y el botón acaba
+     en Times. El stack del sistema es el que se ve en iOS/Android. */
+  --fx-font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --fx-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
 
   /* Legacy compatibility */
   --font-inter: "Inter", system-ui, sans-serif;
@@ -218,6 +218,11 @@ html.light {
   --hero-veil-2: rgba(255, 255, 255, 0.92);
   --hero-day-ink: rgba(15, 23, 42, 0.055);
   --ambient-scrim: rgba(248, 250, 252, 0.30);
+  --gloss-strong: rgba(255, 255, 255, 0.95);
+  --gloss-soft: rgba(255, 255, 255, 0.70);
+  --glare: rgba(255, 255, 255, 0.34);
+  --rim: rgba(15, 23, 42, 0.08);
+  --cta-edge: #047857;
 
   /* Tinta neutra en claro (F7.3c): los mismos tres niveles, en oscuro. */
   --ink-1-rgb: 15 23 42;
@@ -532,9 +537,9 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 8px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -550,10 +555,12 @@ body {
 
 .fx-segmented-item[aria-selected="true"],
 .fx-segmented-item[data-active="true"] {
-  background: linear-gradient(180deg, rgb(var(--primary-rgb) / 0.22), rgb(var(--primary-rgb) / 0.10));
+  background:
+    linear-gradient(180deg, var(--gloss-soft), transparent 55%),
+    linear-gradient(180deg, rgb(var(--primary-rgb) / 0.22), rgb(var(--primary-rgb) / 0.10));
   color: var(--text-primary);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 1px 0 var(--rim),
     0 4px 16px -8px rgb(var(--primary-rgb) / 0.55);
 }
 
@@ -853,6 +860,11 @@ nav {
   --hero-veil-2: rgba(13, 16, 26, 0.88);
   --hero-day-ink: rgba(255, 255, 255, 0.055);
   --ambient-scrim: rgba(10, 11, 16, 0.32);
+  --gloss-strong: rgba(255, 255, 255, 0.55);
+  --gloss-soft: rgba(255, 255, 255, 0.14);
+  --glare: rgba(180, 255, 225, 0.22);
+  --rim: rgba(255, 255, 255, 0.10);
+  --cta-edge: #047857;
 }
 
 /* Fondo ambiental: tres focos de luz muy suaves, siempre por detrás del
@@ -927,6 +939,8 @@ nav {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
   background:
     radial-gradient(120% 90% at 100% 0%, var(--hero-glow), transparent 55%),
     linear-gradient(180deg, var(--card-top), transparent 42%),
@@ -965,16 +979,63 @@ nav {
   color: var(--text-primary);
 }
 
-/* CTA principal: degradado, halo y un destello que lo recorre. */
+/* CTA principal: material con relieve, no un rectángulo pintado. Luz en el
+   borde superior, canto inferior sólido (la «mordida»), halo y un anillo de luz
+   que gira despacio. El :active oscurece, nunca agranda. */
 .fx-cta {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
+  background:
+    radial-gradient(130% 150% at 10% -25%, rgba(255, 255, 255, 0.52), transparent 56%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 45%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cta-from) 86%, white), var(--cta-from) 42%, var(--cta-to));
   color: #04120C;
+  font-family: var(--fx-font-ui);
   box-shadow:
-    0 10px 30px -10px var(--cta-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    0 5px 0 -1px var(--cta-edge),
+    0 24px 38px -18px var(--cta-glow);
+  transition: filter 160ms ease, box-shadow 160ms ease;
 }
+.fx-cta:active {
+  filter: brightness(0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 2px 0 -1px var(--cta-edge),
+    0 12px 22px -14px var(--cta-glow);
+}
+.fx-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--cta-a, 0deg),
+    transparent 0 58%,
+    rgba(255, 255, 255, 0.95) 72%,
+    transparent 84%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: fx-cta-ring 6.5s linear infinite;
+  pointer-events: none;
+  opacity: 0.5;
+  z-index: 1;
+}
+@property --cta-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes fx-cta-ring {
+  to { --cta-a: 360deg; }
+}
+.fx-cta > * { position: relative; z-index: 2; }
 .fx-cta::after {
   content: "";
   position: absolute;
@@ -1035,8 +1096,12 @@ nav {
 
 /* Barra inferior: cristal más profundo y halo en la pestaña activa. */
 .fx-nav-item[data-active="true"] {
-  background: radial-gradient(120% 80% at 50% 0%, rgb(var(--primary-rgb) / 0.18), transparent 70%);
-  box-shadow: 0 0 22px -6px rgb(var(--primary-rgb) / 0.55);
+  background:
+    linear-gradient(180deg, var(--gloss-soft), transparent 46%),
+    radial-gradient(120% 80% at 50% 0%, rgb(var(--primary-rgb) / 0.18), transparent 70%);
+  box-shadow:
+    inset 0 1px 0 var(--rim),
+    0 0 22px -6px rgb(var(--primary-rgb) / 0.55);
   border-radius: 16px;
 }
 .fx-nav-item[data-active="true"] .fx-nav-icon {
@@ -1059,6 +1124,9 @@ nav {
    del cristal cuando el WebView no aplica backdrop-filter (y en capturas). */
 .fx-nav {
   background: var(--surface-app);
+  box-shadow:
+    inset 0 1px 0 var(--rim),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
 }
 
 /* Lienzo WebGL del fondo. Se funde al estar listo y, cuando lo está, apaga
@@ -1125,3 +1193,80 @@ nav {
   mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 88%);
 }
 
+
+/* Reflejo de material para controles: banda de luz arriba, borde interior y un
+   destello diagonal que barre al pulsar. No cambia tamaño ni posición. */
+.fx-gloss {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    inset 0 1px 0 var(--rim),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 8px 18px -14px rgba(0, 0, 0, 0.8);
+}
+.fx-gloss::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.06) 38%, transparent 58%),
+    radial-gradient(120% 100% at 18% -25%, var(--gloss-strong), transparent 60%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.fx-gloss::after {
+  content: "";
+  position: absolute;
+  top: -80%;
+  bottom: -80%;
+  left: -55%;
+  width: 38%;
+  z-index: 0;
+  background: linear-gradient(100deg, transparent, var(--gloss-strong), transparent);
+  transform: translateX(-40%) rotate(10deg);
+  opacity: 0;
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
+  pointer-events: none;
+}
+.fx-gloss:active::after {
+  transform: translateX(420%) rotate(10deg);
+  opacity: 0.55;
+}
+.fx-gloss > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Reflejo que sigue al dedo sobre el héroe y parallax mínimo de la foto. */
+.fx-hero-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 0%),
+    var(--glare),
+    transparent 65%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 260ms ease;
+}
+.fx-hero[data-glare="true"] .fx-hero-glare {
+  opacity: 1;
+}
+.fx-hero-media img {
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.06);
+  transition: transform 220ms ease-out;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-hero { transform: none; }
+  .fx-hero-media img { transition: none; transform: scale(1.02); }
+  .fx-gloss::after { display: none; }
+  .fx-cta::before { animation: none; }
+}

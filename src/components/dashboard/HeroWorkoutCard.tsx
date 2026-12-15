@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Play, CheckCircle2, Dumbbell } from "lucide-react";
@@ -65,13 +65,47 @@ export default function HeroWorkoutCard({
       ? `Día ${dayNumber} · HIIT`
       : `Día ${dayNumber}`;
 
+  // Reflejo que sigue al dedo. Solo escribe variables CSS y una clase; no
+  // provoca re-render ni mueve el layout.
+  const trackGlare = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const el = root.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    el.style.setProperty("--mx", `${x}px`);
+    el.style.setProperty("--my", `${y}px`);
+    el.style.setProperty("--px", `${((x / r.width) - 0.5) * -12}px`);
+    el.style.setProperty("--py", `${((y / r.height) - 0.5) * -9}px`);
+    // Inclinación de esquina muy corta: 2,5° como máximo. Se resetea al soltar.
+    el.style.setProperty("--ry", `${((x / r.width) - 0.5) * 5}deg`);
+    el.style.setProperty("--rx", `${((y / r.height) - 0.5) * -5}deg`);
+    el.dataset.glare = "true";
+  };
+  const clearGlare = () => {
+    const el = root.current;
+    if (!el) return;
+    el.dataset.glare = "false";
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  };
+
   return (
-    <div ref={root} className="fx-hero flex flex-col gap-4 p-5">
+    <div
+      ref={root}
+      className="fx-hero flex flex-col gap-4 p-5"
+      onPointerDown={trackGlare}
+      onPointerMove={trackGlare}
+      onPointerUp={clearGlare}
+      onPointerLeave={clearGlare}
+      onPointerCancel={clearGlare}
+    >
       {routine.exercises[0]?.image && (
         <div className="fx-hero-media" aria-hidden="true">
           <img src={routine.exercises[0].image} alt="" loading="lazy" />
         </div>
       )}
+      <span className="fx-hero-glare" aria-hidden="true" />
       <div data-hero className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-3">
           <span className="text-[12px] font-medium tracking-wide text-[color:var(--text-tertiary)]">

@@ -426,7 +426,7 @@ export default function Dashboard() {
                     haptics.selection();
                     setActiveTab("custom");
                   }}
-                  className="fx-inset fx-press group flex min-h-[48px] items-center gap-2 px-3 text-left"
+                  className="fx-gloss fx-inset fx-press group flex min-h-[48px] items-center gap-2 px-3 text-left"
                 >
                   <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary">
                     <SlidersHorizontal className="h-4 w-4" />
@@ -442,7 +442,7 @@ export default function Dashboard() {
                     setShowAllRoutines((prev) => !prev);
                   }}
                   aria-expanded={showAllRoutines}
-                  className="fx-inset fx-press flex min-h-[48px] items-center gap-2 px-3 text-left"
+                  className="fx-gloss fx-inset fx-press flex min-h-[48px] items-center gap-2 px-3 text-left"
                 >
                   <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-foreground">
                     {showAllRoutines ? "Ocultar rutinas" : "Todas las rutinas"}

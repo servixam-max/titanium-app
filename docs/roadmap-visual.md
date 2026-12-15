@@ -107,6 +107,14 @@ principales visibles sin scroll.
   control segmentado de 44 px. Nuevas dependencias: `gsap`, `@gsap/react`,
   `@number-flow/react`. Nada se agranda al pulsar y todo el movimiento se apaga
   con `prefers-reduced-motion`.
+- **V4.5 · Material y voz** (hecho): reflejos de cristal en CTA y controles
+  (banda especular, destello diagonal al pulsar, canto inferior sólido y anillo
+  de luz giratorio), inclinación de esquina de 2,5° en el héroe siguiendo el
+  dedo, foto con parallax mínimo, y **locuciones Phonon** (`phonon:40m-es`, voz
+  Alba) para frases de entrenamiento y 156 ejercicios, generadas en local con
+  `npm run voice:generate`; el TTS del sistema queda solo como respaldo. Se
+  corrigió de paso que `--fx-font-ui` se invalidaba al referenciar una variable
+  de fuente ausente y los botones caían en Times.
 - **V4.1 · Escala tipográfica única**: titulares serif y cuerpo sans ya existen;
   falta una tabla de tamaños/line-height usada en todas las pantallas. Coste M.
 - **V4.2 · Motion sobrio**: transición de ruta por crossfade y cambio de color al

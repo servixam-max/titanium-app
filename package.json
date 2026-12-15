@@ -17,7 +17,8 @@
     "verify:apk": "node scripts/verify-apk-dex.mjs",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "test": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "voice:generate": "python3 scripts/generate-voice-clips.py"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.0",

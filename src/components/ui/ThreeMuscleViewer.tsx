@@ -889,7 +889,7 @@ export default function ThreeMuscleViewer({
           </div>
 
           {/* Metrics Grid */}
-          <div className="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-hairline-soft text-center relative z-10">
+          <div className="grid grid-cols-3 gap-2 mt-4 pt-3.5 shadow-[inset_0_1px_0_var(--fx-hairline)] text-center relative z-10">
             <div className="bg-inset rounded-2xl p-2.5 border-hairline-soft">
               <span className="text-[12px] text-zinc-500 block">Carga Estimada</span>
               <span className="text-base font-semibold text-white">

@@ -13,7 +13,7 @@ export default function WarmupLink({ exerciseCount }: WarmupLinkProps) {
     <Link
       href="/warmup"
       onClick={() => haptics.selection()}
-      className="fx-inset fx-press group flex min-h-[56px] items-center gap-3 px-4"
+      className="fx-gloss fx-inset fx-press group flex min-h-[56px] items-center gap-3 px-4"
     >
       <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-cyan-500/12 text-cyan-600 dark:text-cyan-400">
         <Zap className="h-4 w-4" />
