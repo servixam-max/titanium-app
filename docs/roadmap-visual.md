@@ -107,6 +107,13 @@ principales visibles sin scroll.
   control segmentado de 44 px. Nuevas dependencias: `gsap`, `@gsap/react`,
   `@number-flow/react`. Nada se agranda al pulsar y todo el movimiento se apaga
   con `prefers-reduced-motion`.
+- **V6.2 · Días claros** (hecho): el selector de sesión se centra al abrirse
+  para no quedar bajo el dock; la ficha activa dice «Elegido» y lleva canto,
+  las hechas dicen «Hecho» con borde volt, y la sesión libre se presenta como
+  «Sesión / Libre» en vez de un «18» suelto. El día elegido se repite en una
+  pastilla volt en la fila plegada, los días entrenados de la semana se
+  rellenan de volt suave y el título del héroe baja de tamaño para no tocar el
+  borde.
 - **V6.1 · Sin restos del tema viejo** (hecho): barrido completo de `cyan-*`,
   `emerald-*` decorativos y degradados azul marino (`#141828`/`#111422`) en
   componentes y modales. Las superficies que conservan su propio borde pasan a

@@ -87,6 +87,18 @@ export default function Dashboard() {
    *  sin obligar a barrer 18 fichas antes de empezar. */
   const [showDayPicker, setShowDayPicker] = useState(false);
 
+  // Al abrir el selector, centrarlo en pantalla: antes nacía al final del
+  // scroll y las fichas quedaban tapadas por el dock.
+  useEffect(() => {
+    if (!showDayPicker) return;
+    const raf = requestAnimationFrame(() => {
+      document
+        .getElementById("elige-sesion")
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [showDayPicker]);
+
   // El plan elegido se recuerda en el dispositivo: al reabrir la app debe seguir
   // diciendo lo mismo, no volver a preguntar. La clave y la lectura viven en
   // `notification-route` porque el aviso diario también las necesita (F9.2).
@@ -301,7 +313,11 @@ export default function Dashboard() {
               <div className="flex items-baseline justify-between px-1">
                 <h2 className="fx-section-title">Hoy</h2>
                 <span className="fx-label-sm">
-                  {hoy.esDescanso ? hoy.etiqueta : `Día ${selectedDay} de 18`}
+                  {hoy.esDescanso
+                    ? hoy.etiqueta
+                    : selectedDay === 18
+                      ? "Sesión libre"
+                      : `Día ${selectedDay} de 18`}
                 </span>
               </div>
 
@@ -408,8 +424,10 @@ export default function Dashboard() {
                   <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-foreground">
                     Cambiar de día
                   </span>
-                  <span className="fx-label-sm flex-shrink-0">
-                    {activeSelectedRoutine.day === 18 ? "Libre" : `Día ${String(activeSelectedRoutine.day).padStart(2, "0")}`}
+                  <span className="flex-shrink-0 rounded-lg bg-[var(--volt-soft)] px-2 py-1 text-[12px] font-bold text-[color:var(--text-primary)] dark:text-[color:var(--volt)]">
+                    {activeSelectedRoutine.day === 18
+                      ? "Libre"
+                      : `Día ${String(activeSelectedRoutine.day).padStart(2, "0")}`}
                   </span>
                   <ChevronRight className="h-4 w-4 flex-shrink-0 text-[color:var(--text-tertiary)]" />
                 </button>
