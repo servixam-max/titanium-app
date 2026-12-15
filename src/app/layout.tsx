@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Anton } from "next/font/google";
 import "./globals.css";
 import UpdateChecker from "@/components/ui/UpdateChecker";
 import AuthModal from "@/components/auth/AuthModal";
@@ -17,6 +18,14 @@ const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
   weight: "100 900",
+});
+// Titular de cartel deportivo: condensada, pesada, en mayúsculas. next/font
+// descarga y autoaloja el archivo en el build, así que la app sigue offline.
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-anton",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -108,7 +117,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background`}
+        className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} antialiased bg-background`}
       >
         <AuthModal />
         <UpdateChecker />

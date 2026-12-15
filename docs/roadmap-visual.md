@@ -107,6 +107,15 @@ principales visibles sin scroll.
   control segmentado de 44 px. Nuevas dependencias: `gsap`, `@gsap/react`,
   `@number-flow/react`. Nada se agranda al pulsar y todo el movimiento se apaga
   con `prefers-reduced-motion`.
+- **V5.0 · Cartel deportivo** (hecho): la home deja de ser una pila de tarjetas
+  de cristal y pasa a ser un cartel a sangre: tipografía **Anton** para
+  titulares y cifras, número de día, foto a pantalla completa, cinta de datos
+  en **volt** y un único CTA cuadrado. La paleta de acción pasa de esmeralda a
+  volt (`--volt`), la barra inferior se cuadra (12 px) con la pestaña activa en
+  bloque volt, la semana se convierte en siete bloques y los títulos de página
+  usan Anton. Se mantiene el esmeralda para estados y datos. El calentamiento y
+  todos los avisos de voz usan las locuciones Phonon; los descansos y segundos
+  restantes se grabaron de 1 a 120 para no volver nunca al TTS del sistema.
 - **V4.5 · Material y voz** (hecho): reflejos de cristal en CTA y controles
   (banda especular, destello diagonal al pulsar, canto inferior sólido y anillo
   de luz giratorio), reflejo radial que sigue al dedo y parallax mínimo de la

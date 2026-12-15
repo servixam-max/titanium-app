@@ -452,7 +452,7 @@ function WarmupContent() {
               {phase === "prep" && (
                 <button
                   onClick={() => startExercise(0)}
-                  className="flex-1 h-12 bg-primary text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer border-primary/40"
+                  className="flex-1 h-12 bg-[var(--volt)] text-[var(--volt-ink)] font-bold text-xs rounded-[10px] flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
                 >
                   <span>Empezar ya</span>
                   <ArrowRight className="w-4 h-4" />
@@ -478,7 +478,7 @@ function WarmupContent() {
                       startTransition(currentExerciseIndex + 1);
                     }
                   }}
-                  className="flex-1 h-12 bg-primary text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer border-primary/40"
+                  className="flex-1 h-12 bg-[var(--volt)] text-[var(--volt-ink)] font-bold text-xs rounded-[10px] flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
                 >
                   <span>
                     {currentExerciseIndex >= warmUpExercises.length - 1

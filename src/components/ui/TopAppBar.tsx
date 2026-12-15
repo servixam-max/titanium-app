@@ -99,7 +99,7 @@ export default function TopAppBar({
           )}
         </div>
 
-        <h1 className="font-display text-[16px] font-semibold tracking-[-0.01em] text-foreground text-center flex-1 truncate px-2">
+        <h1 className="fx-display text-[19px] leading-[1.2] tracking-[0.06em] text-foreground text-center flex-1 truncate px-2">
           {title}
         </h1>
 

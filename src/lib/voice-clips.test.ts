@@ -1,4 +1,7 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import manifest from "./voice-clips.json";
 import { resolveVoiceClips } from "./audio";
 
 /**
@@ -54,8 +57,54 @@ describe("Locuciones pregrabadas de entrenamiento", () => {
     ]);
   });
 
+  it("usa la misma voz en el calentamiento", () => {
+    expect(
+      resolveVoiceClips("Prepárate para calentar. Primer ejercicio: Press de Banca Plano"),
+    ).toEqual([
+      "/audio/voice/preparate_calentar.mp3",
+      "/audio/voice/primer_ejercicio.mp3",
+      "/audio/voice/ex/press-de-banca-plano.mp3",
+    ]);
+    expect(
+      resolveVoiceClips("Descanso. Siguiente ejercicio: Press de Banca Plano"),
+    ).toEqual([
+      "/audio/voice/descanso.mp3",
+      "/audio/voice/siguiente_ejercicio.mp3",
+      "/audio/voice/ex/press-de-banca-plano.mp3",
+    ]);
+    expect(
+      resolveVoiceClips(
+        "¡Calentamiento completado! Tómate un respiro antes de empezar el entrenamiento.",
+      ),
+    ).toEqual(["/audio/voice/calentamiento_completado.mp3", "/audio/voice/respiro.mp3"]);
+  });
+
   it("deja pasar al TTS del sistema lo que no está grabado", () => {
-    expect(resolveVoiceClips("Velocidad ajustada")).toEqual([]);
-    expect(resolveVoiceClips("Quedan 7 segundos")).toEqual([]);
+    expect(resolveVoiceClips("Texto sin locución")).toEqual([]);
+    expect(resolveVoiceClips("Quedan 300 segundos")).toEqual([]);
+  });
+
+  it("el manifiesto está completo y cada mp3 existe en disco", () => {
+    const paths = new Set<string>();
+    const walk = (value: unknown) => {
+      if (typeof value === "string") {
+        if (value.endsWith(".mp3")) paths.add(value);
+        return;
+      }
+      if (value && typeof value === "object") {
+        Object.values(value as Record<string, unknown>).forEach(walk);
+      }
+    };
+    walk(manifest);
+
+    const missing = [...paths].filter(
+      (clip) => !existsSync(path.join(process.cwd(), "public", clip)),
+    );
+
+    expect(missing).toEqual([]);
+    expect(paths.size).toBeGreaterThan(430);
+    expect(Object.keys(manifest.rest)).toHaveLength(120);
+    expect(Object.keys(manifest.remaining)).toHaveLength(120);
+    expect(Object.keys(manifest.exercises).length).toBeGreaterThan(150);
   });
 });

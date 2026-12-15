@@ -433,7 +433,7 @@ function normalizeVoiceText(text: string): string {
     .replace(/\s+/g, " ");
 }
 
-export function resolveVoiceClips(text: string): string[] {
+function resolveSingle(text: string): string[] {
   const n = normalizeVoiceText(text);
   if (!n) return [];
   if (CLIPS.cues[n]) return [CLIPS.cues[n]];
@@ -459,20 +459,42 @@ export function resolveVoiceClips(text: string): string[] {
       CLIPS.exercises[m[1]],
     ];
   }
+  m = n.match(/^primer ejercicio:?\s*(.+)$/);
+  if (m && CLIPS.cues["primer ejercicio"] && CLIPS.exercises[m[1]]) {
+    return [CLIPS.cues["primer ejercicio"], CLIPS.exercises[m[1]]];
+  }
+  m = n.match(/^circuito (\w+) de (\w+)$/);
+  if (m) {
+    const circuito = CLIPS.cues[`circuito ${m[1]}`];
+    const total = CLIPS.cues[`de ${m[2]}`];
+    if (circuito && total) return [circuito, total];
+  }
   m = n.match(/^descansa (\d+) segundos$/);
   if (m && CLIPS.rest[m[1]]) return [CLIPS.rest[m[1]]];
   m = n.match(/^quedan (\d+) segundos$/);
   if (m && CLIPS.remaining[m[1]]) return [CLIPS.remaining[m[1]]];
 
-  // Frases compuestas ("Prepárate, tres, dos, uno, a entrenar"): si cada trozo
-  // está grabado por separado, se encadenan sin pasar por el TTS del sistema.
+  return [];
+}
+
+/**
+ * Resuelve una frase completa. Si no existe tal cual, la parte por frases
+ * (puntos, comas, signos) y encadena las que sí estén grabadas: así el
+ * calentamiento usa la misma voz que el resto aunque sus frases sean compuestas.
+ */
+export function resolveVoiceClips(text: string): string[] {
+  const direct = resolveSingle(text);
+  if (direct.length > 0) return direct;
+
   const parts = text
     .split(/[.,;!?]+/)
-    .map(normalizeVoiceText)
+    .map((part) => part.trim())
     .filter(Boolean);
-  if (parts.length > 1) {
-    const sequence = parts.map((part) => CLIPS.cues[part] || CLIPS.exercises[part]);
-    if (sequence.every(Boolean)) return sequence as string[];
+  if (parts.length <= 1) return [];
+
+  const resolved = parts.map((part) => resolveSingle(part));
+  if (resolved.every((clips) => clips.length > 0)) {
+    return resolved.flat();
   }
   return [];
 }

@@ -267,7 +267,7 @@ export default function Dashboard() {
       {/* El hueco de la TopAppBar fija lo reserva `TopAppBarSpacer` (48 px).
           No se suma padding aquí: duplicaba el espacio y dejaba el saludo 56 px
           más abajo de lo necesario. */}
-      <main className="relative z-10 flex flex-1 flex-col gap-7 px-5 pb-28">
+      <main className="relative z-10 flex flex-1 flex-col gap-5 px-5 pb-28">
         <DashboardHeader
           user={currentUser}
           streak={streakCount}

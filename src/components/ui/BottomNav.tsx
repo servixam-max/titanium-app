@@ -25,8 +25,8 @@ export default function BottomNav() {
         aria-hidden="true"
         className="pointer-events-none fixed bottom-0 left-1/2 z-20 h-36 w-full max-w-[480px] -translate-x-1/2 bg-gradient-to-t from-[var(--surface-app)] from-40% via-[var(--surface-app)]/90 via-65% to-transparent"
       />
-      <nav className="fx-nav fixed bottom-[max(10px,env(safe-area-inset-bottom))] z-30 w-[calc(100%-24px)] max-w-[430px] left-1/2 -translate-x-1/2 overflow-hidden rounded-[22px] glass-titanium dark:shadow-[0_18px_45px_rgba(0,0,0,0.85)] shadow-[0_12px_30px_rgba(0,0,0,0.10)]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent" />
+      <nav className="fx-nav fixed bottom-[max(10px,env(safe-area-inset-bottom))] z-30 w-[calc(100%-24px)] max-w-[430px] left-1/2 -translate-x-1/2 overflow-hidden rounded-[12px] glass-titanium dark:shadow-[0_18px_45px_rgba(0,0,0,0.85)] shadow-[0_12px_30px_rgba(0,0,0,0.10)]">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--volt)]/60 to-transparent" />
       <div className="flex justify-around items-center h-[64px] px-2 relative">
         {navItems.map((item) => {
           const isActive =
@@ -42,16 +42,10 @@ export default function BottomNav() {
               data-active={isActive ? "true" : "false"}
               className={`fx-nav-item relative flex-col items-center justify-center h-14 w-16 gap-1 transition-colors duration-200 flex ${
                 isActive
-                  ? "text-primary font-semibold"
+                  ? "text-[color:var(--volt-ink)] font-semibold"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium"
               }`}
             >
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 h-[2px] w-6 rounded-full bg-primary shadow-[0_0_8px_rgba(16,185,129,0.8)]"
-                />
-              )}
               <Icon
                 className="fx-nav-icon w-5 h-5 transition-transform duration-200"
                 fill={isActive ? "currentColor" : "none"}

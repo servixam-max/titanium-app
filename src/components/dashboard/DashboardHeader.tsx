@@ -33,8 +33,8 @@ function useGreeting() {
 }
 
 /**
- * Cabecera sobria: saludo, nombre y racha. Sin tarjeta, sin píldoras con
- * borde ni insignias compitiendo: la racha es un dato, no un adorno.
+ * Cabecera de cartel: marca, fecha, saludo y semana en bloques. La racha y el
+ * nivel son datos pequeños; el protagonista de la pantalla es el héroe.
  */
 export default function DashboardHeader({
   user,
@@ -44,6 +44,16 @@ export default function DashboardHeader({
   totalXP,
 }: DashboardHeaderProps) {
   const { text: greetingText, Icon: GreetingIcon } = useGreeting();
+  const [fecha, setFecha] = useState("");
+
+  useEffect(() => {
+    setFecha(
+      new Date()
+        .toLocaleDateString("es-ES", { weekday: "short", day: "2-digit", month: "short" })
+        .replace(/\./g, "")
+        .toUpperCase(),
+    );
+  }, []);
 
   const athleteInfo = useMemo(
     () => (totalXP !== undefined ? getAthleteLevel(totalXP) : null),
@@ -51,57 +61,57 @@ export default function DashboardHeader({
   );
 
   return (
-    <header className="flex flex-col gap-4 px-1">
-      <div className="flex items-start justify-between gap-4">
+    <header className="flex flex-col gap-3 px-1">
+      <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-[13px] text-[color:var(--text-secondary)]">
-            <GreetingIcon className="h-4 w-4 text-primary" />
-            <span>{greetingText}</span>
-          </div>
-          <h1 className="mt-1.5 truncate text-[32px] leading-none font-semibold tracking-[-0.035em] text-foreground">
+          <p className="fx-mono-label flex items-center gap-1.5" style={{ color: "var(--text-secondary)" }}>
+            <GreetingIcon className="h-3.5 w-3.5 text-[color:var(--volt)]" />
+            {greetingText}
+            {fecha && <span aria-hidden="true">·</span>}
+            {fecha && <span>{fecha}</span>}
+          </p>
+          <h1 className="fx-display mt-1 truncate text-[32px] leading-[0.9] text-foreground">
             {user?.username || "Atleta"}
           </h1>
+        </div>
+        <div className="flex flex-col items-end gap-1.5">
+          {streak > 0 && (
+            <span className="flex items-center gap-1 rounded-[4px] bg-[var(--volt-soft)] px-2 py-1 text-[color:var(--volt)]">
+              <Flame className="h-3.5 w-3.5" />
+              <NumberFlow value={streak} className="fx-num text-[13px] leading-none text-foreground" />
+              <span className="text-[12px] font-semibold tracking-[0.02em]">días</span>
+            </span>
+          )}
           {athleteInfo && (
-            <p className="mt-2 text-[13px] text-[color:var(--text-tertiary)]">
-              Nivel {athleteInfo.currentLevel.level} · {athleteInfo.currentLevel.title}
-            </p>
+            <div className="text-right">
+              <p className="fx-mono-label" style={{ color: "var(--text-secondary)" }}>
+                Nivel {athleteInfo.currentLevel.level}
+              </p>
+              <p className="mt-0.5 text-[14px] font-semibold leading-none text-foreground">
+                {athleteInfo.currentLevel.title}
+              </p>
+            </div>
           )}
         </div>
-
-        {streak > 0 && (
-          <div className="flex flex-shrink-0 items-center gap-1.5 rounded-full bg-warning-soft px-3 py-2">
-            <Flame className="h-4 w-4 text-warning" />
-            <NumberFlow
-              value={streak}
-              className="fx-num text-[17px] leading-none text-foreground"
-            />
-            <span className="text-[12px] text-[color:var(--text-tertiary)]">
-              {streak === 1 ? "día" : "días"}
-            </span>
-          </div>
-        )}
       </div>
 
-      <div className="flex items-end justify-between gap-1">
+      <div className="flex gap-1.5">
         {DAY_LABELS.map((label, idx) => {
           const trained = weeklyDays[idx];
           const isToday = idx === todayIndex;
           return (
-            <div key={label} className="flex flex-1 flex-col items-center gap-1.5">
+            <div
+              key={label}
+              data-trained={trained ? "true" : "false"}
+              data-today={isToday ? "true" : "false"}
+              aria-label={`${label}: ${trained ? "entrenado" : "sin entrenar"}${isToday ? ", hoy" : ""}`}
+              className="fx-week-square"
+            >
+              <span className="fx-display text-[16px] leading-[20px]">{label}</span>
               <span
-                className={`text-[12px] leading-none ${
-                  isToday
-                    ? "font-semibold text-primary"
-                    : "text-[color:var(--text-tertiary)]"
-                }`}
-              >
-                {label}
-              </span>
-              <span
-                data-trained={trained ? "true" : "false"}
-                data-today={isToday ? "true" : "false"}
-                aria-label={trained ? `${label}: entrenado` : `${label}: sin entrenar`}
-                className="fx-day"
+                aria-hidden="true"
+                className="h-[3px] w-3 rounded-full bg-current"
+                style={{ opacity: trained || isToday ? 0.9 : 0.25 }}
               />
             </div>
           );
@@ -111,15 +121,15 @@ export default function DashboardHeader({
       {athleteInfo && athleteInfo.nextLevel && athleteInfo.progressPercent > 0 && (
         <div className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-2">
-            <span className="text-[12px] text-[color:var(--text-tertiary)]">
-              Progreso al nivel {athleteInfo.nextLevel.level}
+            <span className="fx-mono-label" style={{ color: "var(--text-secondary)" }}>
+              Al nivel {athleteInfo.nextLevel.level}
             </span>
             <span className="fx-num text-[12px] text-[color:var(--text-secondary)]">
               <NumberFlow value={Math.round(athleteInfo.progressPercent)} />%
             </span>
           </div>
           <div
-            className="relative h-1.5 w-full overflow-hidden rounded-full bg-[var(--fx-hairline)]"
+            className="relative h-1 w-full overflow-hidden bg-[var(--fx-hairline)]"
             role="progressbar"
             aria-valuenow={Math.round(athleteInfo.progressPercent)}
             aria-valuemin={0}
@@ -127,7 +137,7 @@ export default function DashboardHeader({
             aria-label={`Progreso al nivel ${athleteInfo.nextLevel.level}`}
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-primary-400 via-primary to-primary-600 shadow-[0_0_12px_rgb(var(--primary-rgb)/0.55)] transition-[width] duration-700"
+              className="h-full bg-[var(--volt)] transition-[width] duration-700"
               style={{ width: athleteInfo.progressPercent > 0 ? `${Math.min(100, athleteInfo.progressPercent)}%` : "0%" }}
             />
           </div>

@@ -61,10 +61,27 @@ FIXED = {
     "motivacion_2": "¡Serie lista! Respira hondo.",
     "motivacion_3": "¡Excelente trabajo! Recupérate.",
     "motivacion_4": "¡Bien hecho! Vamos a por la siguiente.",
+    # Calentamiento (antes caía al TTS del sistema)
+    "preparate_calentar": "Prepárate para calentar",
+    "primer_ejercicio": "Primer ejercicio",
+    "descanso": "Descanso",
+    "respiro": "Tómate un respiro antes de empezar el entrenamiento",
+    "dalo_todo": "¡Dalo todo!",
+    "sigue_asi": "Sigue así",
+    "velocidad": "Velocidad ajustada",
+    "quedan_dos_series": "Quedan dos series",
+    "quedan_2_series": "Quedan 2 series",
+    "vas_por_la_mitad_entreno": "Vas por la mitad del entrenamiento",
+    "de_dos": "de dos",
+    "de_tres": "de tres",
+    "de_cuatro": "de cuatro",
+    "circuito_cuatro": "Circuito cuatro",
+    "circuito_cinco": "Circuito cinco",
+    "circuito_seis": "Circuito seis",
 }
 
-REST = [15, 20, 30, 45, 60, 90, 120]
-REMAIN = [5, 10, 15, 20, 25, 30, 45, 60]
+REST = list(range(1, 121))
+REMAIN = list(range(1, 121))
 
 
 def normalize(text: str) -> str:

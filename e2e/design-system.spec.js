@@ -65,8 +65,15 @@ async function auditar(page, scope = null) {
 
       if (!tieneTextoPropio) continue;
 
-      // 1. Nada de etiquetas en mayúsculas
-      if (cs.textTransform === 'uppercase' && texto.length > 2 && texto.length < 60) {
+      // 1. Nada de etiquetas pequeñas en mayúsculas. Los titulares de cartel
+      // (>=22 px) sí pueden ir en caja alta: es una decisión de display, no
+      // una etiqueta forzada.
+      if (
+        cs.textTransform === 'uppercase' &&
+        parseFloat(cs.fontSize) < 22 &&
+        texto.length > 2 &&
+        texto.length < 60
+      ) {
         problemas.mayusculas.push(texto.slice(0, 40));
       }
 

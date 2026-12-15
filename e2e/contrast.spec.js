@@ -28,7 +28,7 @@ test.use({ serviceWorkers: 'block', reducedMotion: 'reduce' });
 // La medición por píxel es cara: cada texto se fotografía y se lee. /stats
 // tiene 39 textos sobre degradado y, con la suite en paralelo, roza los 150 s;
 // 240 s evitan que un falso fallo por carga tape un problema real.
-test.describe.configure({ timeout: 240_000 });
+test.describe.configure({ timeout: 300_000 });
 
 const RUTAS = [
   ['/', null, null],

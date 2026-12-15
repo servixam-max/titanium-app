@@ -140,8 +140,8 @@
   --fx-hairline: rgba(255, 255, 255, 0.07);
   --fx-elevation: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 32px -18px rgba(0, 0, 0, 0.55);
   --fx-elevation-high: 0 2px 6px rgba(0, 0, 0, 0.32), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
-  --fx-radius-card: 22px;
-  --fx-radius-control: 14px;
+  --fx-radius-card: 14px;
+  --fx-radius-control: 10px;
 
   /* Tipografía del sistema. Sin `var(--font-geist-sans)` aquí: si esa variable
      no está en <html>, el custom property se invalida entero y el botón acaba
@@ -208,9 +208,12 @@ html.light {
   --hero-glow: rgba(5, 150, 105, 0.16);
   --card-edge: rgba(15, 23, 42, 0.04);
   --card-top: rgba(255, 255, 255, 0.9);
-  --cta-from: #34D399;
-  --cta-to: #047857;
-  --cta-glow: rgba(5, 150, 105, 0.26);
+  --cta-from: #E7FF77;
+  --cta-to: #C9F227;
+  --cta-glow: rgba(160, 200, 0, 0.30);
+  --volt: #C9F227;
+  --volt-ink: #0A0B06;
+  --volt-soft: rgba(150, 180, 0, 0.14);
   --sheen: rgba(255, 255, 255, 0.55);
   --grid-line: rgba(15, 23, 42, 0.05);
   --hero-media-opacity: 0.16;
@@ -222,7 +225,7 @@ html.light {
   --gloss-soft: rgba(255, 255, 255, 0.70);
   --glare: rgba(255, 255, 255, 0.34);
   --rim: rgba(15, 23, 42, 0.08);
-  --cta-edge: #047857;
+  --cta-edge: #9DC400;
 
   /* Tinta neutra en claro (F7.3c): los mismos tres niveles, en oscuro. */
   --ink-1-rgb: 15 23 42;
@@ -488,15 +491,14 @@ body {
   text-transform: none;
 }
 
-/* Título de sección: limpio, sin mayúsculas ni monoespaciada */
+/* Título de sección: titular de cartel, mayúsculas y condensada. */
 .fx-section-title {
-  font-family: var(--fx-font-display);
-  font-size: 19px;
-  line-height: 1.25;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-family: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--text-primary);
-  text-transform: none;
 }
 
 /* Números grandes con cifras tabulares (sin monoespaciada) */
@@ -555,13 +557,9 @@ body {
 
 .fx-segmented-item[aria-selected="true"],
 .fx-segmented-item[data-active="true"] {
-  background:
-    linear-gradient(180deg, var(--gloss-soft), transparent 55%),
-    linear-gradient(180deg, rgb(var(--primary-rgb) / 0.22), rgb(var(--primary-rgb) / 0.10));
-  color: var(--text-primary);
-  box-shadow:
-    inset 0 1px 0 var(--rim),
-    0 4px 16px -8px rgb(var(--primary-rgb) / 0.55);
+  background: var(--volt);
+  color: var(--volt-ink);
+  box-shadow: none;
 }
 
 /* === v8 Glass & surfaces === */
@@ -850,9 +848,12 @@ nav {
   --hero-glow: rgba(16, 185, 129, 0.22);
   --card-edge: rgba(255, 255, 255, 0.08);
   --card-top: rgba(255, 255, 255, 0.06);
-  --cta-from: #3EE6A8;
-  --cta-to: #059669;
-  --cta-glow: rgba(16, 185, 129, 0.38);
+  --cta-from: #E8FF7A;
+  --cta-to: #C6F52B;
+  --cta-glow: rgba(200, 245, 43, 0.35);
+  --volt: #D8FF3E;
+  --volt-ink: #0A0B06;
+  --volt-soft: rgba(216, 255, 62, 0.14);
   --sheen: rgba(255, 255, 255, 0.10);
   --grid-line: rgba(255, 255, 255, 0.045);
   --hero-media-opacity: 0.30;
@@ -864,7 +865,7 @@ nav {
   --gloss-soft: rgba(255, 255, 255, 0.14);
   --glare: rgba(180, 255, 225, 0.22);
   --rim: rgba(255, 255, 255, 0.10);
-  --cta-edge: #047857;
+  --cta-edge: #8FB800;
 }
 
 /* Fondo ambiental: tres focos de luz muy suaves, siempre por detrás del
@@ -1094,16 +1095,13 @@ nav {
 
 /* Barra inferior: cristal más profundo y halo en la pestaña activa. */
 .fx-nav-item[data-active="true"] {
-  background:
-    linear-gradient(180deg, var(--gloss-soft), transparent 46%),
-    radial-gradient(120% 80% at 50% 0%, rgb(var(--primary-rgb) / 0.18), transparent 70%);
-  box-shadow:
-    inset 0 1px 0 var(--rim),
-    0 0 22px -6px rgb(var(--primary-rgb) / 0.55);
-  border-radius: 16px;
+  background: var(--volt);
+  color: var(--volt-ink);
+  box-shadow: none;
+  border-radius: 8px;
 }
 .fx-nav-item[data-active="true"] .fx-nav-icon {
-  filter: drop-shadow(0 0 6px rgb(var(--primary-rgb) / 0.55));
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1265,4 +1263,205 @@ nav {
   .fx-hero-media img { transition: none; transform: scale(1.02); }
   .fx-gloss::after { display: none; }
   .fx-cta::before { animation: none; }
+}
+
+/* ── Cartel deportivo ───────────────────────────────────────────────
+   La home deja de ser una pila de tarjetas redondeadas: el héroe es un
+   cartel a sangre con tipografía condensada, número gigante, cinta de
+   datos en volt y un único CTA. */
+.fx-display {
+  font-family: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+.fx-mono-label {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+}
+.fx-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--volt);
+  color: var(--volt-ink);
+  font-family: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.fx-poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 396px;
+  padding: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #070809;
+  box-shadow: none;
+}
+.fx-poster::after { display: none; }
+.fx-poster .fx-hero-media { inset: 0; -webkit-mask-image: none; mask-image: none; }
+.fx-poster .fx-hero-media img {
+  opacity: 1;
+  filter: grayscale(0.25) contrast(1.08) saturate(0.95);
+  transform: scale(1.02);
+}
+.fx-poster .fx-hero-media::after {
+  background:
+    linear-gradient(180deg, rgba(6, 7, 9, 0.55) 0%, rgba(6, 7, 9, 0.15) 28%, rgba(6, 7, 9, 0.86) 66%, #070809 100%),
+    linear-gradient(90deg, rgba(6, 7, 9, 0.72), transparent 62%);
+}
+.fx-poster-day {
+  display: none;
+}
+.fx-poster-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 16px;
+}
+.fx-poster-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #F4F5F0;
+}
+.fx-poster-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: var(--volt);
+  color: var(--volt-ink);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.fx-poster-title {
+  margin: 0;
+  padding: 4px 0;
+  color: #FFFFFF;
+  font-size: clamp(38px, 11.5vw, 50px);
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+.fx-poster-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.fx-poster-meta i {
+  font-style: normal;
+  color: var(--volt);
+}
+.fx-poster-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fx-poster-strip::-webkit-scrollbar { display: none; }
+.fx-poster-thumb {
+  position: relative;
+  height: 54px;
+  width: 54px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.fx-poster-thumb[data-active="true"] {
+  box-shadow: inset 0 0 0 2px var(--volt);
+}
+.fx-poster-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  width: 100%;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: var(--volt);
+  color: var(--volt-ink);
+  font-family: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 0 var(--cta-edge);
+}
+.fx-poster-cta:active { filter: brightness(0.95); box-shadow: 0 2px 0 0 var(--cta-edge); }
+
+.fx-ticker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  overflow: hidden;
+  background: var(--volt);
+  color: var(--volt-ink);
+}
+.fx-ticker-track {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 22px;
+  padding: 7px 0;
+  white-space: nowrap;
+  animation: fx-ticker 22s linear infinite;
+}
+.fx-ticker-track span {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+@keyframes fx-ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-ticker-track { animation: none; }
+}
+
+/* Cabecera de cartel: marca, fecha y semana en bloques. */
+.fx-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fx-brand-name { font-size: 19px; letter-spacing: 0.16em; color: var(--text-primary); }
+.fx-week-square {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 42px;
+  border-radius: 4px;
+  background: var(--fx-inset-strong);
+  color: var(--text-secondary);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.fx-week-square[data-today="true"] {
+  background: var(--volt);
+  color: var(--volt-ink);
+  box-shadow: none;
+}
+.fx-week-square[data-trained="true"]:not([data-today="true"]) {
+  color: var(--text-primary);
 }

@@ -3,7 +3,7 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Play, CheckCircle2, Dumbbell } from "lucide-react";
+import { CheckCircle2, Dumbbell, ArrowUpRight } from "lucide-react";
 import { Routine } from "@/lib/types";
 import ExerciseImage from "@/components/ui/ExerciseImage";
 import { haptics } from "@/lib/haptics";
@@ -20,10 +20,9 @@ interface HeroWorkoutCardProps {
 }
 
 /**
- * Tarjeta principal: una sola jerarquía. Etiqueta discreta, título grande,
- * una línea de datos y un único botón. Los ejercicios son una tira silenciosa
- * que abre la ficha al tocarla (antes convivían píldoras, caja de métricas con
- * separadores, insignias y dos acciones compitiendo entre sí).
+ * Cartel del día: foto a sangre, número gigante, titulación condensada y una
+ * sola acción. Sustituye la tarjeta de cristal con píldoras y dos botones: la
+ * jerarquía es foto → día → título → datos → empezar.
  */
 export default function HeroWorkoutCard({
   routine,
@@ -39,17 +38,23 @@ export default function HeroWorkoutCard({
   const isHIIT = routine.type === "hiit";
   const root = useRef<HTMLDivElement>(null);
 
-  // Entrada del héroe: una sola línea de tiempo, sin rebote y sin tocar el
+  const equipment = routine.equipment
+    ? routine.equipment.length > 3 && routine.equipment === routine.equipment.toUpperCase()
+      ? routine.equipment.charAt(0) + routine.equipment.slice(1).toLowerCase()
+      : routine.equipment
+    : "Libre";
+
+  // Entrada del cartel: una línea de tiempo corta, sin rebote y sin tocar el
   // tamaño. Con `prefers-reduced-motion` no se anima nada.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from("[data-hero]", {
-          y: 14,
+          y: 16,
           opacity: 0,
-          duration: 0.55,
-          stagger: 0.07,
+          duration: 0.5,
+          stagger: 0.06,
           ease: "power3.out",
           clearProps: "opacity,transform",
         });
@@ -59,11 +64,7 @@ export default function HeroWorkoutCard({
     { scope: root },
   );
 
-  const eyebrow = isPersonalized
-    ? "Sesión libre"
-    : isHIIT
-      ? `Día ${dayNumber} · HIIT`
-      : `Día ${dayNumber}`;
+  const eyebrow = isPersonalized ? "Sesión libre" : isHIIT ? `Día ${dayNumber} · HIIT` : `Día ${dayNumber}`;
 
   // Reflejo que sigue al dedo. Solo escribe variables CSS y una clase; no
   // provoca re-render ni mueve el layout.
@@ -75,10 +76,8 @@ export default function HeroWorkoutCard({
     const y = e.clientY - r.top;
     el.style.setProperty("--mx", `${x}px`);
     el.style.setProperty("--my", `${y}px`);
-    // Solo parallax de la foto: nada de transformar la tarjeta entera, que en
-    // el WebView de Android dejaba de pintar las miniaturas de ejercicios.
-    el.style.setProperty("--px", `${((x / r.width) - 0.5) * -12}px`);
-    el.style.setProperty("--py", `${((y / r.height) - 0.5) * -9}px`);
+    el.style.setProperty("--px", `${((x / r.width) - 0.5) * -10}px`);
+    el.style.setProperty("--py", `${((y / r.height) - 0.5) * -8}px`);
     el.dataset.glare = "true";
   };
   const clearGlare = () => {
@@ -87,10 +86,12 @@ export default function HeroWorkoutCard({
     el.dataset.glare = "false";
   };
 
+  const ticker = `${routine.duration}  ·  ${routine.exercises.length} EJERCICIOS  ·  ${totalSets} SERIES  ·  ${equipment}  ·  `;
+
   return (
     <div
       ref={root}
-      className="fx-hero flex flex-col gap-4 p-5"
+      className="fx-hero fx-poster -mx-5"
       onPointerDown={trackGlare}
       onPointerMove={trackGlare}
       onPointerUp={clearGlare}
@@ -103,114 +104,98 @@ export default function HeroWorkoutCard({
         </div>
       )}
       <span className="fx-hero-glare" aria-hidden="true" />
-      <div data-hero className="flex flex-col gap-1.5">
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-[12px] font-medium tracking-wide text-[color:var(--text-tertiary)]">
-            {eyebrow}
+
+      <div className="fx-poster-body">
+        <div data-hero className="fx-poster-top">
+          <span className="fx-mono-label" style={{ color: "rgba(255,255,255,0.72)" }}>
+            {eyebrow} / {equipment}
           </span>
           {isCompletedToday ? (
-            <span className="flex items-center gap-1.5 text-[13px] font-medium text-primary">
+            <span className="flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.02em] text-[color:var(--volt)]">
               <CheckCircle2 className="h-4 w-4" />
               Hecho hoy
             </span>
           ) : isRecommended ? (
-            <span className="flex items-center gap-2 text-[12px] font-semibold text-primary">
-              <span className="fx-live-dot" aria-hidden="true" />
-              Te toca hoy
-            </span>
+            <span className="fx-poster-flag">Te toca hoy</span>
           ) : null}
         </div>
 
         <button
+          data-hero
           onClick={() => {
             haptics.selection();
             onOpenDetails?.();
           }}
           className="text-left"
         >
-          <h3 className="fx-num fx-hero-title text-[30px] leading-[1.05] font-semibold tracking-[-0.03em]">
-            {routine.title}
-          </h3>
+          <h3 className="fx-poster-title fx-display">{routine.title.toUpperCase()}</h3>
         </button>
 
-        {routine.subtitle && (
-          <p className="mt-1 line-clamp-2 text-[15px] leading-snug text-[color:var(--text-secondary)]">
-            {routine.subtitle}
-          </p>
+        <div data-hero className="fx-poster-meta">
+          <span>{routine.duration}</span>
+          <i>/</i>
+          <span>{routine.exercises.length} ejercicios</span>
+          <i>/</i>
+          <span>{totalSets} series</span>
+        </div>
+
+        <button
+          data-hero
+          onClick={() => {
+            haptics.impact();
+            onStartRoutine();
+          }}
+          className="fx-poster-cta fx-press"
+        >
+          Empezar
+          <ArrowUpRight className="h-6 w-6" strokeWidth={2.4} />
+        </button>
+
+        {routine.exercises.length > 0 && (
+          <div data-hero className="fx-poster-strip no-scrollbar">
+            {routine.exercises.slice(0, 8).map((ex, idx) => (
+              <button
+                key={ex.id || idx}
+                onClick={() => {
+                  haptics.selection();
+                  if (onStartExercise) onStartExercise(idx);
+                  else onOpenDetails?.();
+                }}
+                aria-label={`Entrenar solo ${ex.name}`}
+                title={`${ex.name} · ${ex.sets} series`}
+                data-active={idx === 0 ? "true" : "false"}
+                className="fx-poster-thumb fx-press"
+              >
+                {ex.image ? (
+                  <ExerciseImage
+                    src={ex.image}
+                    alt={ex.name}
+                    size="sm"
+                    containerClassName="h-full w-full"
+                    className="object-cover"
+                  />
+                ) : (
+                  <span className="flex h-full w-full items-center justify-center text-white/60">
+                    <Dumbbell className="h-5 w-5" />
+                  </span>
+                )}
+              </button>
+            ))}
+            {routine.exercises.length > 8 && (
+              <span className="flex flex-shrink-0 items-center pl-1 text-[12px] text-white/60">
+                +{routine.exercises.length - 8}
+              </span>
+            )}
+          </div>
         )}
       </div>
 
-      {/* Datos clave: duración y volumen en una línea; el material, aparte. */}
-      <div data-hero className="flex flex-col gap-1">
-        <div className="flex flex-wrap items-baseline gap-x-2 text-[14px] text-[color:var(--text-secondary)]">
-          <span className="rounded-full bg-[var(--fx-inset-strong)] px-2.5 py-1 text-[13px] font-semibold text-foreground">
-            {routine.duration}
-          </span>
-          <span className="rounded-full bg-[var(--fx-inset-strong)] px-2.5 py-1 text-[13px]">
-            {routine.exercises.length} ejercicios
-          </span>
-          <span className="rounded-full bg-[var(--fx-inset-strong)] px-2.5 py-1 text-[13px]">
-            {totalSets} series
-          </span>
+      <div className="fx-ticker" aria-hidden="true">
+        <div className="fx-ticker-track">
+          <span>{ticker}</span>
+          <span>{ticker}</span>
         </div>
-      <span className="text-[13px] text-[color:var(--text-tertiary)]">
-        {routine.equipment
-          ? routine.equipment.length > 3 && routine.equipment === routine.equipment.toUpperCase()
-            ? routine.equipment.charAt(0) + routine.equipment.slice(1).toLowerCase()
-            : routine.equipment
-          : "Libre"}
-      </span>
       </div>
-
-      {/* Tira de ejercicios: solo imagen, sin etiquetas ni numeritos */}
-      {routine.exercises.length > 0 && (
-        <div data-hero className="no-scrollbar -mx-1 flex items-center gap-2.5 overflow-x-auto px-1 py-0.5">
-          {routine.exercises.slice(0, 8).map((ex, idx) => (
-            <button
-              key={ex.id || idx}
-              onClick={() => {
-                haptics.selection();
-                if (onStartExercise) onStartExercise(idx);
-                else onOpenDetails?.();
-              }}
-              aria-label={`Entrenar solo ${ex.name}`}
-              title={`${ex.name} · ${ex.sets} series`}
-              className="fx-press h-14 w-14 flex-shrink-0 overflow-hidden rounded-full bg-[var(--fx-inset)] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_8px_20px_-10px_rgba(0,0,0,0.7)]"
-            >
-              {ex.image ? (
-                <ExerciseImage
-                  src={ex.image}
-                  alt={ex.name}
-                  size="sm"
-                  containerClassName="h-full w-full"
-                  className="object-cover"
-                />
-              ) : (
-                <span className="flex h-full w-full items-center justify-center text-[color:var(--text-tertiary)]">
-                  <Dumbbell className="h-5 w-5" />
-                </span>
-              )}
-            </button>
-          ))}
-          {routine.exercises.length > 8 && (
-            <span className="flex-shrink-0 pl-1 text-[12px] text-[color:var(--text-tertiary)]">
-              +{routine.exercises.length - 8}
-            </span>
-          )}
-        </div>
-      )}
-
-      <button
-        data-hero
-        onClick={() => {
-          haptics.impact();
-          onStartRoutine();
-        }}
-        className="fx-press fx-cta flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[var(--fx-radius-control)] text-[17px] font-bold tracking-[-0.01em]"
-      >
-        <Play className="h-4 w-4 fill-current" />
-        Empezar
-      </button>
     </div>
   );
 }
