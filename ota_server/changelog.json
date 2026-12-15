@@ -1,11 +1,20 @@
 {
-  "generatedAt": "2026-12-15T16:06:39.925Z",
+  "generatedAt": "2026-12-15T16:38:06.014Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.81",
+      "name": "FORTIXAM v8.5.81",
+      "publishedAt": "2026-12-15T16:38:04.000Z",
+      "notes": [
+        "feat(ui): piel de cartel en toda la app, volt global y botones con canto"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.81"
+    },
+    {
       "version": "8.5.80",
       "name": "FORTIXAM v8.5.80",
-      "publishedAt": "2026-12-15T16:06:38.000Z",
+      "publishedAt": "2026-12-15T16:06:39.000Z",
       "notes": [
         "feat(visual+voz): cartel deportivo, Anton, volt y voz completa"
       ],
@@ -105,15 +114,6 @@
         "feat(salud): las calorías del entreno llegan a Health Connect"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.70"
-    },
-    {
-      "version": "8.5.69",
-      "name": "FORTIXAM v8.5.69",
-      "publishedAt": "2026-12-10T23:42:35.000Z",
-      "notes": [
-        "fix(ci): espejos de Maven delante del central"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.69"
     }
   ]
 }
