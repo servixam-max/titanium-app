@@ -46,7 +46,7 @@ export default function BottomNav() {
                 />
               )}
               <Icon
-                className="w-5 h-5 transition-transform duration-200 active:scale-90"
+                className="w-5 h-5 transition-transform duration-200"
                 fill={isActive ? "currentColor" : "none"}
                 strokeWidth={isActive ? 2.5 : 1.8}
               />

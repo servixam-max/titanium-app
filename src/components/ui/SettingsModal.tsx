@@ -417,7 +417,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
               </div>
               <button
                 onClick={onClose}
-                className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 active:scale-95 transition-all cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-all cursor-pointer"
                 aria-label="Cerrar ajustes"
               >
                 <X className="w-5 h-5" />
@@ -459,7 +459,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                       logout();
                       onClose();
                     }}
-                    className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 dark:bg-white/5 hover:bg-danger/10 text-slate-700 dark:text-zinc-300 hover:text-danger rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 dark:bg-white/5 hover:bg-danger/10 text-slate-700 dark:text-zinc-300 hover:text-danger rounded-xl text-xs font-bold transition-all cursor-pointer"
                     title="Cerrar sesión"
                   >
                     <LogOut className="w-3.5 h-3.5" />
@@ -503,7 +503,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                             haptics.selection();
                             setTheme(opt.value);
                           }}
-                          className={`flex flex-col items-center justify-center gap-1.5 h-[76px] rounded-2xl transition-all active:scale-95 cursor-pointer ${
+                          className={`flex flex-col items-center justify-center gap-1.5 h-[76px] rounded-2xl transition-all cursor-pointer ${
                             isSelected
                               ? "border-primary bg-primary/10 text-primary shadow-sm"
                               : "border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#131626] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
@@ -532,7 +532,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                   />
                   <button
                     onClick={toggleAudio}
-                    className={`w-full h-touch-target-min rounded-2xl flex items-center justify-between px-4 transition-all active:scale-95 cursor-pointer ${
+                    className={`w-full h-touch-target-min rounded-2xl flex items-center justify-between px-4 transition-all cursor-pointer ${
                       audioEnabled
                         ? "border-primary/40 bg-primary/10 shadow-sm"
                         : "border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#131626]"
@@ -574,7 +574,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                           key={option.value}
                           onClick={() => handleSetMode(option.value)}
                           disabled={!audioEnabled && option.value !== "silent"}
-                          className={`flex flex-col items-center justify-center gap-1 h-[76px] rounded-xl transition-all active:scale-95 cursor-pointer ${
+                          className={`flex flex-col items-center justify-center gap-1 h-[76px] rounded-xl transition-all cursor-pointer ${
                             selected
                               ? "border-primary bg-primary/10 text-primary shadow-sm"
                               : "border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#131626] text-slate-600 dark:text-zinc-400"
@@ -660,7 +660,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                         onClick={() =>
                           speak("Prepárate, tres, dos, uno, a entrenar", 1.0, voiceRate)
                         }
-                        className="text-cyan-600 dark:text-cyan-400 font-bold underline hover:opacity-80 active:scale-95 cursor-pointer"
+                        className="text-cyan-600 dark:text-cyan-400 font-bold underline hover:opacity-80 cursor-pointer"
                       >
                         🔊 Probar Voz
                       </button>
@@ -677,7 +677,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                   />
                   <div className="flex gap-2">
                     <button
-                      onClick={() => setEquipmentPreference("bodyweight")} className={`flex-1 h-12 rounded-2xl font-mono text-xs font-bold transition-all active:scale-95 cursor-pointer ${ equipmentPreference ==="bodyweight"
+                      onClick={() => setEquipmentPreference("bodyweight")} className={`flex-1 h-12 rounded-2xl font-mono text-xs font-bold transition-all cursor-pointer ${ equipmentPreference ==="bodyweight"
                           ? "border-primary bg-primary/10 text-primary shadow-sm"
                           : "border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#131626] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
                       }`}
@@ -685,7 +685,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                       SIN MATERIAL
                     </button>
                     <button
-                      onClick={() => setEquipmentPreference("dumbbells")} className={`flex-1 h-12 rounded-2xl font-mono text-xs font-bold transition-all active:scale-95 cursor-pointer ${ equipmentPreference ==="dumbbells"
+                      onClick={() => setEquipmentPreference("dumbbells")} className={`flex-1 h-12 rounded-2xl font-mono text-xs font-bold transition-all cursor-pointer ${ equipmentPreference ==="dumbbells"
                           ? "border-primary bg-primary/10 text-primary shadow-sm"
                           : "border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#131626] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
                       }`}
@@ -742,7 +742,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                             setOtaError(msg);
                           }
                         }}
-                        className="w-full h-12 bg-primary hover:bg-emerald-600 text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 active:scale-95 transition-all shadow-sm border-primary cursor-pointer"
+                        className="w-full h-12 bg-primary hover:bg-emerald-600 text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm border-primary cursor-pointer"
                       >
                         <RefreshCw className="w-4 h-4" />
                         Comprobar Actualizaciones
@@ -783,7 +783,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                                   setHasInstallPermission(ok);
                                 }, 1500);
                               }}
-                              className="h-8 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer shadow-sm"
+                              className="h-8 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                             >
                               <span>Conceder permiso en Ajustes</span>
                             </button>
@@ -815,7 +815,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                               setOtaError(result.error || "Fallo en la descarga interna. Puedes descargar desde el navegador.");
                             }
                           }}
-                          className="w-full h-12 bg-primary hover:bg-emerald-600 text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm border-primary hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
+                          className="w-full h-12 bg-primary hover:bg-emerald-600 text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm border-primary hover:scale-[1.02] transition-all cursor-pointer"
                         >
                           <Download className="w-4 h-4" />
                           Descargar e Instalar v{otaInfo.version}
@@ -889,7 +889,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                         <p className="text-xs text-zinc-400">{otaError}</p>
                         <button
                           onClick={() => setOtaStatus("idle")}
-                          className="w-full h-10 mt-1 bg-inset hover:bg-inset-strong text-white font-bold rounded-xl flex items-center justify-center gap-2 text-xs active:scale-95 transition-all cursor-pointer"
+                          className="w-full h-10 mt-1 bg-inset hover:bg-inset-strong text-white font-bold rounded-xl flex items-center justify-center gap-2 text-xs transition-all cursor-pointer"
                         >
                           <RefreshCw className="w-4 h-4" />
                           Reintentar
@@ -942,7 +942,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     <button
                       disabled={syncStatus === "syncing"}
                       onClick={handleExportBackup}
-                      className="w-full h-12 bg-slate-50 dark:bg-[#181d2e] border-primary/30 rounded-xl flex items-center justify-center gap-2 hover:bg-primary/10 active:scale-95 transition-all text-primary-strong cursor-pointer"
+                      className="w-full h-12 bg-slate-50 dark:bg-[#181d2e] border-primary/30 rounded-xl flex items-center justify-center gap-2 hover:bg-primary/10 transition-all text-primary-strong cursor-pointer"
                     >
                       <Download className="w-5 h-5" />
                       <span className="font-bold text-sm">
@@ -950,7 +950,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                       </span>
                     </button>
 
-                    <label className="w-full h-12 bg-slate-50 dark:bg-[#181d2e] rounded-xl flex items-center justify-center gap-2 text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-white/5 active:scale-95 transition-all cursor-pointer">
+                    <label className="w-full h-12 bg-slate-50 dark:bg-[#181d2e] rounded-xl flex items-center justify-center gap-2 text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-all cursor-pointer">
                       <Upload className="w-4 h-4 text-primary" />
                       <span className="text-sm font-semibold">Restaurar Copia de Seguridad</span>
                       <input
@@ -990,7 +990,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     {!showResetConfirm ? (
                       <button
                         onClick={() => setShowResetConfirm(true)}
-                        className="w-full h-10 bg-slate-50 dark:bg-[#181d2e] border-red-500/20 flex items-center justify-center gap-2 rounded-lg text-danger hover:bg-danger/10 active:scale-95 transition-all mt-2 cursor-pointer"
+                        className="w-full h-10 bg-slate-50 dark:bg-[#181d2e] border-red-500/20 flex items-center justify-center gap-2 rounded-lg text-danger hover:bg-danger/10 transition-all mt-2 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                         <span className="text-xs font-bold">Borrar todos los datos locales</span>

@@ -130,7 +130,7 @@ export default function RoutineDetailModal({
               {/* Top Close Button */}
               <button
                 onClick={onClose}
-                className="fx-media absolute top-3.5 right-4 w-10 h-10 rounded-full bg-scrim/60 backdrop-blur-md flex items-center justify-center text-zinc-300 hover:text-white hover:bg-scrim/80 active:scale-95 transition-all z-20 cursor-pointer"
+                className="fx-media absolute top-3.5 right-4 w-10 h-10 rounded-full bg-scrim/60 backdrop-blur-md flex items-center justify-center text-zinc-300 hover:text-white hover:bg-scrim/80 transition-all z-20 cursor-pointer"
                 aria-label="Cerrar"
               >
                 <X className="w-5 h-5" />
@@ -262,7 +262,7 @@ export default function RoutineDetailModal({
             <div className="p-4 bg-white/95 dark:bg-[#0d101a]/95 backdrop-blur-md border-t border-slate-200 dark:border-white/10 flex-shrink-0 flex gap-2 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg z-30">
               <button
                 onClick={() => handleStartWorkoutFlow(0)}
-                className="w-full h-14 bg-primary hover:brightness-105 text-black font-bold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md border-primary/40 active:scale-95 transition-all cursor-pointer"
+                className="w-full h-14 bg-primary hover:brightness-105 text-black font-bold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md border-primary/40 transition-all cursor-pointer"
               >
                 <Play className="w-5 h-5 fill-current" />
                 <span>{mode === "guided" ? "INICIAR ENTRENAMIENTO GUIADO" : "INICIAR MODO INDIVIDUAL"}</span>

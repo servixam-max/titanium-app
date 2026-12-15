@@ -563,7 +563,7 @@ export default function WeightPage() {
               setShowInput(true);
               haptics.light();
             }}
-            className="w-full h-12 bg-primary text-black font-bold text-sm rounded-2xl shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer border-primary/40"
+            className="w-full h-12 bg-primary text-black font-bold text-sm rounded-2xl shadow-sm hover:brightness-105 transition-all flex items-center justify-center gap-2 cursor-pointer border-primary/40"
           >
             <Plus className="w-5 h-5" />
             Registrar Nuevo Pesaje
@@ -593,28 +593,28 @@ export default function WeightPage() {
                 <button
                   type="button"
                   onClick={() => adjustInput(-1.0)}
-                  className="px-3 py-2 fx-inset rounded-xl text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white active:scale-90 transition-all"
+                  className="px-3 py-2 fx-inset rounded-xl text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition-all"
                 >
                   -1 kg
                 </button>
                 <button
                   type="button"
                   onClick={() => adjustInput(-0.1)}
-                  className="px-3 py-2 fx-inset rounded-xl text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white active:scale-90 transition-all"
+                  className="px-3 py-2 fx-inset rounded-xl text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition-all"
                 >
                   -0.1
                 </button>
                 <button
                   type="button"
                   onClick={() => adjustInput(0.1)}
-                  className="px-3 py-2 fx-inset rounded-xl text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white active:scale-90 transition-all"
+                  className="px-3 py-2 fx-inset rounded-xl text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition-all"
                 >
                   +0.1
                 </button>
                 <button
                   type="button"
                   onClick={() => adjustInput(1.0)}
-                  className="px-3 py-2 fx-inset rounded-xl text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white active:scale-90 transition-all"
+                  className="px-3 py-2 fx-inset rounded-xl text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition-all"
                 >
                   +1 kg
                 </button>
@@ -637,7 +637,7 @@ export default function WeightPage() {
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="w-full h-12 bg-primary text-black font-bold text-sm rounded-xl shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2 mt-4 cursor-pointer border-primary/40"
+              className="w-full h-12 bg-primary text-black font-bold text-sm rounded-xl shadow-sm hover:brightness-105 transition-all flex items-center justify-center gap-2 mt-4 cursor-pointer border-primary/40"
             >
               <CheckCircle2 className="w-4 h-4" />
               {isSaving ? "Guardando..." : "Confirmar Pesaje"}
@@ -725,7 +725,7 @@ export default function WeightPage() {
                   <button
                     type="button"
                     onClick={handleSaveGoal}
-                    className="flex-1 h-12 rounded-xl bg-primary text-sm font-bold text-black transition-all active:scale-95"
+                    className="flex-1 h-12 rounded-xl bg-primary text-sm font-bold text-black transition-all"
                   >
                     Guardar objetivo
                   </button>
@@ -735,7 +735,7 @@ export default function WeightPage() {
                       setShowGoalInput(false);
                       setGoalError(null);
                     }}
-                    className="h-12 px-4 rounded-xl bg-[var(--fx-inset)] text-sm font-semibold text-foreground transition-all active:scale-95"
+                    className="h-12 px-4 rounded-xl bg-[var(--fx-inset)] text-sm font-semibold text-foreground transition-all"
                   >
                     Cancelar
                   </button>
@@ -782,7 +782,7 @@ export default function WeightPage() {
                     type="button"
                     onClick={openGoalEditor}
                     aria-label="Editar objetivo de peso"
-                    className="h-11 min-w-11 px-3 rounded-xl bg-[var(--fx-inset)] text-[12px] font-semibold text-foreground transition-all active:scale-95"
+                    className="h-11 min-w-11 px-3 rounded-xl bg-[var(--fx-inset)] text-[12px] font-semibold text-foreground transition-all"
                   >
                     Editar
                   </button>
@@ -790,7 +790,7 @@ export default function WeightPage() {
                     type="button"
                     onClick={handleClearGoal}
                     aria-label="Quitar objetivo de peso"
-                    className="h-11 min-w-11 px-3 rounded-xl bg-[var(--fx-inset)] text-[12px] font-semibold text-foreground transition-all active:scale-95"
+                    className="h-11 min-w-11 px-3 rounded-xl bg-[var(--fx-inset)] text-[12px] font-semibold text-foreground transition-all"
                   >
                     Quitar
                   </button>
@@ -805,7 +805,7 @@ export default function WeightPage() {
                 <button
                   type="button"
                   onClick={openGoalEditor}
-                  className="mt-3 w-full h-12 rounded-xl bg-primary text-[14px] font-bold text-black transition-all active:scale-95"
+                  className="mt-3 w-full h-12 rounded-xl bg-primary text-[14px] font-bold text-black transition-all"
                 >
                   Fijar objetivo
                 </button>
@@ -884,7 +884,7 @@ export default function WeightPage() {
                   setShowInput(true);
                   haptics.light();
                 }}
-                className="mt-5 w-full h-12 rounded-2xl bg-primary text-sm font-bold text-black transition-all active:scale-95"
+                className="mt-5 w-full h-12 rounded-2xl bg-primary text-sm font-bold text-black transition-all"
               >
                 Registrar mi primer pesaje
               </button>

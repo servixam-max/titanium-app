@@ -1,5 +1,12 @@
-// Haptic feedback utility with fallback for unsupported devices
-// Patterns: success, error, tick, countdown, complete, light, doubleTick, restStart
+/**
+ * Respuesta táctil: desactivada a propósito.
+ *
+ * La vibración al pulsar se probó y el dueño la rechazó ("hace cosas raras al
+ * pulsar"). La regla de la casa es que la app no vibre: el feedback es color y,
+ * como mucho, transición de ruta. Se conserva la API porque la usan muchos
+ * componentes, pero todas las llamadas son no-op y aquí no queda ninguna
+ * referencia a `navigator.vibrate`, para que ninguna sesión futura la reintroduzca.
+ */
 
 export type HapticPattern =
   | "success"
@@ -11,29 +18,8 @@ export type HapticPattern =
   | "doubleTick"
   | "restStart";
 
-const PATTERNS: Record<HapticPattern, number | number[]> = {
-  success: [80, 40, 80],
-  error: [120, 60, 120, 60, 120],
-  tick: 30,
-  countdown: [50, 30, 50, 30, 100],
-  complete: 300,
-  light: 50,
-  doubleTick: [40, 30, 40],
-  restStart: 60,
-};
-
-function vibrate(pattern: number | number[]): void {
-  if (typeof navigator === "undefined" || !("vibrate" in navigator)) return;
-  try {
-    navigator.vibrate(pattern);
-  } catch {
-    // ignore unsupported vibration errors
-  }
-}
-
-export function haptic(pattern: HapticPattern): void {
-  vibrate(PATTERNS[pattern]);
-}
+/** No hace nada: la vibración está descartada por decisión de producto. */
+export function haptic(_pattern: HapticPattern): void {}
 
 // Convenience exports used by audio.ts and components
 export const haptics = {

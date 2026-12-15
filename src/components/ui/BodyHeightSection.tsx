@@ -135,7 +135,7 @@ export default function BodyHeightSection({ userId }: BodyHeightSectionProps) {
         <button
           type="button"
           onClick={guardar}
-          className="w-full h-12 bg-primary text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 active:scale-95 transition-all shadow-sm border-primary cursor-pointer"
+          className="w-full h-12 bg-primary text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm border-primary cursor-pointer"
         >
           Guardar altura
         </button>
@@ -144,7 +144,7 @@ export default function BodyHeightSection({ userId }: BodyHeightSectionProps) {
           <button
             type="button"
             onClick={restablecer}
-            className="w-full h-12 rounded-2xl bg-inset border border-hairline text-xs font-bold text-foreground active:scale-95 transition-all cursor-pointer"
+            className="w-full h-12 rounded-2xl bg-inset border border-hairline text-xs font-bold text-foreground transition-all cursor-pointer"
           >
             Volver a 1,75 m
           </button>

@@ -22,10 +22,17 @@ Ocho perfiles, ocho lentes, mismo briefing con datos medidos. Coincidencia ampli
 | Visor 3D bajo demanda y DPR máximo 1,5 | charizard | M |
 | Paginar el historial cuando crezca | charizard | M |
 | Instalar el APK y mirar el WebView real (no solo Playwright) | rotom | S |
+| Un solo dueño del espacio de la barra superior (había espaciador + `pt-[56px]` duplicado) | alakazam | S |
+| Formalizar variantes de tarjeta y quitar degradados hex locales de Estadísticas | alakazam | M |
+| Reutilizar una sola estructura de estado vacío entre Historial y Peso | alakazam | M |
 
 Nadie pidió más animaciones ni un rediseño global; dos bots dijeron explícitamente
-que no tocarían los tokens ni la navegación. `alakazam` no llegó a responder (fallo
-al arrancar), así que la lente de arquitectura queda pendiente.
+que no tocarían los tokens ni la navegación. Alakazam respondió más tarde y puso el
+dedo en tres incoherencias reales: el espacio de la barra superior estaba duplicado
+(espaciador + `pt-[56px]`), Estadísticas mezcla `fx-card` con degradados propios, y
+los estados vacíos de Historial y Peso no comparten estructura. También señaló lo que
+el resto no vio: `globals.css` hundía **todo** lo pulsable con `scale(0.975)` y
+`haptics` vibraba con `navigator.vibrate`, las dos cosas rechazadas por el dueño.
 
 **Añadidos al plan por esta revisión**: V2.0 (3D bajo demanda), V4.5 (contratos de
 CI visual) y V0 (mirar el APK real antes de cada fase).
@@ -114,17 +121,21 @@ principales visibles sin scroll.
 
 | Métrica | Antes | Ahora | Objetivo |
 |---|---|---|---|
-| Alto total de la home a 390 px | 1.344 px | **1.226 px** | ≤ 900 px |
-| Alto del contenido (`main`) | — | **1.018 px** | ≤ 844 px |
+| Alto total de la home a 390 px | 1.344 px | **1.165 px** | ≤ 900 px |
+| Alto del contenido (`main`) | 1.018 px | **957 px** | ≤ 844 px |
 | Fichas de día visibles al abrir | 18 | 0 (1 fila «Cambiar de día») | 0 |
 | CTA verdes en Peso vacío | 3 | 3 | 1 |
 | Mensajes de vacío en Peso | 2 | 2 | 1 |
 | Objetivos táctiles < 44 px | — | pestañas de la home a 36 px | 0 |
 | Desbordamiento horizontal | 0 | 0 | 0 |
+| Reglas de `scale` al pulsar | 1 global + 18 clases | **0** | 0 |
+| Referencias a `navigator.vibrate` | 1 | **0** | 0 |
 
-Hecho ya en esta ronda: V1.1 (selector plegado) y V1.3 (Crear y Todas las rutinas
-en una fila de dos). El alto del contenido baja 118 px y la primera pantalla ya
-solo tiene un CTA: «Empezar».
+Hecho ya en esta ronda: V1.1 (selector plegado), V1.3 (Crear y Todas las rutinas
+en una fila de dos), V1.4 parcial (fuera el padding superior duplicado) y la
+limpieza táctil: **la app ya no vibra ni hunde nada al pulsar**, solo cambia de
+color. El alto total baja 179 px y la primera pantalla queda con un solo CTA:
+«Empezar».
 
 ## Orden de entrega
 

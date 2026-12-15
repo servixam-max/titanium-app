@@ -172,7 +172,7 @@ export default function RoutineCard({
             haptics.impact();
             onClick?.();
           }}
-          className="h-9 px-4 rounded-xl bg-primary hover:brightness-105 text-black font-bold text-xs flex items-center gap-1.5 shadow-sm border-primary/40 active:scale-95 transition-all cursor-pointer"
+          className="h-9 px-4 rounded-xl bg-primary hover:brightness-105 text-black font-bold text-xs flex items-center gap-1.5 shadow-sm border-primary/40 transition-all cursor-pointer"
         >
           <Play className="w-3.5 h-3.5 fill-current" />
           <span>Comenzar</span>
@@ -248,7 +248,7 @@ export default function RoutineCard({
                       }
                     }}
                     title="Entrenar este ejercicio en modo individual"
-                    className="w-9 h-9 rounded-xl bg-primary/10 hover:bg-primary hover:text-black text-emerald-700 dark:text-primary border-primary/30 flex items-center justify-center transition-all active:scale-90 cursor-pointer flex-shrink-0 shadow-sm"
+                    className="w-9 h-9 rounded-xl bg-primary/10 hover:bg-primary hover:text-black text-emerald-700 dark:text-primary border-primary/30 flex items-center justify-center transition-all cursor-pointer flex-shrink-0 shadow-sm"
                   >
                     <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                   </button>

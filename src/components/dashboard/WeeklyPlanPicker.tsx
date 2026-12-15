@@ -41,7 +41,7 @@ function PlanSemanalCard({ plan, activo, onElegir }: PlanSemanalCardProps) {
         onElegir(plan.id);
       }}
       aria-pressed={activo}
-      className={`relative flex w-full flex-col gap-3 overflow-hidden rounded-2xl p-4 text-left transition-all active:scale-[0.99] ${
+      className={`relative flex w-full flex-col gap-3 overflow-hidden rounded-2xl p-4 text-left transition-all ${
         activo
           ? "border border-primary/60 bg-white shadow-sm dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] dark:shadow-md"
           : "border border-slate-200 bg-white hover:border-slate-300 dark:border-white/10 dark:bg-[#131626] dark:hover:border-white/20"

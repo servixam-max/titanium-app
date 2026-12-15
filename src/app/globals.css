@@ -492,13 +492,11 @@ body {
   color: #FFFFFF;
 }
 
-/* Respuesta táctil discreta, como en iOS */
+/* Respuesta táctil discreta: solo color, sin mover el elemento.
+   El hundido al pulsar (`transform: scale`) se probó y se rechazó: el dueño lo
+   describió como "hace cosas raras al pulsar". Aquí no se escala nada. */
 .fx-press {
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, opacity 140ms ease;
-}
-
-.fx-press:active {
-  transform: scale(0.975);
+  transition: background-color 140ms ease, opacity 140ms ease;
 }
 
 /* Control segmentado (navegación tipo iOS) */

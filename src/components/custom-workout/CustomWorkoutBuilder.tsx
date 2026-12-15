@@ -432,28 +432,28 @@ export default function CustomWorkoutBuilder({
             <div className="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
               <button
                 onClick={() => loadPreset("tabata")}
-                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-500/20 to-orange-500/20 border-rose-500/30 px-3 py-1.5 text-xs font-bold text-rose-300 hover:bg-rose-500/30 transition-all active:scale-95"
+                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-500/20 to-orange-500/20 border-rose-500/30 px-3 py-1.5 text-xs font-bold text-rose-300 hover:bg-rose-500/30 transition-all"
               >
                 <Flame className="h-3.5 w-3.5 text-rose-400" />
                 Tabata 20/10 (Cardio)
               </button>
               <button
                 onClick={() => loadPreset("hiit")}
-                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-500/20 border-amber-500/30 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/30 transition-all active:scale-95"
+                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-500/20 border-amber-500/30 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/30 transition-all"
               >
                 <Timer className="h-3.5 w-3.5 text-amber-400" />
                 Super HIIT (30/15)
               </button>
               <button
                 onClick={() => loadPreset("push")}
-                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border-cyan-500/30 px-3 py-1.5 text-xs font-bold text-cyan-300 hover:bg-cyan-500/30 transition-all active:scale-95"
+                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border-cyan-500/30 px-3 py-1.5 text-xs font-bold text-cyan-300 hover:bg-cyan-500/30 transition-all"
               >
                 <Dumbbell className="h-3.5 w-3.5 text-cyan-400" />
                 Fuerza Empuje
               </button>
               <button
                 onClick={() => loadPreset("legs")}
-                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border-emerald-500/30 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/30 transition-all active:scale-95"
+                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border-emerald-500/30 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/30 transition-all"
               >
                 <Layers className="h-3.5 w-3.5 text-emerald-400" />
                 Pierna & Glúteo
@@ -729,7 +729,7 @@ export default function CustomWorkoutBuilder({
                             haptics.tick();
                             handleUpdateItem(item.uid, { sets: Math.max(1, item.sets - 1) });
                           }}
-                          className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white font-bold hover:bg-slate-300 dark:hover:bg-white/20 active:scale-95 cursor-pointer"
+                          className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white font-bold hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer"
                         >
                           -
                         </button>
@@ -741,7 +741,7 @@ export default function CustomWorkoutBuilder({
                             haptics.tick();
                             handleUpdateItem(item.uid, { sets: Math.min(10, item.sets + 1) });
                           }}
-                          className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white font-bold hover:bg-slate-300 dark:hover:bg-white/20 active:scale-95 cursor-pointer"
+                          className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white font-bold hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer"
                         >
                           +
                         </button>
@@ -765,7 +765,7 @@ export default function CustomWorkoutBuilder({
                                   targetReps: Math.max(1, item.targetReps - 2),
                                 });
                               }}
-                              className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 active:scale-95 cursor-pointer"
+                              className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer"
                             >
                               -
                             </button>
@@ -779,7 +779,7 @@ export default function CustomWorkoutBuilder({
                                   targetReps: Math.min(50, item.targetReps + 2),
                                 });
                               }}
-                              className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 active:scale-95 cursor-pointer"
+                              className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer"
                             >
                               +
                             </button>
@@ -799,7 +799,7 @@ export default function CustomWorkoutBuilder({
                                   restSeconds: Math.max(15, item.restSeconds - 15),
                                 });
                               }}
-                              className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 active:scale-95 cursor-pointer"
+                              className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer"
                             >
                               -
                             </button>
@@ -813,7 +813,7 @@ export default function CustomWorkoutBuilder({
                                   restSeconds: Math.min(240, item.restSeconds + 15),
                                 });
                               }}
-                              className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 active:scale-95 cursor-pointer"
+                              className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer"
                             >
                               +
                             </button>
@@ -881,7 +881,7 @@ export default function CustomWorkoutBuilder({
                                     workSeconds: Math.max(10, item.workSeconds - 5),
                                   });
                                 }}
-                                className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 active:scale-95 cursor-pointer"
+                                className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer"
                               >
                                 -
                               </button>
@@ -895,7 +895,7 @@ export default function CustomWorkoutBuilder({
                                     workSeconds: Math.min(180, item.workSeconds + 5),
                                   });
                                 }}
-                                className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 active:scale-95 cursor-pointer"
+                                className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer"
                               >
                                 +
                               </button>
@@ -915,7 +915,7 @@ export default function CustomWorkoutBuilder({
                                     restSeconds: Math.max(5, item.restSeconds - 5),
                                   });
                                 }}
-                                className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 active:scale-95 cursor-pointer"
+                                className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer"
                               >
                                 -
                               </button>
@@ -929,7 +929,7 @@ export default function CustomWorkoutBuilder({
                                     restSeconds: Math.min(180, item.restSeconds + 5),
                                   });
                                 }}
-                                className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 active:scale-95 cursor-pointer"
+                                className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer"
                               >
                                 +
                               </button>
@@ -1103,7 +1103,7 @@ export default function CustomWorkoutBuilder({
 
                       <button
                         onClick={() => handleAddExercise(exercise)}
-                        className={`flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all cursor-pointer active:scale-95 ${
+                        className={`flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all cursor-pointer ${
                           count > 0
                             ? "bg-primary text-black shadow-sm font-bold"
                             : "bg-slate-100 dark:bg-white/10 text-slate-800 dark:text-white hover:bg-slate-200 dark:hover:bg-white/20"
@@ -1164,7 +1164,7 @@ export default function CustomWorkoutBuilder({
             <button
               onClick={() => handleStart("guided")}
               disabled={selectedItems.length === 0}
-              className="flex items-center justify-center gap-2 rounded-2xl bg-primary hover:bg-emerald-600 py-3 px-3 text-xs font-bold text-black shadow-sm border-primary transition-all active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-primary hover:bg-emerald-600 py-3 px-3 text-xs font-bold text-black shadow-sm border-primary transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
             >
               <Play className="h-4 w-4 fill-current" />
               <span>Modo Guiado</span>
@@ -1173,7 +1173,7 @@ export default function CustomWorkoutBuilder({
             <button
               onClick={() => handleStart("individual")}
               disabled={selectedItems.length === 0}
-              className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 py-3 px-3 text-xs font-semibold text-white shadow-lg transition-all hover:brightness-110 active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 py-3 px-3 text-xs font-semibold text-white shadow-lg transition-all hover:brightness-110 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
             >
               <Dumbbell className="h-4 w-4" />
               <span>Modo Libre</span>

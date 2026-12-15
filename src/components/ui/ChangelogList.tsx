@@ -76,7 +76,7 @@ export default function ChangelogList({
         <button
           type="button"
           onClick={onRetry}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 text-xs font-bold text-slate-700 transition-all active:scale-95 dark:bg-white/5 dark:text-white"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 text-xs font-bold text-slate-700 transition-all dark:bg-white/5 dark:text-white"
         >
           <RefreshCw className="h-4 w-4" />
           Reintentar
@@ -111,7 +111,7 @@ export default function ChangelogList({
               type="button"
               onClick={() => toggle(entry.version)}
               aria-expanded={isOpen}
-              className="fx-press flex min-h-[48px] w-full items-center gap-3 p-4 text-left active:scale-[0.99]"
+              className="fx-press flex min-h-[48px] w-full items-center gap-3 p-4 text-left"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Tag className="h-4 w-4" />
@@ -173,7 +173,7 @@ export default function ChangelogList({
         <button
           type="button"
           onClick={() => setShowAll((v) => !v)}
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 text-xs font-semibold text-slate-600 transition-all active:scale-95 dark:bg-white/5 dark:text-zinc-300"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 text-xs font-semibold text-slate-600 transition-all dark:bg-white/5 dark:text-zinc-300"
         >
           {showAll ? (
             <>

@@ -155,7 +155,7 @@ export default function VoiceLoggerButton({ onParsed, className }: VoiceLoggerBu
         type="button"
         onClick={toggleListening}
         className={cn(
-          "relative flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all active:scale-95 cursor-pointer shadow-sm",
+          "relative flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer shadow-sm",
           isListening
             ? "bg-primary text-black border-primary/50 shadow-md animate-pulse font-bold"
             : "bg-white dark:bg-[#131626] border-slate-200 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-primary/40"

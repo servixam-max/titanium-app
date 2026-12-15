@@ -79,7 +79,7 @@ export default function WarmupModal({
               <button
                 type="button"
                 onClick={onStartWarmup}
-                className="w-full h-13 bg-primary hover:brightness-105 text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-md border-primary/40 active:scale-95 transition-all cursor-pointer"
+                className="w-full h-13 bg-primary hover:brightness-105 text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-md border-primary/40 transition-all cursor-pointer"
               >
                 <Flame className="w-4 h-4 fill-current" />
                 <span>SÍ, CALENTAR PRIMERO</span>
@@ -88,7 +88,7 @@ export default function WarmupModal({
               <button
                 type="button"
                 onClick={onSkipWarmup}
-                className="w-full h-12 rounded-2xl bg-white dark:bg-[#131626] hover:bg-slate-50 dark:hover:bg-[#181d2e] active:scale-98 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
+                className="w-full h-12 rounded-2xl bg-white dark:bg-[#131626] hover:bg-slate-50 dark:hover:bg-[#181d2e] text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
               >
                 <Zap className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                 <span>NO, IR DIRECTO AL ENTRENO</span>

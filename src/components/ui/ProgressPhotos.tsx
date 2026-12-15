@@ -341,7 +341,7 @@ export default function ProgressPhotos({ userId, weights = [] }: ProgressPhotosP
           type="button"
           onClick={() => openPicker("camera")}
           disabled={busy}
-          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-black transition-all active:scale-95 disabled:opacity-60"
+          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-black transition-all disabled:opacity-60"
         >
           <Camera className="w-4 h-4" aria-hidden="true" />
           Hacer foto
@@ -350,7 +350,7 @@ export default function ProgressPhotos({ userId, weights = [] }: ProgressPhotosP
           type="button"
           onClick={() => openPicker("gallery")}
           disabled={busy}
-          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[var(--fx-inset)] text-sm font-semibold text-foreground transition-all active:scale-95 disabled:opacity-60"
+          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[var(--fx-inset)] text-sm font-semibold text-foreground transition-all disabled:opacity-60"
         >
           <ImagePlus className="w-4 h-4" aria-hidden="true" />
           Galería
@@ -452,7 +452,7 @@ export default function ProgressPhotos({ userId, weights = [] }: ProgressPhotosP
               type="button"
               onClick={cancelPending}
               disabled={busy}
-              className="h-12 rounded-xl bg-[var(--fx-card)] text-sm font-semibold text-foreground transition-all active:scale-95 disabled:opacity-60"
+              className="h-12 rounded-xl bg-[var(--fx-card)] text-sm font-semibold text-foreground transition-all disabled:opacity-60"
             >
               Descartar
             </button>
@@ -460,7 +460,7 @@ export default function ProgressPhotos({ userId, weights = [] }: ProgressPhotosP
               type="button"
               onClick={savePending}
               disabled={busy}
-              className="h-12 rounded-xl bg-primary text-sm font-bold text-black transition-all active:scale-95 disabled:opacity-60"
+              className="h-12 rounded-xl bg-primary text-sm font-bold text-black transition-all disabled:opacity-60"
             >
               {busy ? "Guardando…" : "Guardar foto"}
             </button>

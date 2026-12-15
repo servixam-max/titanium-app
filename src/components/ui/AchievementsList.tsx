@@ -117,7 +117,7 @@ export default function AchievementsList({ achievements, className }: Achievemen
                 setSelectedAchievement(achievement);
               }}
               className={cn(
-                "p-3 rounded-2xl text-left transition-all relative overflow-hidden flex flex-col justify-between min-h-[115px] cursor-pointer active:scale-98",
+                "p-3 rounded-2xl text-left transition-all relative overflow-hidden flex flex-col justify-between min-h-[115px] cursor-pointer",
                 achievement.isUnlocked
                   ? "bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-primary/50 shadow-sm dark:shadow-md hover:border-primary/80"
                   : "bg-slate-50 dark:bg-[#131626] border-slate-200 dark:border-white/5 opacity-70 hover:opacity-100 hover:border-slate-300 dark:hover:border-white/10"
@@ -240,7 +240,7 @@ export default function AchievementsList({ achievements, className }: Achievemen
                       haptics.tick();
                       setSelectedAchievement(null);
                     }}
-                    className="w-full py-2.5 rounded-xl bg-primary text-black font-bold text-xs transition-all shadow-sm cursor-pointer active:scale-95 border-primary/40"
+                    className="w-full py-2.5 rounded-xl bg-primary text-black font-bold text-xs transition-all shadow-sm cursor-pointer border-primary/40"
                   >
                     Entendido
                   </button>

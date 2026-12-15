@@ -92,7 +92,7 @@ export function WhatsNewContent({
         <button
           type="button"
           onClick={onDismiss}
-          className="mt-5 flex h-12 w-full shrink-0 items-center justify-center rounded-2xl bg-primary text-sm font-bold text-black transition-all active:scale-95"
+          className="mt-5 flex h-12 w-full shrink-0 items-center justify-center rounded-2xl bg-primary text-sm font-bold text-black transition-all"
         >
           Entendido
         </button>

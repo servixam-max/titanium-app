@@ -62,7 +62,7 @@ export default function ExerciseDetailModal({
                 haptics.selection();
                 onClose();
               }}
-              className="fx-media absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-scrim/60 backdrop-blur-md border-hairline text-white flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+              className="fx-media absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-scrim/60 backdrop-blur-md border-hairline text-white flex items-center justify-center transition-transform cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -158,7 +158,7 @@ export default function ExerciseDetailModal({
                   haptics.impact();
                   onStartExercise(exercise);
                 }}
-                className="w-full h-14 bg-primary hover:brightness-105 text-black font-bold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md border-primary/40 active:scale-98 transition-all cursor-pointer"
+                className="w-full h-14 bg-primary hover:brightness-105 text-black font-bold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md border-primary/40 transition-all cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" />
                 <span>Entrenar este ejercicio ahora</span>

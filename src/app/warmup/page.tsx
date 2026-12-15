@@ -251,7 +251,7 @@ function WarmupContent() {
           <div className="w-full max-w-sm space-y-3 pb-[env(safe-area-inset-bottom,0px)]">
             <button
               onClick={handleSkipToWorkout}
-              className="w-full h-14 bg-primary text-black font-bold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md hover:brightness-105 active:scale-95 transition-all cursor-pointer border-primary/40"
+              className="w-full h-14 bg-primary text-black font-bold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md hover:brightness-105 transition-all cursor-pointer border-primary/40"
             >
               <Play className="w-5 h-5 fill-current" />
               <span>Empezar Entrenamiento Ya</span>
@@ -435,7 +435,7 @@ function WarmupContent() {
             <div className="flex gap-2.5">
               <button
                 onClick={() => setShowExitConfirm(true)}
-                className="h-12 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-[#131626] dark:hover:bg-[#181d2e] text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs rounded-2xl flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                className="h-12 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-[#131626] dark:hover:bg-[#181d2e] text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs rounded-2xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
               >
                 <SkipForward className="w-4 h-4" />
                 <span>Saltar</span>
@@ -443,7 +443,7 @@ function WarmupContent() {
 
               <button
                 onClick={() => setIsPaused((p) => !p)}
-                className="h-12 px-4 bg-slate-100 dark:bg-[#131626] text-slate-700 dark:text-zinc-300 font-bold text-xs rounded-2xl flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
+                className="h-12 px-4 bg-slate-100 dark:bg-[#131626] text-slate-700 dark:text-zinc-300 font-bold text-xs rounded-2xl flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {isPaused ? <Play className="w-4 h-4 text-primary" /> : <Pause className="w-4 h-4" />}
                 <span>{isPaused ? "Reanudar" : "Pausar"}</span>
@@ -452,7 +452,7 @@ function WarmupContent() {
               {phase === "prep" && (
                 <button
                   onClick={() => startExercise(0)}
-                  className="flex-1 h-12 bg-primary text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all cursor-pointer border-primary/40"
+                  className="flex-1 h-12 bg-primary text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer border-primary/40"
                 >
                   <span>Empezar ya</span>
                   <ArrowRight className="w-4 h-4" />
@@ -462,7 +462,7 @@ function WarmupContent() {
               {phase === "transition" && (
                 <button
                   onClick={() => startExercise(currentExerciseIndex + 1)}
-                  className="flex-1 h-12 bg-amber-500 text-white font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all cursor-pointer border-amber-400/40"
+                  className="flex-1 h-12 bg-amber-500 text-white font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer border-amber-400/40"
                 >
                   <span>Empezar ya</span>
                   <ArrowRight className="w-4 h-4" />
@@ -478,7 +478,7 @@ function WarmupContent() {
                       startTransition(currentExerciseIndex + 1);
                     }
                   }}
-                  className="flex-1 h-12 bg-primary text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all cursor-pointer border-primary/40"
+                  className="flex-1 h-12 bg-primary text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer border-primary/40"
                 >
                   <span>
                     {currentExerciseIndex >= warmUpExercises.length - 1

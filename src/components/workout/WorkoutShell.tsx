@@ -57,7 +57,7 @@ export default function WorkoutShell({
         {showBack ? (
           <button
             onClick={onBack}
-            className="flex items-center gap-1 h-9 px-1.5 text-slate-800 dark:text-white hover:opacity-80 active:scale-95 cursor-pointer"
+            className="flex items-center gap-1 h-9 px-1.5 text-slate-800 dark:text-white hover:opacity-80 cursor-pointer"
             aria-label="Volver atrás"
           >
             <ArrowLeft className={focusMode ? "w-4 h-4 text-slate-500 dark:text-zinc-400" : "w-6 h-6 text-slate-800 dark:text-white"} />
@@ -90,7 +90,7 @@ export default function WorkoutShell({
           <button
             onClick={toggleFocus}
             className={cn(
-              "flex items-center justify-center w-9 h-9 rounded-xl transition-all active:scale-95 cursor-pointer",
+              "flex items-center justify-center w-9 h-9 rounded-xl transition-all cursor-pointer",
               focusMode
                 ? "bg-primary/20 text-emerald-700 dark:text-primary border-primary/40 shadow-sm"
                 : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
@@ -104,7 +104,7 @@ export default function WorkoutShell({
           {onToggleAudio && !focusMode && (
             <button
               onClick={onToggleAudio}
-              className="flex items-center justify-center w-9 h-9 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white active:scale-95 cursor-pointer"
+              className="flex items-center justify-center w-9 h-9 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               title={audioEnabled ? "Desactivar audio" : "Activar audio"}
             >
               {audioEnabled ? (

@@ -262,7 +262,7 @@ export default function UpdateChecker() {
                     setHasPermission(ok);
                   }, 1500);
                 }}
-                className="w-full h-8 bg-amber-500 text-white font-bold text-[13px] rounded-lg flex items-center justify-center active:scale-95 cursor-pointer shadow-sm"
+                className="w-full h-8 bg-amber-500 text-white font-bold text-[13px] rounded-lg flex items-center justify-center cursor-pointer shadow-sm"
               >
                 Conceder en Ajustes
               </button>
@@ -298,7 +298,7 @@ export default function UpdateChecker() {
           ) : (
             <button
               onClick={handleStartUpdate}
-              className="w-full h-12 bg-primary hover:brightness-105 text-black font-bold text-xs rounded-2xl shadow-sm border-primary/40 hover:scale-[1.01] transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-12 bg-primary hover:brightness-105 text-black font-bold text-xs rounded-2xl shadow-sm border-primary/40 hover:scale-[1.01] transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               Actualizar a v{updateInfo.version}
@@ -322,7 +322,7 @@ export default function UpdateChecker() {
               <button
                 onClick={handleDismiss}
                 data-testid="update-dismiss"
-                className="mt-3 h-12 w-full rounded-2xl border border-slate-200 text-[13px] font-semibold text-slate-600 transition-colors hover:bg-slate-50 active:scale-[0.99] dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/5"
+                className="mt-3 h-12 w-full rounded-2xl border border-slate-200 text-[13px] font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/5"
               >
                 Ahora no
               </button>

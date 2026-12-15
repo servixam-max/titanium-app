@@ -312,7 +312,7 @@ export default function IndividualWorkout() {
             <button
               onClick={() => navigateExercise(-1)}
               disabled={currentExerciseIndex === 0}
-              className="p-2 text-zinc-400 disabled:opacity-30 active:scale-95"
+              className="p-2 text-zinc-400 disabled:opacity-30"
               aria-label="Ejercicio anterior"
             >
               <ArrowLeft className="w-5 h-5" />
@@ -325,7 +325,7 @@ export default function IndividualWorkout() {
             <button
               onClick={() => navigateExercise(1)}
               disabled={currentExerciseIndex >= totalExercises - 1}
-              className="p-2 text-zinc-400 disabled:opacity-30 active:scale-95"
+              className="p-2 text-zinc-400 disabled:opacity-30"
               aria-label="Ejercicio siguiente"
             >
               <ArrowRight className="w-5 h-5" />

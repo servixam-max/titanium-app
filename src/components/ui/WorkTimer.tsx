@@ -161,7 +161,7 @@ export default function WorkTimer() {
       <header className="flex-shrink-0 h-[56px] flex items-center justify-between px-2 w-full z-20">
         <button
           onClick={() => setShowExitConfirm(true)}
-          className="flex items-center gap-1 h-10 px-2 text-white hover:text-primary active:scale-95 transition-all"
+          className="flex items-center gap-1 h-10 px-2 text-white hover:text-primary transition-all"
           aria-label="Volver atrás o cancelar"
         >
           <ArrowLeft className="w-6 h-6" />
@@ -172,7 +172,7 @@ export default function WorkTimer() {
         </span>
         <button
           onClick={toggleAudio}
-          className="flex items-center justify-center w-10 h-10 text-zinc-400 hover:text-white active:scale-95"
+          className="flex items-center justify-center w-10 h-10 text-zinc-400 hover:text-white"
           title={audioEnabled ? "Desactivar audio" : "Activar audio"}
         >
           {audioEnabled ? (
