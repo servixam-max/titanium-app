@@ -128,7 +128,7 @@ principales visibles sin scroll.
 | Mensajes de vacío en Peso | 2 | 2 | 1 |
 | Objetivos táctiles < 44 px | — | pestañas de la home a 36 px | 0 |
 | Desbordamiento horizontal | 0 | 0 | 0 |
-| Reglas de `scale` al pulsar | 1 global + 18 clases | **0** | 0 |
+| Reglas de `scale` al pulsar | 1 global + 114 clases | **0** | 0 |
 | Referencias a `navigator.vibrate` | 1 | **0** | 0 |
 
 Hecho ya en esta ronda: V1.1 (selector plegado), V1.3 (Crear y Todas las rutinas
