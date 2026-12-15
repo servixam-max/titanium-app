@@ -1,7 +1,17 @@
 {
-  "generatedAt": "2026-12-14T08:21:14.589Z",
+  "generatedAt": "2026-12-15T08:07:41.505Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
+    {
+      "version": "8.5.73",
+      "name": "FORTIXAM v8.5.73",
+      "publishedAt": "2026-12-15T08:07:41.000Z",
+      "notes": [
+        "docs: plan diario — F13.4 v8.5.72",
+        "feat(estadisticas): objetivo semanal frente a la media de las cuatro anteriores"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.73"
+    },
     {
       "version": "8.5.72",
       "name": "FORTIXAM v8.5.72",
@@ -113,16 +123,6 @@
         "fix(android): R8 conserva las anotaciones de Capacitor"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.62"
-    },
-    {
-      "version": "8.5.61",
-      "name": "FORTIXAM v8.5.61",
-      "publishedAt": "2026-11-04T08:11:15.000Z",
-      "notes": [
-        "docs: plan diario — F9.2 v8.5.60",
-        "feat(actualizaciones): «Ahora no» se recuerda hasta mañana"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.61"
     }
   ]
 }
