@@ -1,11 +1,20 @@
 {
-  "generatedAt": "2026-12-15T16:38:06.014Z",
+  "generatedAt": "2026-12-15T16:53:12.733Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.82",
+      "name": "FORTIXAM v8.5.82",
+      "publishedAt": "2026-12-15T16:53:11.000Z",
+      "notes": [
+        "refactor(ui): barrido total del cian y de las superficies antiguas"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.82"
+    },
+    {
       "version": "8.5.81",
       "name": "FORTIXAM v8.5.81",
-      "publishedAt": "2026-12-15T16:38:04.000Z",
+      "publishedAt": "2026-12-15T16:38:06.000Z",
       "notes": [
         "feat(ui): piel de cartel en toda la app, volt global y botones con canto"
       ],
@@ -104,16 +113,6 @@
         "feat(historial): el historial se exporta a CSV para Excel"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.71"
-    },
-    {
-      "version": "8.5.70",
-      "name": "FORTIXAM v8.5.70",
-      "publishedAt": "2026-12-12T08:07:33.000Z",
-      "notes": [
-        "docs: plan diario — F13.1 v8.5.69",
-        "feat(salud): las calorías del entreno llegan a Health Connect"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.70"
     }
   ]
 }
