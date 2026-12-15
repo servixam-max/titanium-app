@@ -1,11 +1,20 @@
 {
-  "generatedAt": "2026-12-15T14:12:08.953Z",
+  "generatedAt": "2026-12-15T14:23:05.723Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.79",
+      "name": "FORTIXAM v8.5.79",
+      "publishedAt": "2026-12-15T14:23:04.000Z",
+      "notes": [
+        "fix(hero): las miniaturas vuelven a pintarse en el WebView"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.79"
+    },
+    {
       "version": "8.5.78",
       "name": "FORTIXAM v8.5.78",
-      "publishedAt": "2026-12-15T14:12:08.000Z",
+      "publishedAt": "2026-12-15T14:12:09.000Z",
       "notes": [
         "feat(visual+voz): reflejos de material, tilt del hero y locuciones Phonon"
       ],
@@ -107,17 +116,6 @@
         "feat(widget): la sesión de hoy en la pantalla de inicio"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.68"
-    },
-    {
-      "version": "8.5.67",
-      "name": "FORTIXAM v8.5.67",
-      "publishedAt": "2026-11-11T08:15:42.000Z",
-      "notes": [
-        "docs: plan diario — F11.2 v8.5.66",
-        "docs: plan diario — abre F12.1 (altura del IMC)",
-        "feat(peso): la altura del IMC se configura en Ajustes"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.67"
     }
   ]
 }
