@@ -156,7 +156,7 @@ export default function WeightPage() {
     previousDelta === null
       ? "text-[color:var(--text-tertiary)]"
       : previousDelta < 0
-        ? "text-primary-strong"
+        ? "text-emerald-700 dark:text-[color:var(--volt)]-strong"
         : previousDelta > 0
           ? "text-amber-700 dark:text-amber-400"
           : "text-[color:var(--text-tertiary)]";
@@ -315,7 +315,7 @@ export default function WeightPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="fx-display flex items-center gap-2 text-[34px] leading-[1.2] tracking-[0.02em] text-foreground">
-              <Scale className="w-5 h-5 text-primary" />
+              <Scale className="w-5 h-5 text-emerald-700 dark:text-[color:var(--volt)]" />
               CONTROL DE PESO
             </h1>
             <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
@@ -336,7 +336,7 @@ export default function WeightPage() {
         {/* Current Weight Hero Card */}
         {stats && stats.current ? (
           <div className="fx-card rounded-3xl p-5 shadow-sm dark:shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-36 h-36 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-36 h-36 bg-[var(--volt-soft)] rounded-full blur-3xl pointer-events-none" />
 
             <div className="flex items-start justify-between relative z-10">
               <div>
@@ -344,10 +344,10 @@ export default function WeightPage() {
                   Último Pesaje Registrado
                 </span>
                 <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-5xl font-semibold fx-num text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+                  <span className="fx-display text-[52px] leading-[1.45] tracking-[0.01em] text-slate-900 dark:text-white">
                     {formatKg(stats.current)}
                   </span>
-                  <span className="text-xl font-bold text-primary">kg</span> </div> </div> {/* Difference Badge */} <div className={`px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-mono font-bold ${ stats.diff < 0 ?"bg-success-soft border-emerald-500/30 text-primary-strong"
+                  <span className="text-xl font-bold text-emerald-700 dark:text-[color:var(--volt)]">kg</span> </div> </div> {/* Difference Badge */} <div className={`px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-mono font-bold ${ stats.diff < 0 ?"bg-success-soft border-emerald-500/30 text-emerald-700 dark:text-[color:var(--volt)]-strong"
                     : stats.diff > 0
                     ? "bg-warning-soft border-amber-500/30 text-amber-700 dark:text-amber-400"
                     : "bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-zinc-300"
@@ -388,7 +388,7 @@ export default function WeightPage() {
               </div>
               <div className="text-center bg-slate-50 dark:bg-[#0d101a] rounded-xl p-2.5">
                 <span className="text-[12px] text-slate-500 dark:text-zinc-400 block">Mínimo</span>
-                <span className="text-sm font-bold text-cyan-600 dark:text-cyan-400 mt-0.5 block">
+                <span className="text-sm font-bold text-emerald-700 dark:text-[color:var(--volt)] mt-0.5 block">
                   {formatKg(stats.min)} kg
                 </span>
               </div>
@@ -406,7 +406,7 @@ export default function WeightPage() {
                 <div className="mt-4 h-px bg-[var(--fx-hairline)]" aria-hidden="true" />
                 <div className="pt-3 flex flex-col">
                 <span className="text-[12px] text-slate-500 dark:text-zinc-400 mb-2 flex items-center gap-1">
-                  <Activity className="w-3 h-3 text-primary" /> Evolución de peso
+                  <Activity className="w-3 h-3 text-emerald-700 dark:text-[color:var(--volt)]" /> Evolución de peso
                 </span>
                 <svg
                   viewBox={`0 0 ${trendPoints.width} ${trendPoints.height}`}
@@ -538,11 +538,11 @@ export default function WeightPage() {
                 {/* Legend */}
                 <div className="flex items-center gap-4 mt-1 self-end">
                   <div className="flex items-center gap-1">
-                    <div className="w-6 h-0.5 bg-gradient-to-r from-cyan-400 to-primary rounded" />
+                    <div className="w-6 h-0.5 bg-gradient-to-r from-[color:var(--volt)] to-primary rounded" />
                     <span className="text-[12px] text-slate-500 dark:text-zinc-400">Peso</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <div className="w-6 h-0.5 border-t border-dashed border-cyan-400 opacity-60" />
+                    <div className="w-6 h-0.5 border-t border-dashed border-[color:var(--volt)] opacity-60" />
                     <span className="text-[12px] text-slate-500 dark:text-zinc-400">Media 7d</span>
                   </div>
                   {goalKg !== null && (
@@ -573,7 +573,7 @@ export default function WeightPage() {
         ) : (
           <div className="bg-white dark:bg-[#131626] border-slate-200 dark:border-primary/50 rounded-3xl p-5 shadow-lg dark:shadow-2xl animate-fade-in-up">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold text-primary flex items-center gap-1.5">
+              <span className="text-xs font-bold text-emerald-700 dark:text-[color:var(--volt)] flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4" /> Nuevo Registro
               </span>
               <button
@@ -586,8 +586,8 @@ export default function WeightPage() {
 
             {/* Stepper Weight Display */}
             <div className="flex flex-col items-center my-3">
-              <span className="text-5xl font-semibold fx-num text-slate-900 dark:text-white tracking-tight leading-[1.15]">
-                {formatKg(inputWeight)} <span className="text-2xl text-primary font-bold">kg</span>
+              <span className="fx-display text-[52px] leading-[1.45] tracking-[0.01em] text-slate-900 dark:text-white">
+                {formatKg(inputWeight)} <span className="text-2xl text-emerald-700 dark:text-[color:var(--volt)] font-bold">kg</span>
               </span>
 
               {/* Quick Stepper Buttons */}
@@ -660,10 +660,10 @@ export default function WeightPage() {
                 Media 7 días
               </span>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-3xl font-semibold fx-num tracking-tight text-foreground">
+                <span className="fx-display text-[36px] leading-[1.35] tracking-[0.01em] text-foreground">
                   {formatKg(trend.average7)}
                 </span>
-                <span className="text-sm font-bold text-primary-strong">kg</span>
+                <span className="text-sm font-bold text-emerald-700 dark:text-[color:var(--volt)]-strong">kg</span>
               </div>
 
               {trend.previousAverage7 !== null && previousDelta !== null ? (
@@ -751,7 +751,7 @@ export default function WeightPage() {
                   </p>
 
                   {goalProgress?.reached ? (
-                    <p className="mt-0.5 text-[13px] font-semibold text-primary-strong">
+                    <p className="mt-0.5 text-[13px] font-semibold text-emerald-700 dark:text-[color:var(--volt)]-strong">
                       Objetivo alcanzado.
                     </p>
                   ) : goalProgress === null ? (
@@ -902,7 +902,7 @@ export default function WeightPage() {
                   className="fx-card rounded-2xl p-3.5 flex items-center justify-between transition-all dark:shadow-none"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--volt-soft)] flex items-center justify-center text-emerald-700 dark:text-[color:var(--volt)] font-bold text-xs">
                       {formatDate(entry.date).slice(0, 3).toUpperCase()}
                     </div>
                     <div>
@@ -918,7 +918,7 @@ export default function WeightPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3"> {diff !== null && ( <span className={`text-xs font-mono font-bold flex items-center gap-0.5 ${ diff < 0 ?"text-primary-strong"
+                  <div className="flex items-center gap-3"> {diff !== null && ( <span className={`text-xs font-mono font-bold flex items-center gap-0.5 ${ diff < 0 ?"text-emerald-700 dark:text-[color:var(--volt)]-strong"
                             : diff > 0
                             ? "text-amber-700 dark:text-amber-400"
                             : "text-slate-500 dark:text-zinc-400"

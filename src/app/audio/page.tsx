@@ -103,7 +103,7 @@ export default function AudioTestPage() {
             disabled={!audioEnabled || testResult === "testing"}
             className="w-full h-12 bg-slate-100 dark:bg-[#131626] hover:bg-slate-200 dark:hover:bg-[#181d2e] text-slate-800 dark:text-zinc-200 font-bold text-xs rounded-2xl flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
           >
-            <Bell className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+            <Bell className="w-4 h-4 text-emerald-700 dark:text-[color:var(--volt)]" />
             <span>PROBAR CAMPANADAS Y TICKS TÁCTILES</span>
           </button>
         </div>
@@ -124,7 +124,7 @@ export default function AudioTestPage() {
 
         {/* Info Box */}
         <div className="w-full bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] rounded-2xl p-4 text-left shadow-sm dark:shadow-lg">
-          <p className="text-[12px] font-bold text-cyan-600 dark:text-cyan-400 mb-2">
+          <p className="text-[12px] font-bold text-emerald-700 dark:text-[color:var(--volt)] mb-2">
             MEJORAS DE AUDIO v5.9:
           </p>
           <ul className="space-y-1.5 text-xs text-slate-600 dark:text-zinc-400">
@@ -140,7 +140,7 @@ export default function AudioTestPage() {
           className="w-full h-12 bg-slate-100 dark:bg-[#131626] hover:bg-slate-200 dark:hover:bg-[#181d2e] text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs rounded-2xl hover:border-slate-300 dark:hover:border-white/20 flex items-center justify-center gap-2 transition-all cursor-pointer mt-1"
         >
           <span>VOLVER A INICIO</span>
-          <ArrowRight className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+          <ArrowRight className="w-4 h-4 text-emerald-700 dark:text-[color:var(--volt)]" />
         </button>
       </main>
     </div>

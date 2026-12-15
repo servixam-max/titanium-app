@@ -285,7 +285,7 @@ export default function AuthModal() {
           <div className="w-14 h-14 rounded-2xl bg-primary/10 border-primary/30 p-0.5 mb-3 shadow-sm flex items-center justify-center text-primary">
             <Zap className="w-7 h-7 fill-primary" />
           </div>
-          <h1 className="text-2xl font-semibold text-slate-900 dark:text-white fx-num">
+          <h1 className="fx-display text-[30px] leading-[1.25] text-slate-900 dark:text-white">
             FORTIXAM
           </h1>
           <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 max-w-[280px]">

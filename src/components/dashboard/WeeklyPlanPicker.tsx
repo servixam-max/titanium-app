@@ -52,7 +52,7 @@ function PlanSemanalCard({ plan, activo, onElegir }: PlanSemanalCardProps) {
           <div className="mb-1 flex flex-wrap items-center gap-2">
             <h4 className="truncate text-sm font-semibold text-foreground">{plan.name}</h4>
             {plan.recommended && (
-              <span className="rounded-md border border-primary/40 bg-primary/10 px-1.5 py-0.5 text-xs font-bold text-primary">
+              <span className="rounded-md border border-[color:var(--volt)]/40 bg-[var(--volt-soft)] px-1.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-[color:var(--volt)]">
                 Recomendado
               </span>
             )}
@@ -148,7 +148,7 @@ export default function WeeklyPlanPicker({ planActivoId, onElegir }: WeeklyPlanP
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-0.5">
-        <h3 className="border-l-2 border-primary pl-2 text-xs font-bold text-foreground">
+        <h3 className="border-l-2 border-[color:var(--volt)] pl-2 text-xs font-bold text-foreground">
           Planes semanales
         </h3>
         <p className="pl-2.5 text-[12px] text-[color:var(--text-tertiary)]">
@@ -170,7 +170,7 @@ export default function WeeklyPlanPicker({ planActivoId, onElegir }: WeeklyPlanP
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-[color:var(--text-tertiary)] p-3">
+        <div className="fx-note-volt p-3">
           <p className="text-[13px] font-semibold text-foreground">Sin plan elegido</p>
           <p className="mt-0.5 text-[12px] leading-relaxed text-[color:var(--text-tertiary)]">
             Mientras no elijas uno, la pantalla de inicio te pedirá que selecciones un plan.

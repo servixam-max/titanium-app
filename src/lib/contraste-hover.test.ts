@@ -13,7 +13,8 @@ import { fileURLToPath } from "node:url";
  * usuario lo estaba tocando.
  *
  * El arreglo no inventa un color: en claro usa el mismo verde que ya emplea el
- * texto primario del tema (#036B4B), y en oscuro mantiene el acento de siempre.
+ * texto primario del tema (#036B4B), y en oscuro mantiene el acento de acción
+ * (volt), que es el que usa el resto de la interfaz.
  * Estas pruebas vigilan que el token exista, que cumpla el mínimo sobre las
  * tarjetas reales y que ninguna tarjeta vuelva al acento crudo.
  */
@@ -71,7 +72,7 @@ describe("Verde de hover sobre tarjeta (F6.4)", () => {
   const css = leer("src/app/globals.css");
 
   it("declara el token en los dos temas", () => {
-    expect(tokenRgb(css, ":root", "primary-strong-rgb")).toEqual([16, 185, 129]);
+    expect(tokenRgb(css, ":root", "primary-strong-rgb")).toEqual([201, 242, 39]);
     expect(tokenRgb(css, "html.light", "primary-strong-rgb")).toEqual([3, 107, 75]);
   });
 
@@ -87,7 +88,7 @@ describe("Verde de hover sobre tarjeta (F6.4)", () => {
 
   it("en oscuro mantiene el acento y sigue legible", () => {
     const verde = tokenRgb(css, ":root", "primary-strong-rgb");
-    // No se oscurece el tema oscuro: es el mismo acento de siempre.
+    // En oscuro el texto de acento es el mismo volt de las acciones.
     expect(verde).toEqual(tokenRgb(css, ":root", "primary-rgb"));
     expect(contraste(verde, FONDO_OSCURO)).toBeGreaterThanOrEqual(4.5);
   });

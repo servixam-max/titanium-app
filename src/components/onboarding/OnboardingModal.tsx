@@ -215,7 +215,7 @@ export default function OnboardingModal() {
                 <div className="w-12 h-12 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-3">
                   <Target className="w-6 h-6 text-primary" />
                 </div>
-                <h2 className="text-title-md text-white">¿Cuál es tu objetivo principal?</h2>
+                <h2 className="fx-display text-[26px] leading-[1.3] text-white">¿Cuál es tu objetivo principal?</h2>
                 <p className="text-body-sm text-text-secondary mt-1">El coach generará tu plan a medida.</p>
               </div>
               {goals.map((g) => (
@@ -251,7 +251,7 @@ export default function OnboardingModal() {
                 <div className="w-12 h-12 mx-auto rounded-2xl bg-accent-cyan/10 flex items-center justify-center mb-3">
                   <Sparkles className="w-6 h-6 text-accent-cyan" />
                 </div>
-                <h2 className="text-title-md text-white">¿Qué nivel de entrenamiento tienes?</h2>
+                <h2 className="fx-display text-[26px] leading-[1.3] text-white">¿Qué nivel de entrenamiento tienes?</h2>
               </div>
               {levels.map((l) => (
                 <button
@@ -282,7 +282,7 @@ export default function OnboardingModal() {
                 <div className="w-12 h-12 mx-auto rounded-2xl bg-accent-violet/10 flex items-center justify-center mb-3">
                   <CalendarDays className="w-6 h-6 text-accent-violet" />
                 </div>
-                <h2 className="text-title-md text-white">¿Cuántos días por semana?</h2>
+                <h2 className="fx-display text-[26px] leading-[1.3] text-white">¿Cuántos días por semana?</h2>
               </div>
               <div className="grid grid-cols-5 gap-2">
                 {daysOptions.map((d) => (
@@ -315,7 +315,7 @@ export default function OnboardingModal() {
                 <div className="w-12 h-12 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-3">
                   <Dumbbell className="w-6 h-6 text-primary" />
                 </div>
-                <h2 className="text-title-md text-white">¿Qué equipamiento tienes?</h2>
+                <h2 className="fx-display text-[26px] leading-[1.3] text-white">¿Qué equipamiento tienes?</h2>
               </div>
               {equipmentOptions.map((e) => (
                 <button
@@ -346,7 +346,7 @@ export default function OnboardingModal() {
                 <div className="w-12 h-12 mx-auto rounded-2xl bg-accent-rose/10 flex items-center justify-center mb-3">
                   <ShieldAlert className="w-6 h-6 text-accent-rose" />
                 </div>
-                <h2 className="text-title-md text-white">¿Alguna limitación?</h2>
+                <h2 className="fx-display text-[26px] leading-[1.3] text-white">¿Alguna limitación?</h2>
                 <p className="text-body-sm text-text-secondary mt-1">Ej: rodilla, hombro, espalda baja...</p>
               </div>
               <div className="flex gap-2">

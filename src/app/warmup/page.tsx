@@ -431,11 +431,11 @@ function WarmupContent() {
           </div>
 
           {/* Action Footer */}
-          <footer className="flex-shrink-0 px-4 pb-[env(safe-area-inset-bottom,0px)] pt-2 bg-white dark:bg-[#0A0B10] border-t border-slate-200 dark:border-white/10">
+          <footer className="flex-shrink-0 px-4 pb-[env(safe-area-inset-bottom,0px)] pt-2 bg-white dark:bg-[#0A0B10]">
             <div className="flex gap-2.5">
               <button
                 onClick={() => setShowExitConfirm(true)}
-                className="h-12 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-[#131626] dark:hover:bg-[#181d2e] text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs rounded-2xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                className="fx-inset fx-press h-12 px-4 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs rounded-[10px] flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <SkipForward className="w-4 h-4" />
                 <span>Saltar</span>
@@ -443,7 +443,7 @@ function WarmupContent() {
 
               <button
                 onClick={() => setIsPaused((p) => !p)}
-                className="h-12 px-4 bg-slate-100 dark:bg-[#131626] text-slate-700 dark:text-zinc-300 font-bold text-xs rounded-2xl flex items-center justify-center gap-1.5 cursor-pointer"
+                className="fx-inset fx-press h-12 px-4 text-slate-700 dark:text-zinc-300 font-bold text-xs rounded-[10px] flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {isPaused ? <Play className="w-4 h-4 text-primary" /> : <Pause className="w-4 h-4" />}
                 <span>{isPaused ? "Reanudar" : "Pausar"}</span>
@@ -462,7 +462,7 @@ function WarmupContent() {
               {phase === "transition" && (
                 <button
                   onClick={() => startExercise(currentExerciseIndex + 1)}
-                  className="flex-1 h-12 bg-amber-500 text-white font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer border-amber-400/40"
+                  className="flex-1 h-12 bg-[var(--volt)] text-[var(--volt-ink)] font-bold text-xs rounded-[10px] flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <span>Empezar ya</span>
                   <ArrowRight className="w-4 h-4" />

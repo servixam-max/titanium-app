@@ -57,7 +57,7 @@ export function WhatsNewContent({
           </span>
           <h2
             id="whats-new-title"
-            className="fx-num text-lg font-semibold text-slate-900 dark:text-white"
+            className="fx-display text-[24px] leading-[1.3] text-slate-900 dark:text-white"
           >
             Novedades de la v{version}
           </h2>

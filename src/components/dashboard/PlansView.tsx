@@ -160,7 +160,7 @@ export default function PlansView({
   return (
     <div className="flex flex-col gap-6">
       {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] p-5 shadow-sm dark:shadow-[0_0_30px_rgba(16,185,129,0.12)]">
+      <div className="relative overflow-hidden rounded-3xl fx-card p-5 shadow-sm dark:shadow-[0_0_30px_rgba(16,185,129,0.12)]">
         <div className="absolute top-0 right-0 h-40 w-40 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col gap-3">
           <div className="flex items-center justify-between">
@@ -193,7 +193,7 @@ export default function PlansView({
 
       {/* Active Plan Spotlight */}
       {activePlan && (
-        <div className="relative overflow-hidden rounded-3xl border-2 border-primary/50 bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] p-5 shadow-sm dark:shadow-md">
+        <div className="relative overflow-hidden rounded-[14px] border-2 border-[color:var(--volt)]/50 fx-card p-5 shadow-sm dark:shadow-md">
           <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-3 mb-4">
             <div className="flex items-center gap-2">
               <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-black">
@@ -283,7 +283,7 @@ export default function PlansView({
                 key={planId}
                 className={`relative overflow-hidden rounded-2xl p-4 transition-all ${
                   isActive
-                    ? "border-primary/60 bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] shadow-sm dark:shadow-md"
+                    ? "border-primary/60 fx-card shadow-sm dark:shadow-md"
                     : "border-slate-200 dark:border-white/10 bg-white dark:bg-[#131626] hover:border-slate-300 dark:hover:border-white/20"
                 }`}
               >
@@ -388,7 +388,7 @@ export default function PlansView({
       {/* Modal Coach IA */}
       {showCoachModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-scrim/70 backdrop-blur-sm animate-fade-in">
-          <div className="relative w-full max-w-md rounded-3xl border-slate-200 dark:border-primary/50 bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] p-6 shadow-xl dark:shadow-[0_0_40px_rgba(0,245,155,0.25)] max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-md rounded-[14px] border-[color:var(--volt)]/50 fx-card p-6 shadow-xl dark:shadow-[0_0_40px_rgba(201,242,39,0.18)] max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setShowCoachModal(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"

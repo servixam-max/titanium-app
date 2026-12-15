@@ -107,6 +107,15 @@ principales visibles sin scroll.
   control segmentado de 44 px. Nuevas dependencias: `gsap`, `@gsap/react`,
   `@number-flow/react`. Nada se agranda al pulsar y todo el movimiento se apaga
   con `prefers-reduced-motion`.
+- **V6.0 · Piel transversal** (hecho): el lenguaje de la home se aplica a toda
+  la app. `--primary-rgb` pasa a volt, así que todos los botones de acción,
+  barras y pestañas activas son lima con tinta negra; el esmeralda queda para
+  datos y estados. Radios 14/10 px en todas las superficies, tarjetas con canto
+  inferior, botones rellenos con brillo, base y hundido de 1 px al pulsar (sin
+  escalar), entrada de página con haz volt y secciones escalonadas. Los
+  acentos cian de Estadísticas/Historial/Peso y los planes semanales pasan a
+  volt; las cifras grandes se componen en Anton. Movimiento apagado con
+  `prefers-reduced-motion`.
 - **V5.0 · Cartel deportivo** (hecho): la home deja de ser una pila de tarjetas
   de cristal y pasa a ser un cartel a sangre: tipografía **Anton** para
   titulares y cifras, número de día, foto a pantalla completa, cinta de datos

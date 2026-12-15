@@ -219,7 +219,7 @@ export default function StatsPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="fx-display flex items-center gap-2 text-[34px] leading-[1.2] tracking-[0.02em] text-foreground">
-              <BarChart3 className="w-5 h-5 text-primary" />
+              <BarChart3 className="w-5 h-5 text-emerald-700 dark:text-[color:var(--volt)]" />
               ESTADÍSTICAS
             </h1>
             <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5">
@@ -239,22 +239,22 @@ export default function StatsPage() {
 
         {/* Hero Racha Cyber Card */}
         <section className="fx-card rounded-3xl p-5 shadow-sm dark:shadow-2xl relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-36 h-36 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-36 h-36 bg-[var(--volt-soft)] rounded-full blur-3xl pointer-events-none" />
 
           <div className="flex items-center justify-between relative z-10">
             <div className="flex items-center gap-3.5">
-              <div className="w-14 h-14 rounded-2xl bg-primary/10 border-primary/30 flex items-center justify-center flex-shrink-0 shadow-sm">
-                <Flame className="w-8 h-8 text-primary fill-primary animate-pulse" />
+              <div className="w-14 h-14 rounded-2xl bg-[var(--volt-soft)] border-primary/30 flex items-center justify-center flex-shrink-0 shadow-sm">
+                <Flame className="w-8 h-8 text-emerald-700 dark:text-[color:var(--volt)] fill-primary animate-pulse" />
               </div>
               <div>
                 <span className="text-[12px] font-bold text-slate-500 dark:text-zinc-400 block">
                   Racha Actual
                 </span>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl font-semibold fx-num text-slate-900 dark:text-white">
+                  <span className="fx-display text-[34px] leading-[1.4] text-slate-900 dark:text-white">
                     {streak}
                   </span>
-                  <span className="text-xs font-bold text-primary">
+                  <span className="text-xs font-bold text-emerald-700 dark:text-[color:var(--volt)]">
                     {streak === 1 ? "Día consecutivo" : "Días consecutivos"}
                   </span>
                 </div>
@@ -262,7 +262,7 @@ export default function StatsPage() {
             </div>
 
             <div className="text-right">
-              <span className="text-[12px] font-bold text-cyan-600 dark:text-cyan-400 bg-info-soft border-cyan-500/30 px-2.5 py-1 rounded-full">
+              <span className="text-[12px] font-bold text-emerald-700 dark:text-[color:var(--volt)] bg-[var(--volt-soft)] border-[color:var(--volt)]/30 px-2.5 py-1 rounded-full">
                 {thisWeek} ESTA SEMANA
               </span>
             </div>
@@ -281,17 +281,17 @@ export default function StatsPage() {
           ) : (
             <>
           {/* Card 1: Sesiones */}
-          <div className="bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-slate-200 dark:border-cyan-500/20 rounded-2xl p-3.5 flex flex-col justify-between shadow-sm dark:shadow-lg">
+          <div className="fx-card rounded-2xl p-3.5 flex flex-col justify-between shadow-sm dark:shadow-lg">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-bold text-cyan-600 dark:text-cyan-400">
+              <span className="text-[12px] font-bold text-emerald-700 dark:text-[color:var(--volt)]">
                 Sesiones
               </span>
-              <div className="w-7 h-7 rounded-lg bg-info-soft flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+              <div className="w-7 h-7 rounded-lg bg-[var(--volt-soft)] flex items-center justify-center text-emerald-700 dark:text-[color:var(--volt)]">
                 <Dumbbell className="w-4 h-4" />
               </div>
             </div>
             <div className="mt-2">
-              <span className="text-2xl font-semibold fx-num text-slate-900 dark:text-white tracking-tight">
+              <span className="fx-display text-[30px] leading-[1.5] py-0.5 tracking-[0.01em] text-slate-900 dark:text-white">
                 {total}
               </span>
               <p className="text-[12px] text-slate-500 dark:text-zinc-400 mt-0.5">
@@ -301,19 +301,19 @@ export default function StatsPage() {
           </div>
 
           {/* Card 2: Volumen */}
-          <div className="bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-slate-200 dark:border-primary/20 rounded-2xl p-3.5 flex flex-col justify-between shadow-sm dark:shadow-lg">
+          <div className="fx-card rounded-2xl p-3.5 flex flex-col justify-between shadow-sm dark:shadow-lg">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-bold text-primary">
+              <span className="text-[12px] font-bold text-emerald-700 dark:text-[color:var(--volt)]">
                 Volumen Total
               </span>
-              <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+              <div className="w-7 h-7 rounded-lg bg-[var(--volt-soft)] flex items-center justify-center text-emerald-700 dark:text-[color:var(--volt)]">
                 <TrendingUp className="w-4 h-4" />
               </div>
             </div>
             <div className="mt-2">
-              <span className="text-2xl font-semibold fx-num text-slate-900 dark:text-white tracking-tight">
+              <span className="fx-display text-[30px] leading-[1.5] py-0.5 tracking-[0.01em] text-slate-900 dark:text-white">
                 {(totalVolume / 1000).toFixed(1)}
-                <span className="text-xs font-normal text-primary ml-1">Ton</span>
+                <span className="text-xs font-normal text-emerald-700 dark:text-[color:var(--volt)] ml-1">Ton</span>
               </span>
               <p className="text-[12px] text-slate-500 dark:text-zinc-400 mt-0.5">
                 {totalSets} series totales
@@ -332,7 +332,7 @@ export default function StatsPage() {
               </div>
             </div>
             <div className="mt-2">
-              <span className="text-2xl font-semibold fx-num text-slate-900 dark:text-white tracking-tight">
+              <span className="fx-display text-[30px] leading-[1.5] py-0.5 tracking-[0.01em] text-slate-900 dark:text-white">
                 {formatDuration(totalDuration)}
               </span>
               <p className="text-[12px] text-slate-500 dark:text-zinc-400 mt-0.5">
@@ -352,7 +352,7 @@ export default function StatsPage() {
               </div>
             </div>
             <div className="mt-2">
-              <span className="text-2xl font-semibold fx-num text-slate-900 dark:text-white tracking-tight">
+              <span className="fx-display text-[30px] leading-[1.5] py-0.5 tracking-[0.01em] text-slate-900 dark:text-white">
                 {totalReps}
               </span>
               <p className="text-[12px] text-slate-500 dark:text-zinc-400 mt-0.5">
@@ -367,13 +367,13 @@ export default function StatsPage() {
         {/* Resumen Periódico */}
         <section className="fx-card rounded-2xl p-4 shadow-sm dark:shadow-lg">
           <h3 className="text-xs font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-primary" />
+            <Calendar className="w-4 h-4 text-emerald-700 dark:text-[color:var(--volt)]" />
             Actividad Reciente
           </h3>
           <div className="divide-y divide-slate-100 dark:divide-white/5">
             <div className="flex justify-between items-center py-2.5 text-xs">
               <span className="text-slate-500 dark:text-zinc-400">Esta semana</span>
-              <span className="font-bold text-primary">{thisWeek} entrenamientos</span>
+              <span className="font-bold text-emerald-700 dark:text-[color:var(--volt)]">{thisWeek} entrenamientos</span>
             </div>
             <div className="flex justify-between items-center py-2.5 text-xs">
               <span className="text-slate-500 dark:text-zinc-400">Este mes</span>
@@ -381,7 +381,7 @@ export default function StatsPage() {
             </div>
             <div className="flex justify-between items-center py-2.5 text-xs">
               <span className="text-slate-500 dark:text-zinc-400">Última sesión registrada</span>
-              <span className="font-bold text-cyan-600 dark:text-cyan-400">
+              <span className="font-bold text-emerald-700 dark:text-[color:var(--volt)]">
                 {lastSession ? safeFormatDate(lastSession, { day: "numeric", month: "short", year: "numeric" }) : "--"}
               </span>
             </div>
@@ -406,7 +406,7 @@ export default function StatsPage() {
           <section className="fx-card rounded-2xl p-4 shadow-sm dark:shadow-lg">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-primary" />
+                <TrendingUp className="w-4 h-4 text-emerald-700 dark:text-[color:var(--volt)]" />
                 Carga por Sesión Reciente
               </h3>
               <span className="text-[12px] text-slate-500 dark:text-zinc-400">
@@ -442,13 +442,13 @@ export default function StatsPage() {
         <section className="bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111524] dark:to-[#0D101A] rounded-3xl p-4 sm:p-5 shadow-sm dark:shadow-2xl relative overflow-hidden">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-xl bg-primary/10 border-primary/30 flex items-center justify-center text-primary font-bold shadow-sm">
+              <span className="w-8 h-8 rounded-xl bg-[var(--volt-soft)] border-primary/30 flex items-center justify-center text-emerald-700 dark:text-[color:var(--volt)] font-bold shadow-sm">
                 <Activity className="w-4 h-4" />
               </span>
               <div>
                 <h3 className="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                   Escenario Anatómico 3D
-                  <span className="px-1.5 py-0.2 bg-primary/10 text-primary border-primary/30 rounded text-[12px] font-bold">
+                  <span className="px-1.5 py-0.2 bg-[var(--volt-soft)] text-emerald-700 dark:text-[color:var(--volt)] border-primary/30 rounded text-[12px] font-bold">
                     v8.5.0
                   </span>
                 </h3>
@@ -477,7 +477,7 @@ export default function StatsPage() {
                   <span className="text-[12px] text-slate-500 dark:text-zinc-400 block mb-0.5">
                     Mayor Estímulo
                   </span>
-                  <span className="text-xs font-semibold text-primary flex items-center gap-1 truncate">
+                  <span className="text-xs font-semibold text-emerald-700 dark:text-[color:var(--volt)] flex items-center gap-1 truncate">
                     <Flame className="w-3 h-3 fill-primary flex-shrink-0" />
                     {MUSCLE_METADATA[mostTrainedMuscle].name}
                   </span>
@@ -491,8 +491,8 @@ export default function StatsPage() {
                   <span className="text-[12px] text-slate-500 dark:text-zinc-400 block mb-0.5">
                     Zona a Fortalecer
                   </span>
-                  <span className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 flex items-center gap-1 truncate">
-                    <Sparkles className="w-3 h-3 text-cyan-600 dark:text-cyan-400 flex-shrink-0" />
+                  <span className="text-xs font-semibold text-emerald-700 dark:text-[color:var(--volt)] flex items-center gap-1 truncate">
+                    <Sparkles className="w-3 h-3 text-emerald-700 dark:text-[color:var(--volt)] flex-shrink-0" />
                     {MUSCLE_METADATA[leastTrainedMuscle].name}
                   </span>
                   <span className="text-[12px] text-slate-400 dark:text-zinc-400 block mt-0.5">
@@ -510,7 +510,7 @@ export default function StatsPage() {
                 <span className="text-[12px] font-bold text-slate-500 dark:text-zinc-400">
                   Distribución de Carga por Grupo
                 </span>
-                <span className="text-[12px] text-primary font-semibold">
+                <span className="text-[12px] text-emerald-700 dark:text-[color:var(--volt)] font-semibold">
                   Total: {Math.round(totalEffectiveVolume)} kg
                 </span>
               </div>
@@ -520,7 +520,7 @@ export default function StatsPage() {
                     <span className="text-slate-700 dark:text-zinc-300 font-bold">{group.name}</span>
                     <span className="text-slate-500 dark:text-zinc-400">
                       {Math.round(group.volume)} kg{" "}
-                      <span className="text-primary font-bold">({group.percentage}%)</span>
+                      <span className="text-emerald-700 dark:text-[color:var(--volt)] font-bold">({group.percentage}%)</span>
                     </span>
                   </div>
                   <div className="w-full bg-slate-100 dark:bg-[#0d101a] h-2 rounded-full overflow-hidden">
