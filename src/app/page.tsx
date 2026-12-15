@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { SlidersHorizontal, ChevronRight, ChevronDown } from "lucide-react";
+import { SlidersHorizontal, ChevronRight, ChevronDown, CalendarDays } from "lucide-react";
 import {
   DashboardHeader,
   ActiveWorkoutBanner,
@@ -82,6 +82,9 @@ export default function Dashboard() {
   /** Qué toca hoy según el plan (o aviso de "elige un plan"). */
   const hoy = useMemo(() => sesionDeHoy(planActivo), [planActivo]);
   const [showAllRoutines, setShowAllRoutines] = useState(false);
+  /** El selector de 18 días vive plegado: la home debe responder "¿qué toca hoy?"
+   *  sin obligar a barrer 18 fichas antes de empezar. */
+  const [showDayPicker, setShowDayPicker] = useState(false);
 
   // El plan elegido se recuerda en el dispositivo: al reabrir la app debe seguir
   // diciendo lo mismo, no volver a preguntar. La clave y la lectura viven en
@@ -328,10 +331,17 @@ export default function Dashboard() {
                     <button
                       type="button"
                       onClick={() => {
-                        const el = document.getElementById("elige-sesion");
-                        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        // El selector está plegado: se abre antes de bajar,
+                        // si no el botón llevaría a una fila que solo invita
+                        // a pulsar otra vez.
+                        setShowDayPicker(true);
+                        requestAnimationFrame(() => {
+                          document
+                            .getElementById("elige-sesion")
+                            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        });
                       }}
-                      className="h-11 w-full rounded-xl bg-primary text-[13px] font-bold text-black transition-all active:scale-95"
+                      className="h-11 w-full rounded-xl bg-primary text-[13px] font-bold text-black transition-colors active:bg-primary/90"
                     >
                       Entrenar igualmente
                     </button>
@@ -356,56 +366,95 @@ export default function Dashboard() {
               )}
             </section>
 
-            {/* 2. Interactive Day Selector Hub */}
-            <section id="elige-sesion" className="flex flex-col gap-3">
-              <h2 className="fx-section-title px-1">Elige sesión</h2>
-              <DayCarouselSelector
-                days={allDays}
-                selectedDay={selectedDay}
-                onSelectDay={(day) => {
-                  setSelectedDay(day);
-                }}
-                completedDayIds={completedTodayRoutineIds}
-              />
+            {/* 2. Selector de sesión, plegado: una fila; se abre solo si se
+                quiere cambiar de día. */}
+            <section id="elige-sesion" className="flex flex-col gap-2">
+              {showDayPicker ? (
+                <>
+                  <div className="flex items-baseline justify-between px-1">
+                    <h2 className="fx-section-title">Elige sesión</h2>
+                    <button
+                      type="button"
+                      onClick={() => setShowDayPicker(false)}
+                      className="min-h-[44px] px-1 text-[12px] font-semibold text-primary"
+                    >
+                      Cerrar
+                    </button>
+                  </div>
+                  <DayCarouselSelector
+                    days={allDays}
+                    selectedDay={selectedDay}
+                    onSelectDay={(day) => {
+                      setSelectedDay(day);
+                      setShowDayPicker(false);
+                    }}
+                    completedDayIds={completedTodayRoutineIds}
+                  />
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    setShowDayPicker(true);
+                  }}
+                  aria-expanded={false}
+                  className="fx-inset fx-press flex min-h-[48px] w-full items-center gap-3 px-4 text-left"
+                >
+                  <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary">
+                    <CalendarDays className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-foreground">
+                    Cambiar de día
+                  </span>
+                  <span className="fx-label-sm flex-shrink-0">
+                    {activeSelectedRoutine.day === 18 ? "Libre" : `Día ${String(activeSelectedRoutine.day).padStart(2, "0")}`}
+                  </span>
+                  <ChevronRight className="h-4 w-4 flex-shrink-0 text-[color:var(--text-tertiary)]" />
+                </button>
+              )}
             </section>
 
-            {/* 3. Accesos rápidos: dos filas sobrias, sin bordes */}
+            {/* 3. Accesos rápidos: una fila de dos, sin competir con el CTA */}
             <section className="flex flex-col gap-2">
               <WarmupLink exerciseCount={warmUpExercises.length} />
 
-              <button
-                onClick={() => {
-                  haptics.selection();
-                  setActiveTab("custom");
-                }}
-                className="fx-inset fx-press group flex min-h-[56px] items-center gap-3 px-4 text-left"
-              >
-                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary transition-colors group-hover:bg-primary group-hover:text-black">
-                  <SlidersHorizontal className="h-4 w-4" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[15px] font-semibold text-foreground">
-                    Crear entrenamiento
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  onClick={() => {
+                    haptics.selection();
+                    setActiveTab("custom");
+                  }}
+                  className="fx-inset fx-press group flex min-h-[48px] items-center gap-2 px-3 text-left"
+                >
+                  <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary">
+                    <SlidersHorizontal className="h-4 w-4" />
                   </span>
-                </span>
-                <ChevronRight className="h-4 w-4 flex-shrink-0 text-[color:var(--text-tertiary)]" />
-              </button>
+                  <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-foreground">
+                    Crear
+                  </span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    haptics.selection();
+                    setShowAllRoutines((prev) => !prev);
+                  }}
+                  aria-expanded={showAllRoutines}
+                  className="fx-inset fx-press flex min-h-[48px] items-center gap-2 px-3 text-left"
+                >
+                  <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-foreground">
+                    {showAllRoutines ? "Ocultar rutinas" : "Todas las rutinas"}
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 flex-shrink-0 text-[color:var(--text-tertiary)] transition-transform duration-200 ${showAllRoutines ? "rotate-180" : ""}`}
+                  />
+                </button>
+              </div>
             </section>
 
             {/* 4. Catálogo completo (plegado por defecto) */}
             <section className="flex flex-col gap-3">
-              <button
-                onClick={() => {
-                  haptics.selection();
-                  setShowAllRoutines((prev) => !prev);
-                }}
-                aria-expanded={showAllRoutines}
-                className="fx-inset fx-press flex w-full min-h-[48px] items-center justify-center gap-2 px-4 text-[15px] font-semibold text-foreground"
-              >
-                <span>{showAllRoutines ? "Ocultar rutinas" : "Ver todas las rutinas"}</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showAllRoutines ? "rotate-180" : ""}`} />
-              </button>
-
               {showAllRoutines && (
                 <div className="flex flex-col gap-3">
                   <div className="flex items-baseline justify-between px-1">

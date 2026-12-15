@@ -1,0 +1,134 @@
+# Roadmap visual — de "app correcta" a "app premium"
+
+Estado de partida: **v8.5.73**, 646 pruebas, ~231 e2e, CI del APK en verde.
+La base funcional está; lo que falta es **jerarquía, ritmo y acabado**.
+
+Reglas de la casa: móvil primero (390 px), nada que se agrande al pulsar, sin
+scroll horizontal, verificación con captura real. Cada fase se publica sola y se
+puede revertir.
+
+---
+
+## Lo que dijo el equipo (revisión del 2026-12-15)
+
+Ocho perfiles, ocho lentes, mismo briefing con datos medidos. Coincidencia amplia:
+
+| Propuesta | Quién la pidió | Coste |
+|---|---|---|
+| Una sola decisión en la home: «Hoy» manda, el selector se pliega | arceus, chansey, charizard, ditto, pikachu | M |
+| Estadísticas con 3 métricas principales y el resto agrupado | arceus, chansey, ditto, pikachu | M |
+| Estados vacíos: un mensaje y un CTA (Peso), filtros fuera hasta que haya datos (Historial) | arceus, chansey, ditto, pikachu | S |
+| Contratos de CI: desbordamiento, 44 px, 16 px y capturas de referencia | metagross | M |
+| Visor 3D bajo demanda y DPR máximo 1,5 | charizard | M |
+| Paginar el historial cuando crezca | charizard | M |
+| Instalar el APK y mirar el WebView real (no solo Playwright) | rotom | S |
+
+Nadie pidió más animaciones ni un rediseño global; dos bots dijeron explícitamente
+que no tocarían los tokens ni la navegación. `alakazam` no llegó a responder (fallo
+al arrancar), así que la lente de arquitectura queda pendiente.
+
+**Añadidos al plan por esta revisión**: V2.0 (3D bajo demanda), V4.5 (contratos de
+CI visual) y V0 (mirar el APK real antes de cada fase).
+
+## Fase V0 — Ver el APK, no solo el navegador
+
+- **V0.1 · Capturas del APK instalado** (rotom): instalar el asset de la release en
+  `medium_phone` y guardar home, estadísticas, historial y peso a 390×844 antes de
+  tocar nada. *Por qué*: fuentes, áreas seguras y viewport difieren del navegador.
+  Coste S.
+
+---
+
+## Fase V1 — La home en una pantalla (lo que más se nota)
+
+**Problema medido**: la home mide 1.344 px a 390×844. Hay dos formas seguidas de
+elegir entrenamiento (tarjeta "Hoy" + carrusel de 18 días) y el final son tres
+filas sueltas con un hueco vacío grande.
+
+- **V1.1 · Una sola decisión**: la tarjeta "Hoy" es el único CTA grande. El
+  carrusel de 18 días se pliega en un selector compacto ("Cambiar de día").
+  *Por qué*: dos maneras de empezar compiten y ninguna gana. Coste M.
+- **V1.2 · El día, no el número**: el selector agrupa por semana del plan
+  (Empuje/Tirón/Descanso) en lugar de 18 fichas equivalentes. *Por qué*: el
+  usuario piensa "hoy toca tirón", no "día 7 de 18". Coste M.
+- **V1.3 · Los tres accesos finales, con jerarquía**: Calentamiento, Crear y Ver
+  todas pasan a una fila de tres accesos secundarios con peso visual menor
+  (icono + etiqueta), no tres tarjetas grandes. *Por qué*: hoy parecen acciones
+  principales después del CTA. Coste S.
+- **V1.4 · Cabecera que informa, no que decora**: saludo + nivel + racha en una
+  sola banda compacta; el progreso de nivel deja de ocupar una tarjeta entera.
+  Coste S.
+
+**Criterio de cierre**: la home cabe en 844 px (una pantalla) con el CTA y el
+selector, sin scroll para empezar a entrenar.
+
+## Fase V2 — Estadísticas legibles
+
+**Problema medido**: `/stats` mide 4.819 px a 390 px (5,7 pantallas), once
+tarjetas sin jerarquía.
+
+- **V2.1 · Dos niveles**: 3 métricas principales (racha, volumen, sesiones) y el
+  resto detrás de "Ver más análisis". Coste M.
+- **V2.2 · Un orden con sentido**: constancia → carga → récords → comparativas,
+  con títulos de sección que agrupen. Coste S.
+- **V2.3 · Gráficas con una sola escala visual**: mismas alturas, mismos
+  grosores, mismos colores semánticos en todas. Coste S.
+
+**Criterio de cierre**: `/stats` por debajo de 2.500 px y las tres cifras
+principales visibles sin scroll.
+
+## Fase V3 — Estados vacíos y formularios
+
+- **V3.1 · Un solo mensaje de vacío por pantalla**: Peso tiene hoy dos ("Aún no
+  hay pesajes" y "Sin registros de peso") y tres CTA verdes. Queda un mensaje y
+  una acción. Coste S.
+- **V3.2 · Historial vacío**: el resumen y los filtros no deben ocupar la
+  primera pantalla cuando no hay nada que filtrar. Coste S.
+- **V3.3 · Formularios de una columna**: peso, altura y objetivo con la misma
+  anchura, etiqueta arriba y error debajo; sin filas de dos campos a 390 px.
+  Coste M.
+
+## Fase V4 — Acabado y sistema
+
+- **V4.1 · Escala tipográfica única**: titulares serif y cuerpo sans ya existen;
+  falta una tabla de tamaños/line-height usada en todas las pantallas. Coste M.
+- **V4.2 · Motion sobrio**: transición de ruta por crossfade y cambio de color al
+  pulsar (~160 ms). Sin ripple ni escala. Coste S.
+- **V4.3 · Iconografía coherente**: un solo grosor y tamaño óptico; hoy conviven
+  lucide con emojis en el cuestionario. Coste S.
+- **V4.4 · Pruebas visuales que sujeten el cambio**: capturas de referencia a 390
+  px de las 4 pantallas clave en claro y oscuro, comparadas en CI con umbral.
+  Coste M.
+
+---
+
+## Qué NO se toca ahora
+
+- **No se reescribe la app ni el sistema de temas**: los tokens de color ya están
+  probados (contraste a pie de píxel) y son la mejor pieza del proyecto.
+- **No se añaden funciones nuevas** en esta ronda: el problema es de forma, no de
+  fondo.
+- **No se mete una librería de animación**: framer-motion ya está y sobra.
+
+## Cómo se mide
+
+| Métrica | Antes | Ahora | Objetivo |
+|---|---|---|---|
+| Alto total de la home a 390 px | 1.344 px | **1.226 px** | ≤ 900 px |
+| Alto del contenido (`main`) | — | **1.018 px** | ≤ 844 px |
+| Fichas de día visibles al abrir | 18 | 0 (1 fila «Cambiar de día») | 0 |
+| CTA verdes en Peso vacío | 3 | 3 | 1 |
+| Mensajes de vacío en Peso | 2 | 2 | 1 |
+| Objetivos táctiles < 44 px | — | pestañas de la home a 36 px | 0 |
+| Desbordamiento horizontal | 0 | 0 | 0 |
+
+Hecho ya en esta ronda: V1.1 (selector plegado) y V1.3 (Crear y Todas las rutinas
+en una fila de dos). El alto del contenido baja 118 px y la primera pantalla ya
+solo tiene un CTA: «Empezar».
+
+## Orden de entrega
+
+V1.1 → V1.2 → V1.3 → V3.1 → V2.1 → V1.4 → V3.2 → V2.2 → V4.1 → V4.3 → V2.3 →
+V3.3 → V4.2 → V4.4.
+
+Cada punto es una publicación verificada con captura a 390 px en claro y oscuro.

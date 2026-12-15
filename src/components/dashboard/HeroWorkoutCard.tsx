@@ -73,15 +73,20 @@ export default function HeroWorkoutCard({
         )}
       </div>
 
-      {/* Datos clave: una línea, sin cajas ni separadores */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-[color:var(--text-secondary)]">
-        <span>{routine.duration}</span>
-        <span className="text-[color:var(--text-tertiary)]">·</span>
-        <span>
-          {routine.exercises.length} ejercicios · {totalSets} series
+      {/* Datos clave: duración y volumen en una línea; el material, aparte.
+          Antes los tres bloques compartían flex-wrap y el separador «·» podía
+          quedarse solo al final de la línea cuando el material bajaba. */}
+      <div className="flex flex-col gap-0.5">
+        <div className="flex flex-wrap items-baseline gap-x-3 text-[15px] text-[color:var(--text-secondary)]">
+          <span>{routine.duration}</span>
+          <span className="text-[color:var(--text-tertiary)]" aria-hidden="true">·</span>
+          <span>
+            {routine.exercises.length} ejercicios · {totalSets} series
+          </span>
+        </div>
+        <span className="text-[13px] uppercase tracking-wide text-[color:var(--text-tertiary)]">
+          {routine.equipment || "Libre"}
         </span>
-        <span className="text-[color:var(--text-tertiary)]">·</span>
-        <span>{routine.equipment || "Libre"}</span>
       </div>
 
       {/* Tira de ejercicios: solo imagen, sin etiquetas ni numeritos */}
