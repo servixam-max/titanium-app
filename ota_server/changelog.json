@@ -1,7 +1,16 @@
 {
-  "generatedAt": "2026-12-15T10:52:47.634Z",
+  "generatedAt": "2026-12-15T12:27:06.407Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
+    {
+      "version": "8.5.77",
+      "name": "FORTIXAM v8.5.77",
+      "publishedAt": "2026-12-15T12:27:05.000Z",
+      "notes": [
+        "feat(visual): fondo WebGL, hero cinematografico y GSAP"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.77"
+    },
     {
       "version": "8.5.76",
       "name": "FORTIXAM v8.5.76",
@@ -111,16 +120,6 @@
         "fix(peso): las etiquetas de la gráfica se leen en los dos temas"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.66"
-    },
-    {
-      "version": "8.5.65",
-      "name": "FORTIXAM v8.5.65",
-      "publishedAt": "2026-11-09T08:04:05.000Z",
-      "notes": [
-        "docs: plan diario — F10.3 v8.5.64",
-        "fix(peso): la gráfica se lee a 12 px y la auditoría entra con datos"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.65"
     }
   ]
 }
