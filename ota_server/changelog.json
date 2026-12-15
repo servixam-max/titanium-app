@@ -1,11 +1,20 @@
 {
-  "generatedAt": "2026-12-15T16:53:12.733Z",
+  "generatedAt": "2026-12-15T17:16:29.514Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.83",
+      "name": "FORTIXAM v8.5.83",
+      "publishedAt": "2026-12-15T17:16:28.000Z",
+      "notes": [
+        "feat(ui): selector de días claro, sesión libre y semana con estado"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.83"
+    },
+    {
       "version": "8.5.82",
       "name": "FORTIXAM v8.5.82",
-      "publishedAt": "2026-12-15T16:53:11.000Z",
+      "publishedAt": "2026-12-15T16:53:12.000Z",
       "notes": [
         "refactor(ui): barrido total del cian y de las superficies antiguas"
       ],
@@ -103,16 +112,6 @@
         "feat(peso): fotos de progreso con comparador"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.72"
-    },
-    {
-      "version": "8.5.71",
-      "name": "FORTIXAM v8.5.71",
-      "publishedAt": "2026-12-13T08:24:14.000Z",
-      "notes": [
-        "docs: plan diario — F13.2 v8.5.70",
-        "feat(historial): el historial se exporta a CSV para Excel"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.71"
     }
   ]
 }
