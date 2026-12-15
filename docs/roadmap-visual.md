@@ -97,13 +97,16 @@ principales visibles sin scroll.
 
 ## Fase V4 — Acabado y sistema
 
-- **V4.0 · Lenguaje «Aurora»** (hecho): fondo ambiental con tres focos que se
-  mueven despacio y una retícula tenue; tarjetas con luz superior y sombra
-  profunda; héroe con halo propio y barrido de luz; CTA con degradado, halo y
-  destello; cabecera con racha en píldora y semana en cápsulas; barra inferior
-  opaca con indicador y halo en la pestaña activa; entrada de bloques con
-  desplazamiento de 10 px. Todo el movimiento se apaga con
-  `prefers-reduced-motion` y nada se agranda al pulsar.
+- **V4.0 · Lenguaje «Aurora»** (hecho): fondo **WebGL** con un shader propio
+  (tres focos de color deformados por ruido fbm, desplazamiento por scroll,
+  render a 0.65× y DPR ≤1.25, pausa al ocultar la pestaña, fotograma fijo con
+  `prefers-reduced-motion`); héroe cinematográfico con la foto del primer
+  ejercicio fundida bajo un velo y chips de datos; **GSAP** para la entrada
+  escalonada del héroe; **NumberFlow** para las cifras de racha y nivel; semana
+  con letras y cápsulas; barra inferior flotante con velo de desvanecido;
+  control segmentado de 44 px. Nuevas dependencias: `gsap`, `@gsap/react`,
+  `@number-flow/react`. Nada se agranda al pulsar y todo el movimiento se apaga
+  con `prefers-reduced-motion`.
 - **V4.1 · Escala tipográfica única**: titulares serif y cuerpo sans ya existen;
   falta una tabla de tamaños/line-height usada en todas las pantallas. Coste M.
 - **V4.2 · Motion sobrio**: transición de ruta por crossfade y cambio de color al

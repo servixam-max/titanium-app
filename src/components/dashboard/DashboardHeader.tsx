@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect } from "react";
+import NumberFlow from "@number-flow/react";
 import { Sunrise, Sun, Moon, Flame } from "lucide-react";
 import { UserAccount } from "@/lib/types";
 import { getAthleteLevel } from "@/lib/gamification";
@@ -70,7 +71,10 @@ export default function DashboardHeader({
         {streak > 0 && (
           <div className="flex flex-shrink-0 items-center gap-1.5 rounded-full bg-warning-soft px-3 py-2">
             <Flame className="h-4 w-4 text-warning" />
-            <span className="fx-num text-[17px] leading-none text-foreground">{streak}</span>
+            <NumberFlow
+              value={streak}
+              className="fx-num text-[17px] leading-none text-foreground"
+            />
             <span className="text-[12px] text-[color:var(--text-tertiary)]">
               {streak === 1 ? "día" : "días"}
             </span>
@@ -78,30 +82,40 @@ export default function DashboardHeader({
         )}
       </div>
 
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-end justify-between gap-1">
         {DAY_LABELS.map((label, idx) => {
           const trained = weeklyDays[idx];
           const isToday = idx === todayIndex;
           return (
-            <span
-              key={label}
-              data-trained={trained ? "true" : "false"}
-              data-today={isToday ? "true" : "false"}
-              aria-label={trained ? `${label}: entrenado` : `${label}: sin entrenar`}
-              className="fx-day"
-            />
+            <div key={label} className="flex flex-1 flex-col items-center gap-1.5">
+              <span
+                className={`text-[12px] leading-none ${
+                  isToday
+                    ? "font-semibold text-primary"
+                    : "text-[color:var(--text-tertiary)]"
+                }`}
+              >
+                {label}
+              </span>
+              <span
+                data-trained={trained ? "true" : "false"}
+                data-today={isToday ? "true" : "false"}
+                aria-label={trained ? `${label}: entrenado` : `${label}: sin entrenar`}
+                className="fx-day"
+              />
+            </div>
           );
         })}
       </div>
 
-      {athleteInfo && athleteInfo.nextLevel && (
+      {athleteInfo && athleteInfo.nextLevel && athleteInfo.progressPercent > 0 && (
         <div className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-[12px] text-[color:var(--text-tertiary)]">
               Progreso al nivel {athleteInfo.nextLevel.level}
             </span>
             <span className="fx-num text-[12px] text-[color:var(--text-secondary)]">
-              {Math.round(athleteInfo.progressPercent)}%
+              <NumberFlow value={Math.round(athleteInfo.progressPercent)} />%
             </span>
           </div>
           <div

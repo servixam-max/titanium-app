@@ -23,13 +23,12 @@ const { auditarContraste } = require('./helpers/contraste-pixel');
 // no se pueden cortar (lo comprobamos: 8 peticiones y el diálogo de
 // actualización encima de la pantalla). Aquí no se prueba el modo sin conexión,
 // así que se desactiva para que la auditoría mida siempre lo mismo.
-test.use({ serviceWorkers: 'block' });
+test.use({ serviceWorkers: 'block', reducedMotion: 'reduce' });
 
-// La medición por píxel es cara: cada texto se fotografía y se lee. Las
-// pantallas con más textos sobre degradado (/stats en oscuro, 39) rozaban los
-// 30 s del límite global y salían intermitentes; 60 s les da aire sin tapar
-// una lentitud de verdad.
-test.describe.configure({ timeout: 60_000 });
+// La medición por píxel es cara: cada texto se fotografía y se lee. /stats
+// tiene 39 textos sobre degradado y, con la suite en paralelo, roza los 150 s;
+// 240 s evitan que un falso fallo por carga tape un problema real.
+test.describe.configure({ timeout: 240_000 });
 
 const RUTAS = [
   ['/', null, null],

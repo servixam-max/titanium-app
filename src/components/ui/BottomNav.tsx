@@ -18,9 +18,16 @@ export default function BottomNav() {
   ];
 
   return (
-    <nav className="fx-nav fixed bottom-0 w-full z-30 glass-titanium dark:shadow-[0_-10px_35px_rgba(0,0,0,0.8)] shadow-[0_-4px_25px_rgba(0,0,0,0.06)] max-w-app left-1/2 -translate-x-1/2 pb-[env(safe-area-inset-bottom,0px)]">
+    <>
+      {/* Velo inferior: el contenido se desvanece bajo la barra flotante en vez
+          de asomar por los lados. No captura toques. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed bottom-0 left-1/2 z-20 h-36 w-full max-w-[480px] -translate-x-1/2 bg-gradient-to-t from-[var(--surface-app)] from-40% via-[var(--surface-app)]/90 via-65% to-transparent"
+      />
+      <nav className="fx-nav fixed bottom-[max(10px,env(safe-area-inset-bottom))] z-30 w-[calc(100%-24px)] max-w-[430px] left-1/2 -translate-x-1/2 overflow-hidden rounded-[22px] glass-titanium dark:shadow-[0_18px_45px_rgba(0,0,0,0.85)] shadow-[0_12px_30px_rgba(0,0,0,0.10)]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent" />
-      <div className="flex justify-around items-center h-[70px] px-3 relative">
+      <div className="flex justify-around items-center h-[64px] px-2 relative">
         {navItems.map((item) => {
           const isActive =
             item.href === "/"
@@ -58,5 +65,6 @@ export default function BottomNav() {
         })}
       </div>
     </nav>
+    </>
   );
 }

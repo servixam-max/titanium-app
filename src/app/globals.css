@@ -17,7 +17,7 @@
   --text-tertiary: #909DC2;
   --primary: #10B981;
   --primary-rgb: 16 185 129;
-  /* Verde legible como texto sobre tarjeta (F6.4). En oscuro es el mismo
+  /* Verde legible como texto sobre tarjeta (F6.4): en oscuro es el mismo
      acento; en claro baja a emerald-700 para pasar 4,5:1. */
   --primary-strong-rgb: 16 185 129;
   --primary-500: #10B981;
@@ -213,6 +213,11 @@ html.light {
   --cta-glow: rgba(5, 150, 105, 0.26);
   --sheen: rgba(255, 255, 255, 0.55);
   --grid-line: rgba(15, 23, 42, 0.05);
+  --hero-media-opacity: 0.16;
+  --hero-veil-1: rgba(255, 255, 255, 0.70);
+  --hero-veil-2: rgba(255, 255, 255, 0.92);
+  --hero-day-ink: rgba(15, 23, 42, 0.055);
+  --ambient-scrim: rgba(248, 250, 252, 0.30);
 
   /* Tinta neutra en claro (F7.3c): los mismos tres niveles, en oscuro. */
   --ink-1-rgb: 15 23 42;
@@ -431,13 +436,13 @@ body {
 }
 
 .fx-card-plain {
-  background: var(--fx-card);
+  background: var(--surface-card);
   border: 0;
   border-radius: var(--fx-radius-card);
 }
 
 .fx-card-raised {
-  background: var(--fx-card-strong);
+  background: var(--surface-card);
   border: 0;
   border-radius: var(--fx-radius-card);
   box-shadow: var(--fx-elevation-high);
@@ -843,6 +848,11 @@ nav {
   --cta-glow: rgba(16, 185, 129, 0.38);
   --sheen: rgba(255, 255, 255, 0.10);
   --grid-line: rgba(255, 255, 255, 0.045);
+  --hero-media-opacity: 0.30;
+  --hero-veil-1: rgba(10, 11, 16, 0.62);
+  --hero-veil-2: rgba(13, 16, 26, 0.88);
+  --hero-day-ink: rgba(255, 255, 255, 0.055);
+  --ambient-scrim: rgba(10, 11, 16, 0.32);
 }
 
 /* Fondo ambiental: tres focos de luz muy suaves, siempre por detrás del
@@ -906,7 +916,7 @@ nav {
 .fx-card {
   background:
     linear-gradient(180deg, var(--card-top), transparent 38%),
-    var(--fx-card);
+    var(--surface-card);
   box-shadow:
     inset 0 1px 0 var(--card-edge),
     var(--fx-elevation);
@@ -920,7 +930,7 @@ nav {
   background:
     radial-gradient(120% 90% at 100% 0%, var(--hero-glow), transparent 55%),
     linear-gradient(180deg, var(--card-top), transparent 42%),
-    var(--fx-card);
+    var(--surface-card);
   box-shadow:
     inset 0 1px 0 var(--card-edge),
     var(--fx-elevation-high);
@@ -996,8 +1006,8 @@ nav {
 
 /* Cápsulas de la semana: la de hoy lleva halo. */
 .fx-day {
+  width: 100%;
   height: 4px;
-  flex: 1;
   border-radius: 9999px;
   background: var(--fx-hairline);
   transition: background-color 220ms ease, box-shadow 220ms ease;
@@ -1050,3 +1060,68 @@ nav {
 .fx-nav {
   background: var(--surface-app);
 }
+
+/* Lienzo WebGL del fondo. Se funde al estar listo y, cuando lo está, apaga
+   los focos CSS de respaldo para no pagar dos veces por el mismo efecto. */
+.fx-aurora {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  /* La aurora es luz cenital: se apaga antes de llegar a las tarjetas y a los
+     textos pequeños, que necesitan el fondo sólido para mantener contraste. */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 30%, rgba(0, 0, 0, 0.35) 62%, transparent 86%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 30%, rgba(0, 0, 0, 0.35) 62%, transparent 86%);
+}
+.fx-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--ambient-scrim);
+  pointer-events: none;
+}
+.fx-aurora[data-ready="true"] {
+  opacity: 1;
+}
+.fx-ambient--gl::before,
+.fx-ambient--gl::after {
+  display: none;
+}
+
+/* Héroe cinematográfico: la foto del primer ejercicio queda de fondo, muy
+   velada, y el número del día se convierte en una marca de agua tipográfica.
+   Los valores de velo y opacidad son tokens del tema, sin reglas por clase. */
+.fx-hero > .fx-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fx-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: var(--hero-media-opacity);
+  filter: saturate(0.85) contrast(1.05);
+}
+.fx-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--hero-veil-1) 0%,
+    var(--hero-veil-2) 52%,
+    var(--surface-card) 100%
+  );
+}
+.fx-hero > .fx-hero-media {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 88%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 88%);
+}
+

@@ -1,9 +1,14 @@
 "use client";
 
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { Play, CheckCircle2, Dumbbell } from "lucide-react";
 import { Routine } from "@/lib/types";
 import ExerciseImage from "@/components/ui/ExerciseImage";
 import { haptics } from "@/lib/haptics";
+
+gsap.registerPlugin(useGSAP);
 
 interface HeroWorkoutCardProps {
   routine: Routine;
@@ -32,6 +37,27 @@ export default function HeroWorkoutCard({
   const dayNumber = routine.day < 10 ? `0${routine.day}` : routine.day;
   const isPersonalized = routine.categoryTag === "personalizado" || routine.day === 18;
   const isHIIT = routine.type === "hiit";
+  const root = useRef<HTMLDivElement>(null);
+
+  // Entrada del héroe: una sola línea de tiempo, sin rebote y sin tocar el
+  // tamaño. Con `prefers-reduced-motion` no se anima nada.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-hero]", {
+          y: 14,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: "power3.out",
+          clearProps: "opacity,transform",
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
 
   const eyebrow = isPersonalized
     ? "Sesión libre"
@@ -40,8 +66,13 @@ export default function HeroWorkoutCard({
       : `Día ${dayNumber}`;
 
   return (
-    <div className="fx-hero fx-rise flex flex-col gap-4 p-5">
-      <div className="flex flex-col gap-1.5">
+    <div ref={root} className="fx-hero flex flex-col gap-4 p-5">
+      {routine.exercises[0]?.image && (
+        <div className="fx-hero-media" aria-hidden="true">
+          <img src={routine.exercises[0].image} alt="" loading="lazy" />
+        </div>
+      )}
+      <div data-hero className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-3">
           <span className="text-[12px] font-medium tracking-wide text-[color:var(--text-tertiary)]">
             {eyebrow}
@@ -79,26 +110,30 @@ export default function HeroWorkoutCard({
       </div>
 
       {/* Datos clave: duración y volumen en una línea; el material, aparte. */}
-      <div className="flex flex-col gap-1">
-        <div className="flex flex-wrap items-baseline gap-x-2.5 text-[14px] text-[color:var(--text-secondary)]">
-          <span className="rounded-full bg-[var(--fx-inset-soft)] px-2.5 py-1 text-[13px] font-semibold text-foreground">
+      <div data-hero className="flex flex-col gap-1">
+        <div className="flex flex-wrap items-baseline gap-x-2 text-[14px] text-[color:var(--text-secondary)]">
+          <span className="rounded-full bg-[var(--fx-inset-strong)] px-2.5 py-1 text-[13px] font-semibold text-foreground">
             {routine.duration}
           </span>
-          <span className="rounded-full bg-[var(--fx-inset-soft)] px-2.5 py-1 text-[13px]">
+          <span className="rounded-full bg-[var(--fx-inset-strong)] px-2.5 py-1 text-[13px]">
             {routine.exercises.length} ejercicios
           </span>
-          <span className="rounded-full bg-[var(--fx-inset-soft)] px-2.5 py-1 text-[13px]">
+          <span className="rounded-full bg-[var(--fx-inset-strong)] px-2.5 py-1 text-[13px]">
             {totalSets} series
           </span>
         </div>
-        <span className="text-[13px] text-[color:var(--text-tertiary)]">
-          {routine.equipment || "Libre"}
-        </span>
+      <span className="text-[13px] text-[color:var(--text-tertiary)]">
+        {routine.equipment
+          ? routine.equipment.length > 3 && routine.equipment === routine.equipment.toUpperCase()
+            ? routine.equipment.charAt(0) + routine.equipment.slice(1).toLowerCase()
+            : routine.equipment
+          : "Libre"}
+      </span>
       </div>
 
       {/* Tira de ejercicios: solo imagen, sin etiquetas ni numeritos */}
       {routine.exercises.length > 0 && (
-        <div className="no-scrollbar -mx-1 flex items-center gap-2.5 overflow-x-auto px-1 py-0.5">
+        <div data-hero className="no-scrollbar -mx-1 flex items-center gap-2.5 overflow-x-auto px-1 py-0.5">
           {routine.exercises.slice(0, 8).map((ex, idx) => (
             <button
               key={ex.id || idx}
@@ -135,6 +170,7 @@ export default function HeroWorkoutCard({
       )}
 
       <button
+        data-hero
         onClick={() => {
           haptics.impact();
           onStartRoutine();
