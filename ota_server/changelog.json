@@ -1,7 +1,16 @@
 {
-  "generatedAt": "2026-12-15T08:07:41.505Z",
+  "generatedAt": "2026-12-15T10:06:21.040Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
+    {
+      "version": "8.5.74",
+      "name": "FORTIXAM v8.5.74",
+      "publishedAt": "2026-12-15T10:06:20.000Z",
+      "notes": [
+        "feat(inicio): una sola decision y plan visual del equipo"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.74"
+    },
     {
       "version": "8.5.73",
       "name": "FORTIXAM v8.5.73",
@@ -113,16 +122,6 @@
         "fix(peso): el separador del objetivo es una línea, no un borde"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.63"
-    },
-    {
-      "version": "8.5.62",
-      "name": "FORTIXAM v8.5.62",
-      "publishedAt": "2026-11-06T08:10:05.000Z",
-      "notes": [
-        "docs: plan diario — F9.3 v8.5.61",
-        "fix(android): R8 conserva las anotaciones de Capacitor"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.62"
     }
   ]
 }
