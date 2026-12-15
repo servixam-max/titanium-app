@@ -65,7 +65,7 @@ export default function WorkoutCompleteCard({
   const safeSessions = useMemo(() => (Array.isArray(sessions) ? sessions : []), [sessions]);
 
   useEffect(() => {
-    const colors = ["#10B981", "#059669", "#34D399", "#F59E0B", "#FFFFFF", "#00F59B"];
+    const colors = ["#C9F227", "#8FB800", "#E7FF77", "#F59E0B", "#FFFFFF", "#B6E01F"];
     confetti({
       particleCount: 85,
       spread: 75,
@@ -220,7 +220,7 @@ export default function WorkoutCompleteCard({
           icon={Clock}
           label="Duración"
           value={`${minutes}:${seconds.toString().padStart(2, "0")}`}
-          color="text-cyan-400"
+          color="text-emerald-700 dark:text-[color:var(--volt)]"
         />
         <StatBox
           icon={Hash}
@@ -233,7 +233,7 @@ export default function WorkoutCompleteCard({
           label="Volumen"
           numericValue={Math.round(totalVolume)}
           suffix=" kg"
-          color="text-cyan-400"
+          color="text-emerald-700 dark:text-[color:var(--volt)]"
         />
         <StatBox
           icon={Calendar}
@@ -254,22 +254,22 @@ export default function WorkoutCompleteCard({
           <BorderBeam
             size={180}
             duration={6}
-            colorFrom="#10B981"
-            colorTo="#059669"
+            colorFrom="#C9F227"
+            colorTo="#8FB800"
             borderWidth={1.5}
             borderRadius={24}
           />
 
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[12px] font-bold text-cyan-600 dark:text-cyan-400 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 animate-pulse" />
+            <span className="text-[12px] font-bold text-emerald-700 dark:text-[color:var(--volt)] flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-700 dark:text-[color:var(--volt)] animate-pulse" />
               Análisis del entrenamiento
             </span>
             <div className="flex gap-1.5 flex-wrap">
               {aiDebrief.tags.map((t, idx) => (
                 <span
                   key={idx}
-                  className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-info-soft text-cyan-700 dark:text-cyan-300 border-cyan-400/30"
+                  className="px-2 py-0.5 rounded-full text-[12px] font-bold bg-info-soft text-emerald-700 dark:text-[color:var(--volt)] border-[color:var(--volt)]/30"
                 >
                   {t.label}
                 </span>

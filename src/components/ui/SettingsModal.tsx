@@ -604,12 +604,12 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                   <div className="flex flex-col gap-3 fx-card rounded-2xl p-stack-gap shadow-sm dark:shadow-lg">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-slate-900 dark:text-white">
-                        <Gauge className="w-4 h-4 text-cyan-500 dark:text-cyan-400" />
+                        <Gauge className="w-4 h-4 text-emerald-700 dark:text-[color:var(--volt)]" />
                         <span className="text-xs font-bold">
                           Velocidad de Voz IA
                         </span>
                       </div>
-                      <span className="text-xs text-cyan-600 dark:text-cyan-400 font-bold">
+                      <span className="text-xs text-emerald-700 dark:text-[color:var(--volt)] font-bold">
                         {voiceRate.toFixed(2)}x
                       </span>
                     </div>
@@ -660,7 +660,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                         onClick={() =>
                           speak("Prepárate, tres, dos, uno, a entrenar", 1.0, voiceRate)
                         }
-                        className="text-cyan-600 dark:text-cyan-400 font-bold underline hover:opacity-80 cursor-pointer"
+                        className="text-emerald-700 dark:text-[color:var(--volt)] font-bold underline hover:opacity-80 cursor-pointer"
                       >
                         🔊 Probar Voz
                       </button>
@@ -713,7 +713,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                   <div className="fx-card rounded-2xl p-4 flex flex-col gap-3 shadow-sm dark:shadow-lg">
                     <div className="flex items-center justify-between text-xs text-slate-600 dark:text-zinc-400 pb-2 border-b border-slate-200 dark:border-white/10">
                       <span>Versión instalada:</span>
-                      <span className="font-semibold text-cyan-600 dark:text-cyan-400 text-sm">v{APP_VERSION.version}</span>
+                      <span className="font-semibold text-emerald-700 dark:text-[color:var(--volt)] text-sm">v{APP_VERSION.version}</span>
                     </div>
 
                     {otaStatus === "idle" && (
@@ -742,7 +742,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                             setOtaError(msg);
                           }
                         }}
-                        className="w-full h-12 bg-primary hover:bg-emerald-600 text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm border-primary cursor-pointer"
+                        className="w-full h-12 bg-primary hover:bg-[#E7FF77] hover:text-[color:var(--volt-ink)] text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm border-primary cursor-pointer"
                       >
                         <RefreshCw className="w-4 h-4" />
                         Comprobar Actualizaciones
@@ -750,14 +750,14 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     )}
 
                     {otaStatus === "checking" && (
-                      <div className="w-full h-12 bg-slate-100 dark:bg-[#131626] border-cyan-500/30 rounded-2xl flex items-center justify-center gap-3 text-cyan-600 dark:text-cyan-400 font-bold text-xs">
+                      <div className="w-full h-12 bg-slate-100 dark:bg-[#131626] border-[color:var(--volt)]/30 rounded-2xl flex items-center justify-center gap-3 text-emerald-700 dark:text-[color:var(--volt)] font-bold text-xs">
                         <Loader2 className="w-4 h-4 animate-spin" />
                         <span>Buscando actualizaciones...</span>
                       </div>
                     )}
 
                     {otaStatus === "update-found" && otaInfo && (
-                      <div className="bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-emerald-500/40 rounded-2xl p-4 flex flex-col gap-3 shadow-sm dark:shadow-lg">
+                      <div className="bg-white fx-surface border-emerald-500/40 rounded-2xl p-4 flex flex-col gap-3 shadow-sm dark:shadow-lg">
                         <div className="flex items-center gap-2 text-primary-strong font-semibold text-sm">
                           <Sparkles className="w-5 h-5" />
                           <span>¡Nueva versión v{otaInfo.version} lista!</span>
@@ -815,7 +815,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                               setOtaError(result.error || "Fallo en la descarga interna. Puedes descargar desde el navegador.");
                             }
                           }}
-                          className="w-full h-12 bg-primary hover:bg-emerald-600 text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm border-primary hover:scale-[1.02] transition-all cursor-pointer"
+                          className="w-full h-12 bg-primary hover:bg-[#E7FF77] hover:text-[color:var(--volt-ink)] text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm border-primary hover:scale-[1.02] transition-all cursor-pointer"
                         >
                           <Download className="w-4 h-4" />
                           Descargar e Instalar v{otaInfo.version}
@@ -824,7 +824,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                         <div className="flex items-center justify-between pt-1">
                           <button
                             onClick={() => openApkDownload(otaInfo.downloadUrl)}
-                            className="text-[13px] text-cyan-600 dark:text-cyan-400 underline hover:text-slate-900 dark:hover:text-white"
+                            className="text-[13px] text-emerald-700 dark:text-[color:var(--volt)] underline hover:text-slate-900 dark:hover:text-white"
                           >
                             Descarga clásica (navegador)
                           </button>
@@ -839,7 +839,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     )}
 
                     {otaStatus === "downloading" && otaInfo && (
-                      <div className="bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-2 border-primary/50 rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm dark:shadow-lg">
+                      <div className="bg-white fx-surface border-2 border-primary/50 rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm dark:shadow-lg">
                         <div className="flex items-center justify-between text-slate-900 dark:text-white text-xs font-bold">
                           <span className="flex items-center gap-2 text-primary font-bold">
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -847,7 +847,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                               ? "¡Descargado! Abriendo instalador..."
                               : `Descargando v${otaInfo.version}...`}
                           </span>
-                          <span className="text-cyan-600 dark:text-cyan-400">{downloadProgress}%</span>
+                          <span className="text-emerald-700 dark:text-[color:var(--volt)]">{downloadProgress}%</span>
                         </div>
 
                         <div className="w-full bg-slate-200 dark:bg-black/50 rounded-full h-3.5 border-slate-300 dark:border-white/10 overflow-hidden p-0.5">
@@ -865,7 +865,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     )}
 
                     {otaStatus === "up-to-date" && otaInfo && (
-                      <div className="bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-primary/30 rounded-2xl p-4 flex flex-col items-center gap-2 text-center shadow-sm dark:shadow-lg">
+                      <div className="bg-white fx-surface border-primary/30 rounded-2xl p-4 flex flex-col items-center gap-2 text-center shadow-sm dark:shadow-lg">
                         <CheckCircle2 className="w-6 h-6 text-primary" />
                         <span className="font-bold text-slate-900 dark:text-white text-xs">Tu aplicación está al día (v{APP_VERSION.version})</span>
                         <p className="text-[13px] text-slate-600 dark:text-zinc-400">
@@ -873,7 +873,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                         </p>
                         <button
                           onClick={() => setOtaStatus("idle")}
-                          className="text-xs text-cyan-600 dark:text-cyan-400 underline mt-1"
+                          className="text-xs text-emerald-700 dark:text-[color:var(--volt)] underline mt-1"
                         >
                           Comprobar de nuevo
                         </button>
@@ -1014,16 +1014,16 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     label="Información y Estadísticas"
                   />
                   <div className="grid grid-cols-2 gap-2.5">
-                    <div className="bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-cyan-500/20 rounded-2xl p-4 text-center shadow-sm dark:shadow-lg">
-                      <Dumbbell className="w-6 h-6 text-cyan-600 dark:text-cyan-400 mx-auto mb-2" />
+                    <div className="bg-white fx-surface border-[color:var(--volt)]/20 rounded-2xl p-4 text-center shadow-sm dark:shadow-lg">
+                      <Dumbbell className="w-6 h-6 text-emerald-700 dark:text-[color:var(--volt)] mx-auto mb-2" />
                       <span className="fx-num text-2xl font-semibold text-slate-900 dark:text-white block">
                         {sessions.length}
                       </span>
-                      <p className="text-[12px] font-bold text-cyan-600 dark:text-cyan-400 mt-1">
+                      <p className="text-[12px] font-bold text-emerald-700 dark:text-[color:var(--volt)] mt-1">
                         ENTRENAMIENTOS
                       </p>
                     </div>
-                    <div className="bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-primary/20 rounded-2xl p-4 text-center shadow-sm dark:shadow-lg">
+                    <div className="bg-white fx-surface border-primary/20 rounded-2xl p-4 text-center shadow-sm dark:shadow-lg">
                       <Sparkles className="w-6 h-6 text-primary mx-auto mb-2" />
                       <span className="fx-num text-2xl font-semibold text-slate-900 dark:text-white block">
                         v{APP_VERSION.version}

@@ -37,7 +37,7 @@ export default function WarmupModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 350 }}
-            className="relative z-10 w-full max-w-sm bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-slate-200 dark:border-primary/40 rounded-3xl p-6 shadow-xl overflow-hidden"
+            className="relative z-10 w-full max-w-sm bg-white fx-surface border-slate-200 dark:border-primary/40 rounded-3xl p-6 shadow-xl overflow-hidden"
           >
             {/* Ambient top glow */}
             <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-48 bg-primary/15 rounded-full blur-3xl pointer-events-none" />
@@ -65,7 +65,7 @@ export default function WarmupModal({
             </h2>
 
             {routineTitle && (
-              <p className="text-center text-[13px] text-cyan-600 dark:text-cyan-400 font-bold mb-2">
+              <p className="text-center text-[13px] text-emerald-700 dark:text-[color:var(--volt)] font-bold mb-2">
                 {routineTitle}
               </p>
             )}
@@ -90,7 +90,7 @@ export default function WarmupModal({
                 onClick={onSkipWarmup}
                 className="w-full h-12 rounded-2xl bg-white dark:bg-[#131626] hover:bg-slate-50 dark:hover:bg-[#181d2e] text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
               >
-                <Zap className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+                <Zap className="w-4 h-4 text-emerald-700 dark:text-[color:var(--volt)]" />
                 <span>NO, IR DIRECTO AL ENTRENO</span>
               </button>
             </div>

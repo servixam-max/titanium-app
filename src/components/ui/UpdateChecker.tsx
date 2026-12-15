@@ -213,7 +213,7 @@ export default function UpdateChecker() {
 
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-scrim/70 backdrop-blur-sm">
-      <div className="bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-slate-200 dark:border-primary/50 rounded-3xl p-6 w-full max-w-sm shadow-xl dark:shadow-[0_0_40px_rgba(0,245,155,0.25)] animate-fade-in-up relative overflow-hidden max-h-[88dvh] overflow-x-hidden overflow-y-auto" data-testid="update-dialog">
+      <div className="bg-white fx-surface border-slate-200 dark:border-primary/50 rounded-3xl p-6 w-full max-w-sm shadow-xl dark:shadow-[0_0_40px_rgba(0,245,155,0.25)] animate-fade-in-up relative overflow-hidden max-h-[88dvh] overflow-x-hidden overflow-y-auto" data-testid="update-dialog">
         {/* Glow effect */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-40 bg-primary/15 rounded-full blur-[60px] pointer-events-none" />
         
@@ -282,7 +282,7 @@ export default function UpdateChecker() {
                   <Loader2 className="w-4 h-4 animate-spin" />
                   {progress >= 100 ? "Abriendo instalador..." : "Descargando..."}
                 </span>
-                <span className="text-cyan-600 dark:text-cyan-400">{progress}%</span>
+                <span className="text-emerald-700 dark:text-[color:var(--volt)]">{progress}%</span>
               </div>
               <div className="w-full bg-slate-200 dark:bg-black/50 rounded-full h-3.5 border-slate-300 dark:border-white/10 overflow-hidden p-0.5">
                 <div
@@ -311,7 +311,7 @@ export default function UpdateChecker() {
                 setShow(false);
                 openApkDownload(updateInfo.url);
               }}
-              className="text-[13px] text-cyan-400 underline mt-3 hover:text-white"
+              className="text-[13px] text-emerald-700 dark:text-[color:var(--volt)] underline mt-3 hover:text-white"
             >
               Descargar desde el navegador
             </button>

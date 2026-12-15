@@ -229,7 +229,7 @@ function WarmupContent() {
                   cy="80"
                   r="72"
                   fill="none"
-                  stroke="#10B981"
+                  stroke="var(--primary)"
                   strokeWidth="8"
                   strokeLinecap="round"
                   strokeDasharray={`${2 * Math.PI * 72}`}
@@ -241,7 +241,7 @@ function WarmupContent() {
                 <span className="fx-num text-4xl font-semibold tabular-nums text-slate-900 dark:text-white">
                   {timeLeft}
                 </span>
-                <span className="text-cyan-600 dark:text-cyan-400 text-[12px] font-bold">
+                <span className="text-emerald-700 dark:text-[color:var(--volt)] text-[12px] font-bold">
                   SEG DESCANSO
                 </span>
               </div>
@@ -271,7 +271,7 @@ function WarmupContent() {
             <div className="flex justify-between items-center mb-1.5">
               <div className="flex items-center gap-2">
                 {phase === "prep" && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-info-soft border-cyan-400/40 text-cyan-300 text-[12px] font-semibold animate-pulse">
+                  <span className="px-2.5 py-0.5 rounded-full bg-info-soft border-[color:var(--volt)]/40 text-emerald-700 dark:text-[color:var(--volt)] text-[12px] font-semibold animate-pulse">
                     Preparación · {timeLeft}s
                   </span>
                 )}
@@ -316,7 +316,7 @@ function WarmupContent() {
             ) : (
               <div>
                 {phase === "prep" && (
-                  <span className="text-cyan-400 text-[13px] font-semibold block">
+                  <span className="text-emerald-700 dark:text-[color:var(--volt)] text-[13px] font-semibold block">
                     Colócate en posición:
                   </span>
                 )}
@@ -385,7 +385,7 @@ function WarmupContent() {
                       ? "#fbbf24"
                       : timeLeft <= 5
                       ? "#ff5252"
-                      : "#10B981"
+                      : "var(--primary)"
                   }
                   strokeWidth="6"
                   strokeLinecap="round"

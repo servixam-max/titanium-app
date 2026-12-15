@@ -143,7 +143,7 @@ export default function RoutineDetailModal({
                     DÍA {routine.day < 10 ? `0${routine.day}` : routine.day}
                   </span>
                   <span className="text-[13px] text-white flex items-center gap-1 bg-scrim/60 backdrop-blur-md px-2.5 py-0.5 rounded-full border-hairline font-bold">
-                    <Clock className="w-3.5 h-3.5 text-cyan-400" />
+                    <Clock className="w-3.5 h-3.5 text-emerald-700 dark:text-[color:var(--volt)]" />
                     {routine.duration}
                   </span>
                   <span className="text-[13px] text-white flex items-center gap-1 bg-scrim/60 backdrop-blur-md px-2.5 py-0.5 rounded-full border-hairline font-bold">
@@ -164,8 +164,8 @@ export default function RoutineDetailModal({
               </p>
 
               {isCompletedToday && (
-                <div className="p-3 bg-success-soft border-emerald-500/40 rounded-2xl flex items-center gap-2.5 text-emerald-700 dark:text-emerald-400 text-xs font-bold shadow-sm">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                <div className="p-3 bg-success-soft border-emerald-500/40 rounded-2xl flex items-center gap-2.5 text-emerald-700 dark:text-[color:var(--volt)] text-xs font-bold shadow-sm">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-[color:var(--volt)] flex-shrink-0" />
                   <span>¡Has completado esta rutina hoy! Puedes repetirla o entrenar de nuevo.</span>
                 </div>
               )}

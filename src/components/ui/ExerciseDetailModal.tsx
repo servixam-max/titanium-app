@@ -54,7 +54,7 @@ export default function ExerciseDetailModal({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0 }}
             transition={{ type: "spring", damping: 28, stiffness: 300 }}
-            className="relative w-full max-w-lg bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-t border-[var(--fx-hairline)] rounded-t-[32px] sm:rounded-3xl shadow-xl overflow-hidden z-10 max-h-[90vh] flex flex-col"
+            className="relative w-full max-w-lg bg-white fx-surface border-t border-[var(--fx-hairline)] rounded-t-[32px] sm:rounded-3xl shadow-xl overflow-hidden z-10 max-h-[90vh] flex flex-col"
           >
             {/* Top Close Button */}
             <button
@@ -86,7 +86,7 @@ export default function ExerciseDetailModal({
               {/* Tags overlay */}
               <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between pointer-events-none">
                 <span className="px-3 py-1 rounded-xl bg-primary text-black font-bold text-xs border-primary/40 shadow-sm"> {muscle} </span> <span className={`px-2.5 py-1 rounded-xl text-xs font-mono font-bold ${ isDumbbell ?"bg-warning-soft text-amber-300 border-amber-500/40"
-                      : "bg-info-soft text-cyan-300 border-cyan-500/40"
+                      : "bg-info-soft text-emerald-700 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40"
                   }`}
                 >
                   {isDumbbell ? "Mancuernas" : "Peso Corporal"}
@@ -109,22 +109,22 @@ export default function ExerciseDetailModal({
 
               {/* Key Specs Pills */}
               <div className="grid grid-cols-3 gap-2 py-1">
-                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-gradient-to-br dark:from-[#141828] dark:to-[#101420] flex flex-col items-center text-center shadow-sm">
+                <div className="p-3 rounded-2xl bg-slate-50 fx-surface flex flex-col items-center text-center shadow-sm">
                   <Layers className="w-4 h-4 text-primary mb-1" />
                   <span className="text-[12px] text-slate-600 dark:text-zinc-400 font-bold">Series</span>
                   <span className="text-base font-semibold text-slate-900 dark:text-white">{exercise.sets}</span>
                 </div>
-                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-gradient-to-br dark:from-[#141828] dark:to-[#101420] flex flex-col items-center text-center shadow-sm">
+                <div className="p-3 rounded-2xl bg-slate-50 fx-surface flex flex-col items-center text-center shadow-sm">
                   <Activity className="w-4 h-4 text-amber-700 dark:text-amber-400 mb-1" />
                   <span className="text-[12px] text-slate-600 dark:text-zinc-400 font-bold">Reps</span>
                   <span className="text-sm font-semibold text-slate-900 dark:text-white truncate max-w-full">
                     {exercise.reps}
                   </span>
                 </div>
-                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-gradient-to-br dark:from-[#141828] dark:to-[#101420] flex flex-col items-center text-center shadow-sm">
-                  <Clock className="w-4 h-4 text-cyan-600 dark:text-cyan-400 mb-1" />
+                <div className="p-3 rounded-2xl bg-slate-50 fx-surface flex flex-col items-center text-center shadow-sm">
+                  <Clock className="w-4 h-4 text-emerald-700 dark:text-[color:var(--volt)] mb-1" />
                   <span className="text-[12px] text-slate-600 dark:text-zinc-400 font-bold">Descanso</span>
-                  <span className="text-base font-semibold text-cyan-600 dark:text-cyan-300">
+                  <span className="text-base font-semibold text-emerald-700 dark:text-[color:var(--volt)]">
                     {exercise.restSeconds}s
                   </span>
                 </div>
@@ -132,7 +132,7 @@ export default function ExerciseDetailModal({
 
               {/* Description */}
               {exercise.description && (
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-gradient-to-br dark:from-[#141828] dark:to-[#101420] shadow-sm">
+                <div className="p-3.5 rounded-2xl bg-slate-50 fx-surface shadow-sm">
                   <span className="text-[12px] font-semibold text-slate-700 dark:text-zinc-400 block mb-1">
                     Técnica y Ejecución
                   </span>
@@ -144,7 +144,7 @@ export default function ExerciseDetailModal({
 
               {/* Tempo Tip */}
               {exercise.tempo && (
-                <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-gradient-to-br dark:from-[#141828] dark:to-[#101420] text-xs shadow-sm">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 fx-surface text-xs shadow-sm">
                   <span className="text-slate-600 dark:text-zinc-400">Tempo de ejecución:</span>
                   <span className="text-primary font-bold">{exercise.tempo}</span>
                 </div>

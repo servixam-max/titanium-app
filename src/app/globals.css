@@ -1654,3 +1654,7 @@ a.fx-card-raised:active {
     inset 3px 0 0 var(--volt),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
+/* Superficie de tarjeta para piezas que conservan su propio borde/radio. */
+.fx-surface {
+  background: var(--surface-card);
+}

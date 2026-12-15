@@ -657,11 +657,11 @@ export default function ThreeMuscleViewer({
             }`}
             title="Giro automático 360°"
           >
-            {isAutoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5"/>} <span>360°</span> </button> {/* Biometric Laser Scanner */} <button onClick={() => { haptics.tick(); setIsScannerActive(!isScannerActive); }} className={`px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${ isScannerActive ?"bg-info-soft border-cyan-400 text-cyan-600 dark:text-cyan-300 shadow-sm"
+            {isAutoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5"/>} <span>360°</span> </button> {/* Biometric Laser Scanner */} <button onClick={() => { haptics.tick(); setIsScannerActive(!isScannerActive); }} className={`px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${ isScannerActive ?"bg-info-soft border-[color:var(--volt)] text-emerald-700 dark:text-[color:var(--volt)] shadow-sm"
                 : "bg-slate-100 dark:bg-[#0d101a] border-slate-200 dark:border-white/10 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200"
             }`}
           >
-            <Scan className={`w-3.5 h-3.5 ${isScannerActive ? "animate-spin text-cyan-400" : ""}`} />
+            <Scan className={`w-3.5 h-3.5 ${isScannerActive ? "animate-spin text-emerald-700 dark:text-[color:var(--volt)]" : ""}`} />
             <span className="hidden sm:inline">Escáner</span>
           </button>
 
@@ -761,7 +761,7 @@ export default function ThreeMuscleViewer({
             <span className="text-slate-500 dark:text-zinc-400">Inactivo</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#00E1FF]" />
+            <span className="w-2 h-2 rounded-full bg-[var(--volt)] shadow-[0_0_6px_rgba(201,242,39,0.7)]" />
             <span className="text-slate-600 dark:text-zinc-400">Leve</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -769,8 +769,8 @@ export default function ThreeMuscleViewer({
             <span className="text-primary font-bold">Óptimo</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
-            <span className="text-emerald-700 dark:text-emerald-400 font-semibold">Hipertrofia</span>
+            <span className="w-2 h-2 rounded-full bg-[var(--volt)] shadow-[0_0_8px_rgba(201,242,39,0.7)]" />
+            <span className="text-emerald-700 dark:text-[color:var(--volt)] font-semibold">Hipertrofia</span>
           </div>
         </div>
       </div>
@@ -789,12 +789,12 @@ export default function ThreeMuscleViewer({
           </div>
           <div className="w-full bg-slate-200 dark:bg-[#0d101a] h-2 rounded-full overflow-hidden flex">
             <div
-              className="h-full bg-gradient-to-r from-emerald-500 to-primary transition-all duration-500"
+              className="h-full bg-gradient-to-r from-[#8FB800] to-primary transition-all duration-500"
               style={{ width: `${biomechanics.pushRatio}%` }}
               title="Empuje (Pecho/Hombro/Tríceps)"
             />
             <div
-              className="h-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-500"
+              className="h-full bg-gradient-to-r from-[color:var(--volt)] to-[#8FB800] transition-all duration-500"
               style={{ width: `${biomechanics.pullRatio}%` }}
               title="Tracción (Espalda/Dorsal/Bíceps)"
             />
@@ -814,13 +814,13 @@ export default function ThreeMuscleViewer({
             <span className="text-[12px] font-bold text-slate-500 dark:text-zinc-400">
               Torso vs Piernas
             </span>
-            <span className="text-[12px] text-cyan-600 dark:text-cyan-400 font-semibold">
+            <span className="text-[12px] text-emerald-700 dark:text-[color:var(--volt)] font-semibold">
               {biomechanics.upperRatio}% / {biomechanics.lowerRatio}%
             </span>
           </div>
           <div className="w-full bg-slate-200 dark:bg-[#0d101a] h-2 rounded-full overflow-hidden flex">
             <div
-              className="h-full bg-gradient-to-r from-cyan-400 to-teal-400 transition-all duration-500"
+              className="h-full bg-gradient-to-r from-[color:var(--volt)] to-[#8FB800] transition-all duration-500"
               style={{ width: `${biomechanics.upperRatio}%` }}
               title="Tren Superior & Core"
             />
@@ -842,7 +842,7 @@ export default function ThreeMuscleViewer({
 
       {/* Detailed Selected Muscle Holographic Card */}
       {selectedStat && (
-        <div className="bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-primary/30 rounded-3xl p-4 sm:p-5 shadow-sm dark:shadow-2xl relative overflow-hidden">
+        <div className="bg-white fx-surface border-primary/30 rounded-3xl p-4 sm:p-5 shadow-sm dark:shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
 
           <div className="flex items-start justify-between gap-3 relative z-10">
@@ -869,7 +869,7 @@ export default function ThreeMuscleViewer({
                     : selectedStat.intensityLevel === "high"
                     ? "bg-primary/20 text-primary border-primary/40 shadow-sm"
                     : selectedStat.intensityLevel === "moderate"
-                    ? "bg-info-soft text-cyan-600 dark:text-cyan-300 border-cyan-500/30"
+                    ? "bg-info-soft text-emerald-700 dark:text-[color:var(--volt)] border-[color:var(--volt)]/30"
                     : selectedStat.intensityLevel === "light"
                     ? "bg-info-soft text-blue-600 dark:text-blue-300 border-blue-500/30"
                     : "bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-zinc-400"
@@ -906,7 +906,7 @@ export default function ThreeMuscleViewer({
             </div>
             <div className="bg-inset rounded-2xl p-2.5 border-hairline-soft">
               <span className="text-[12px] text-zinc-500 block">Repeticiones</span>
-              <span className="text-base font-semibold text-cyan-400">
+              <span className="text-base font-semibold text-emerald-700 dark:text-[color:var(--volt)]">
                 {selectedStat.totalReps}{" "}
                 <span className="text-[12px] text-zinc-400">reps</span>
               </span>

@@ -439,7 +439,7 @@ export default function StatsPage() {
         )}
 
         {/* Mapa Muscular Anatómico 3D de Última Generación */}
-        <section className="bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111524] dark:to-[#0D101A] rounded-3xl p-4 sm:p-5 shadow-sm dark:shadow-2xl relative overflow-hidden">
+        <section className="bg-white fx-surface rounded-3xl p-4 sm:p-5 shadow-sm dark:shadow-2xl relative overflow-hidden">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2.5">
               <span className="w-8 h-8 rounded-xl bg-[var(--volt-soft)] border-primary/30 flex items-center justify-center text-emerald-700 dark:text-[color:var(--volt)] font-bold shadow-sm">

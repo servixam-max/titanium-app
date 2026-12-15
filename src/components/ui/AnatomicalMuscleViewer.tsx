@@ -104,8 +104,8 @@ function TwoDimensionalViewer({
 
     if (!isTrained) {
       return {
-        fill: isSelected ? "rgba(0, 214, 143, 0.28)" : "#1c2536",
-        stroke: isSelected ? "#10B981" : "rgba(255, 255, 255, 0.15)",
+        fill: isSelected ? "rgba(201, 242, 39, 0.25)" : "#1c2536",
+        stroke: isSelected ? "#C9F227" : "rgba(255, 255, 255, 0.15)",
         strokeWidth: isSelected ? 2 : 0.8,
         opacity: isSelected ? 1 : 0.7,
         className: "transition-all duration-300 cursor-pointer hover:opacity-90",
@@ -115,7 +115,7 @@ function TwoDimensionalViewer({
     if (stat.intensityLevel === "peak") {
       return {
         fill: "#ffaa00",
-        stroke: isSelected ? "#FFFFFF" : "#10B981",
+        stroke: isSelected ? "#FFFFFF" : "#C9F227",
         strokeWidth: 2.5,
         opacity: 1,
         className: "transition-all duration-300 cursor-pointer",
@@ -124,8 +124,8 @@ function TwoDimensionalViewer({
 
     if (stat.intensityLevel === "high") {
       return {
-        fill: "#059669",
-        stroke: isSelected ? "#FFFFFF" : "#047857",
+        fill: "#C9F227",
+        stroke: isSelected ? "#FFFFFF" : "#8FB800",
         strokeWidth: 2.2,
         opacity: 0.98,
         className: "transition-all duration-300 cursor-pointer",
@@ -134,8 +134,8 @@ function TwoDimensionalViewer({
 
     if (stat.intensityLevel === "moderate") {
       return {
-        fill: "#00FF9D",
-        stroke: isSelected ? "#FFFFFF" : "#00AA66",
+        fill: "#B6E01F",
+        stroke: isSelected ? "#FFFFFF" : "#8FB800",
         strokeWidth: isSelected ? 2 : 1,
         opacity: 0.94,
         className: "transition-all duration-300 cursor-pointer",
@@ -143,8 +143,8 @@ function TwoDimensionalViewer({
     }
 
     return {
-      fill: "#00E1FF",
-      stroke: isSelected ? "#FFFFFF" : "#0088AA",
+      fill: "#8FB800",
+      stroke: isSelected ? "#FFFFFF" : "#8FB800",
       strokeWidth: isSelected ? 1.8 : 0.9,
       opacity: 0.88,
       className: "transition-all duration-300 cursor-pointer",

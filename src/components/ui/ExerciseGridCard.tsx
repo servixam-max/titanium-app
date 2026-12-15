@@ -69,7 +69,7 @@ export default function ExerciseGridCard({
         {/* Badges on top of image */}
         <div className="absolute top-2 left-2 right-2 flex items-center justify-between gap-1 pointer-events-none">
           <span className="px-2 py-0.5 rounded-full bg-white/95 dark:bg-black/70 backdrop-blur-md border-slate-200 dark:border-white/15 text-[12px] font-semibold text-emerald-800 dark:text-primary shadow-sm"> {muscle} </span> <span className={`px-2 py-0.5 rounded-full text-[12px] font-mono font-bold shadow-sm ${ isDumbbell ?"bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/30"
-                : "bg-cyan-100 dark:bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 border-cyan-300 dark:border-cyan-500/30"
+                : "bg-[var(--volt-soft)] text-emerald-800 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40"
             }`}
           >
             {isDumbbell ? "Mancuernas" : "Corporal"}
@@ -81,7 +81,7 @@ export default function ExerciseGridCard({
           <span className="px-2 py-0.5 rounded-lg bg-white/95 dark:bg-black/80 backdrop-blur-sm text-slate-900 dark:text-zinc-300 shadow-sm">
             {exercise.sets} series × {exercise.reps}
           </span>
-          <span className="px-2 py-0.5 rounded-lg bg-white/95 dark:bg-black/80 backdrop-blur-sm text-cyan-700 dark:text-cyan-300 shadow-sm">
+          <span className="px-2 py-0.5 rounded-lg bg-white/95 dark:bg-black/80 backdrop-blur-sm text-emerald-700 dark:text-[color:var(--volt)] shadow-sm">
             {exercise.restSeconds}s desc
           </span>
         </div>

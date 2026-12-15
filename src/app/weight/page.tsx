@@ -156,7 +156,7 @@ export default function WeightPage() {
     previousDelta === null
       ? "text-[color:var(--text-tertiary)]"
       : previousDelta < 0
-        ? "text-emerald-700 dark:text-[color:var(--volt)]-strong"
+        ? "text-emerald-700 dark:text-[color:var(--volt)]"
         : previousDelta > 0
           ? "text-amber-700 dark:text-amber-400"
           : "text-[color:var(--text-tertiary)]";
@@ -347,7 +347,7 @@ export default function WeightPage() {
                   <span className="fx-display text-[52px] leading-[1.45] tracking-[0.01em] text-slate-900 dark:text-white">
                     {formatKg(stats.current)}
                   </span>
-                  <span className="text-xl font-bold text-emerald-700 dark:text-[color:var(--volt)]">kg</span> </div> </div> {/* Difference Badge */} <div className={`px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-mono font-bold ${ stats.diff < 0 ?"bg-success-soft border-emerald-500/30 text-emerald-700 dark:text-[color:var(--volt)]-strong"
+                  <span className="text-xl font-bold text-emerald-700 dark:text-[color:var(--volt)]">kg</span> </div> </div> {/* Difference Badge */} <div className={`px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-mono font-bold ${ stats.diff < 0 ?"bg-success-soft border-emerald-500/30 text-emerald-700 dark:text-[color:var(--volt)]"
                     : stats.diff > 0
                     ? "bg-warning-soft border-amber-500/30 text-amber-700 dark:text-amber-400"
                     : "bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-zinc-300"
@@ -415,12 +415,12 @@ export default function WeightPage() {
                 >
                   <defs>
                     <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#10B981" stopOpacity="0.25" />
-                      <stop offset="100%" stopColor="#059669" stopOpacity="0.02" />
+                      <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.25" />
+                      <stop offset="100%" stopColor="var(--primary-strong)" stopOpacity="0.02" />
                     </linearGradient>
                     <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#10B981" />
-                      <stop offset="100%" stopColor="#059669" />
+                      <stop offset="0%" stopColor="var(--primary)" />
+                      <stop offset="100%" stopColor="var(--primary-strong)" />
                     </linearGradient>
                     <filter id="glow">
                       <feGaussianBlur stdDeviation="2" result="blur" />
@@ -663,7 +663,7 @@ export default function WeightPage() {
                 <span className="fx-display text-[36px] leading-[1.35] tracking-[0.01em] text-foreground">
                   {formatKg(trend.average7)}
                 </span>
-                <span className="text-sm font-bold text-emerald-700 dark:text-[color:var(--volt)]-strong">kg</span>
+                <span className="text-sm font-bold text-emerald-700 dark:text-[color:var(--volt)]">kg</span>
               </div>
 
               {trend.previousAverage7 !== null && previousDelta !== null ? (
@@ -751,7 +751,7 @@ export default function WeightPage() {
                   </p>
 
                   {goalProgress?.reached ? (
-                    <p className="mt-0.5 text-[13px] font-semibold text-emerald-700 dark:text-[color:var(--volt)]-strong">
+                    <p className="mt-0.5 text-[13px] font-semibold text-emerald-700 dark:text-[color:var(--volt)]">
                       Objetivo alcanzado.
                     </p>
                   ) : goalProgress === null ? (
@@ -918,7 +918,7 @@ export default function WeightPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3"> {diff !== null && ( <span className={`text-xs font-mono font-bold flex items-center gap-0.5 ${ diff < 0 ?"text-emerald-700 dark:text-[color:var(--volt)]-strong"
+                  <div className="flex items-center gap-3"> {diff !== null && ( <span className={`text-xs font-mono font-bold flex items-center gap-0.5 ${ diff < 0 ?"text-emerald-700 dark:text-[color:var(--volt)]"
                             : diff > 0
                             ? "text-amber-700 dark:text-amber-400"
                             : "text-slate-500 dark:text-zinc-400"

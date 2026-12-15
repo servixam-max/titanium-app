@@ -8,7 +8,7 @@ interface EmptyCatalogStateProps {
 
 export default function EmptyCatalogState({ onReset }: EmptyCatalogStateProps) {
   return (
-    <div className="mt-4 flex flex-col items-center justify-center gap-2 rounded-3xl bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] p-8 text-center shadow-sm">
+    <div className="mt-4 flex flex-col items-center justify-center gap-2 rounded-3xl bg-white fx-surface p-8 text-center shadow-sm">
       <Dumbbell className="mb-1 h-10 w-10 text-slate-400 dark:text-zinc-500/40" />
       <span className="text-sm font-bold text-slate-900 dark:text-white">No se encontraron ejercicios</span>
       <span className="text-xs text-slate-600 dark:text-zinc-400">

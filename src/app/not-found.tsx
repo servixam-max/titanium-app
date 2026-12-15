@@ -11,7 +11,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="bg-primary hover:bg-emerald-600 text-black font-bold h-touch-target-min px-8 rounded-xl flex items-center justify-center shadow-sm transition-all"
+        className="bg-primary hover:bg-[#E7FF77] hover:text-[color:var(--volt-ink)] text-black font-bold h-touch-target-min px-8 rounded-xl flex items-center justify-center shadow-sm transition-all"
       >
         Volver al inicio
       </Link>

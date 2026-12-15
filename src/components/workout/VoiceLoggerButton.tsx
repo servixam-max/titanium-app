@@ -177,7 +177,7 @@ export default function VoiceLoggerButton({ onParsed, className }: VoiceLoggerBu
           <>
             <Mic className="w-3.5 h-3.5 text-primary" />
             <span className="hidden sm:inline">Dictar</span>
-            <Sparkles className="w-2.5 h-2.5 text-cyan-400" />
+            <Sparkles className="w-2.5 h-2.5 text-emerald-700 dark:text-[color:var(--volt)]" />
           </>
         )}
       </button>

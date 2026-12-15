@@ -22,19 +22,19 @@ const CATEGORY_STYLES: Record<string, { badge: string; border: string }> = {
     border: "hover:border-amber-500/40",
   },
   full_body: {
-    badge: "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/30",
-    border: "hover:border-emerald-500/40",
+    badge: "bg-[var(--volt-soft)] text-emerald-800 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40",
+    border: "hover:border-[color:var(--volt)]/40",
   },
   hiit: {
     badge: "bg-rose-100 dark:bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-500/30",
     border: "hover:border-rose-500/40",
   },
   movilidad: {
-    badge: "bg-cyan-100 dark:bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-300 dark:border-cyan-500/30",
-    border: "hover:border-cyan-500/40",
+    badge: "bg-[var(--volt-soft)] text-emerald-800 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40",
+    border: "hover:border-[color:var(--volt)]/40",
   },
   personalizado: {
-    badge: "bg-emerald-100 dark:bg-primary/20 text-emerald-800 dark:text-primary border-emerald-300 dark:border-primary/30",
+    badge: "bg-[var(--volt-soft)] text-emerald-800 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40",
     border: "hover:border-primary/40",
   },
 };
@@ -68,8 +68,8 @@ export default function RoutineCard({
       }}
       className={`group relative ${
         isCompletedToday
-          ? "bg-emerald-500/5 dark:bg-gradient-to-br dark:from-[#0e1a17] dark:via-[#0d141e] dark:to-[#0A0B10] border-emerald-500/40 shadow-sm"
-          : `bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-slate-200 dark:border-white/10 ${style.border}`
+          ? "fx-surface bg-[var(--volt-soft)] border-[color:var(--volt)]/40 shadow-sm"
+          : `bg-white fx-surface border-slate-200 dark:border-white/10 ${style.border}`
       } backdrop-blur-xl rounded-3xl border transition-all duration-300 shadow-sm dark:shadow-xl overflow-hidden`}
     >
       {/* Subtle top ambient glow strip */}
@@ -114,7 +114,7 @@ export default function RoutineCard({
 
           <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300 font-medium">
             <span className="flex items-center gap-1 text-slate-700 dark:text-slate-200">
-              <Clock className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
+              <Clock className="w-3.5 h-3.5 text-emerald-700 dark:text-[color:var(--volt)]" />
               {routine.duration}
             </span>
             <span className="text-slate-400 dark:text-slate-500">•</span>
@@ -160,7 +160,7 @@ export default function RoutineCard({
             </>
           ) : (
             <>
-              <ChevronDown className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+              <ChevronDown className="w-4 h-4 text-emerald-700 dark:text-[color:var(--volt)]" />
               <span>Ver ejercicios ({routine.exercises.length})</span>
             </>
           )}
@@ -232,7 +232,7 @@ export default function RoutineCard({
                         {ex.sets} series × {ex.reps}
                       </span>
                       <span>•</span>
-                      <span className="text-cyan-700 dark:text-cyan-300 font-semibold">{ex.restSeconds}s desc</span>
+                      <span className="text-emerald-700 dark:text-[color:var(--volt)] font-semibold">{ex.restSeconds}s desc</span>
                     </div>
                   </div>
 

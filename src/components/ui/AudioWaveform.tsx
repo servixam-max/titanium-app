@@ -16,8 +16,8 @@ export default function AudioWaveform({
   active = true,
   barCount = 18,
   className,
-  color = "#10B981",
-  secondaryColor = "#059669",
+  color = "#C9F227",
+  secondaryColor = "#8FB800",
   height = 36,
 }: AudioWaveformProps) {
   const bars = Array.from({ length: barCount }, (_, i) => i);

@@ -389,7 +389,7 @@ export default function HistoryPage() {
             <button
               onClick={() => setFilterPeriod("all")} className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold whitespace-nowrap transition-all ${ filterPeriod ==="all"
                   ? "bg-primary text-black shadow-sm border-primary/40"
-                  : "bg-white dark:bg-[#141828] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
+                  : "bg-white fx-surface text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
               }`}
             >
               Todos
@@ -397,7 +397,7 @@ export default function HistoryPage() {
             <button
               onClick={() => setFilterPeriod("week")} className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold whitespace-nowrap transition-all ${ filterPeriod ==="week"
                   ? "bg-primary text-black shadow-sm border-primary/40"
-                  : "bg-white dark:bg-[#141828] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
+                  : "bg-white fx-surface text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
               }`}
             >
               Esta Semana
@@ -405,7 +405,7 @@ export default function HistoryPage() {
             <button
               onClick={() => setFilterPeriod("month")} className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold whitespace-nowrap transition-all ${ filterPeriod ==="month"
                   ? "bg-primary text-black shadow-sm border-primary/40"
-                  : "bg-white dark:bg-[#141828] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
+                  : "bg-white fx-surface text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
               }`}
             >
               Este Mes
@@ -417,7 +417,7 @@ export default function HistoryPage() {
             <button
               onClick={() => setFilterMode(filterMode === "guided" ? "all" : "guided")} className={`px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold whitespace-nowrap transition-all flex items-center gap-1 ${ filterMode ==="guided"
                   ? "bg-[var(--volt)] text-[color:var(--volt-ink)] shadow-sm border-[color:var(--volt)]/40"
-                  : "bg-white dark:bg-[#141828] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
+                  : "bg-white fx-surface text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
               }`}
             >
               <Zap className="w-3 h-3" />
@@ -426,7 +426,7 @@ export default function HistoryPage() {
             <button
               onClick={() => setFilterMode(filterMode === "individual" ? "all" : "individual")} className={`px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold whitespace-nowrap transition-all flex items-center gap-1 ${ filterMode ==="individual"
                   ? "bg-primary text-black shadow-sm border-primary/40"
-                  : "bg-white dark:bg-[#141828] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
+                  : "bg-white fx-surface text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
               }`}
             >
               <Dumbbell className="w-3 h-3" />
@@ -449,7 +449,7 @@ export default function HistoryPage() {
               className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
                 filterGroup === "all"
                   ? "bg-primary text-black shadow-sm border-primary/40"
-                  : "bg-white dark:bg-[#141828] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
+                  : "bg-white fx-surface text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
               }`}
             >
               Todos
@@ -465,7 +465,7 @@ export default function HistoryPage() {
                   className={`px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                     selected
                       ? "bg-primary text-black shadow-sm border-primary/40"
-                      : "bg-white dark:bg-[#141828] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
+                      : "bg-white fx-surface text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shadow-sm"
                   }`}
                 >
                   {selected ? (
@@ -703,7 +703,7 @@ export default function HistoryPage() {
                           return (
                             <div
                               key={ex.exerciseId + idx}
-                              className="bg-white dark:bg-[#141828] rounded-xl p-2.5 flex items-start justify-between gap-2"
+                              className="bg-white fx-surface rounded-xl p-2.5 flex items-start justify-between gap-2"
                             >
                               <div className="min-w-0">
                                 <span className="text-xs font-bold text-slate-900 dark:text-white block">

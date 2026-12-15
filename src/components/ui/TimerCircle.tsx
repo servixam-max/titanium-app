@@ -46,9 +46,9 @@ export default function TimerCircle({
       >
         <defs>
           <linearGradient id="timerNeonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#06B6D4" />
-            <stop offset="50%" stopColor="#10B981" />
-            <stop offset="100%" stopColor="#059669" />
+            <stop offset="0%" stopColor="var(--primary)" />
+            <stop offset="50%" stopColor="var(--primary)" />
+            <stop offset="100%" stopColor="var(--primary-strong)" />
           </linearGradient>
           <linearGradient id="timerUrgentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#EF4444" />

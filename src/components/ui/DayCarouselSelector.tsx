@@ -67,7 +67,7 @@ export default function DayCarouselSelector({
                 isSelected
                   ? "bg-primary text-black"
                   : isCompleted
-                    ? "bg-emerald-500/12 text-foreground"
+                    ? "bg-[var(--volt-soft)] text-foreground"
                     : "fx-inset text-[color:var(--text-secondary)]"
               }`}
             >

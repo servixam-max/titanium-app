@@ -119,7 +119,7 @@ export default function AchievementsList({ achievements, className }: Achievemen
               className={cn(
                 "p-3 rounded-2xl text-left transition-all relative overflow-hidden flex flex-col justify-between min-h-[115px] cursor-pointer",
                 achievement.isUnlocked
-                  ? "bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] border-primary/50 shadow-sm dark:shadow-md hover:border-primary/80"
+                  ? "bg-white fx-surface border-primary/50 shadow-sm dark:shadow-md hover:border-primary/80"
                   : "bg-slate-50 dark:bg-[#131626] border-slate-200 dark:border-white/5 opacity-70 hover:opacity-100 hover:border-slate-300 dark:hover:border-white/10"
               )}
             >
@@ -160,8 +160,8 @@ export default function AchievementsList({ achievements, className }: Achievemen
                     className={cn(
                       "h-full rounded-full transition-all duration-500",
                       achievement.isUnlocked
-                        ? "bg-gradient-to-r from-primary to-emerald-400 shadow-[0_0_8px_rgba(0,245,155,0.8)]"
-                        : "bg-cyan-500/60"
+                        ? "bg-gradient-to-r from-primary to-[#E7FF77] shadow-[0_0_8px_rgba(201,242,39,0.55)]"
+                        : "bg-[var(--volt)]/60"
                     )}
                     style={{ width: `${pct}%` }}
                   />
@@ -188,15 +188,15 @@ export default function AchievementsList({ achievements, className }: Achievemen
                   <BorderBeam
                     size={160}
                     duration={5}
-                    colorFrom="#10B981"
-                    colorTo="#059669"
+                    colorFrom="#C9F227"
+                    colorTo="#8FB800"
                     borderWidth={2}
                     borderRadius={24}
                   />
                 )}
 
                 <div className="relative z-10">
-                  <div className="w-24 h-24 mx-auto mb-3 rounded-full bg-gradient-to-tr from-black/80 to-white/5 border-primary/30 flex items-center justify-center shadow-[0_0_18px_rgba(16,185,129,0.18)]">
+                  <div className="w-24 h-24 mx-auto mb-3 rounded-full bg-gradient-to-tr from-black/80 to-white/5 border-primary/30 flex items-center justify-center shadow-[0_0_18px_rgba(201,242,39,0.22)]">
                     <span className="text-5xl block select-none">
                       {selectedAchievement.icon}
                     </span>

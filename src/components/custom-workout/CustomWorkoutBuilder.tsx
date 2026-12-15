@@ -371,7 +371,7 @@ export default function CustomWorkoutBuilder({
   return (
     <div className="flex flex-col gap-5 pb-32">
       {/* Top Banner / Title Header */}
-      <div className="relative overflow-hidden rounded-3xl bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] p-5 shadow-sm dark:shadow-2xl backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-3xl bg-white fx-surface p-5 shadow-sm dark:shadow-2xl backdrop-blur-xl">
         <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-primary/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-10 -left-10 h-36 w-36 rounded-full bg-info/15 blur-3xl" />
 
@@ -426,7 +426,7 @@ export default function CustomWorkoutBuilder({
           {/* Quick Presets Carousel */}
           <div className="flex flex-col gap-1.5 mt-1">
             <span className="text-[12px] font-bold text-zinc-400 flex items-center gap-1">
-              <Sparkles className="h-3 w-3 text-cyan-400" />
+              <Sparkles className="h-3 w-3 text-emerald-700 dark:text-[color:var(--volt)]" />
               Plantillas Rápidas de 1 Toque
             </span>
             <div className="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
@@ -446,16 +446,16 @@ export default function CustomWorkoutBuilder({
               </button>
               <button
                 onClick={() => loadPreset("push")}
-                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border-cyan-500/30 px-3 py-1.5 text-xs font-bold text-cyan-300 hover:bg-cyan-500/30 transition-all"
+                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[color:var(--volt)]/20 to-[#8FB800]/20 border-[color:var(--volt)]/30 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-[color:var(--volt)] hover:bg-[var(--volt)]/30 transition-all"
               >
-                <Dumbbell className="h-3.5 w-3.5 text-cyan-400" />
+                <Dumbbell className="h-3.5 w-3.5 text-emerald-700 dark:text-[color:var(--volt)]" />
                 Fuerza Empuje
               </button>
               <button
                 onClick={() => loadPreset("legs")}
                 className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border-emerald-500/30 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/30 transition-all"
               >
-                <Layers className="h-3.5 w-3.5 text-emerald-400" />
+                <Layers className="h-3.5 w-3.5 text-emerald-700 dark:text-[color:var(--volt)]" />
                 Pierna & Glúteo
               </button>
             </div>
@@ -470,7 +470,7 @@ export default function CustomWorkoutBuilder({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden rounded-3xl border-primary/30 bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] p-4 shadow-sm dark:shadow-xl"
+            className="overflow-hidden rounded-3xl border-primary/30 bg-white fx-surface p-4 shadow-sm dark:shadow-xl"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10 mb-3">
               <div className="flex items-center gap-2">
@@ -611,7 +611,7 @@ export default function CustomWorkoutBuilder({
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="relative overflow-hidden rounded-2xl bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] p-3.5 shadow-sm dark:shadow-xl transition-all"
+                  className="relative overflow-hidden rounded-2xl bg-white fx-surface p-3.5 shadow-sm dark:shadow-xl transition-all"
                 >
                   {/* Top exercise bar */}
                   <div className="flex items-center justify-between gap-3 mb-3">
@@ -803,7 +803,7 @@ export default function CustomWorkoutBuilder({
                             >
                               -
                             </button>
-                            <span className="flex-1 text-center text-sm font-semibold text-cyan-600 dark:text-cyan-400">
+                            <span className="flex-1 text-center text-sm font-semibold text-emerald-700 dark:text-[color:var(--volt)]">
                               {item.restSeconds}s
                             </span>
                             <button
@@ -858,7 +858,7 @@ export default function CustomWorkoutBuilder({
                             }}
                             className={`flex-shrink-0 px-2.5 py-1 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
                               item.workSeconds === 45 && item.restSeconds === 15
-                                ? "bg-cyan-500 text-white shadow-sm"
+                                ? "bg-[var(--volt)] text-[color:var(--volt-ink)] shadow-sm"
                                 : "bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
                             }`}
                           >
@@ -904,7 +904,7 @@ export default function CustomWorkoutBuilder({
 
                           {/* Rest Seconds */}
                           <div className="flex flex-col gap-1.5">
-                            <span className="text-[12px] font-bold text-cyan-600 dark:text-cyan-300">
+                            <span className="text-[12px] font-bold text-emerald-700 dark:text-[color:var(--volt)]">
                               Descanso
                             </span>
                             <div className="flex items-center gap-1.5">
@@ -919,7 +919,7 @@ export default function CustomWorkoutBuilder({
                               >
                                 -
                               </button>
-                              <span className="flex-1 text-center text-sm font-semibold text-cyan-600 dark:text-cyan-400">
+                              <span className="flex-1 text-center text-sm font-semibold text-emerald-700 dark:text-[color:var(--volt)]">
                                 {item.restSeconds}s
                               </span>
                               <button
@@ -1026,7 +1026,7 @@ export default function CustomWorkoutBuilder({
                 }}
                 className={`flex-1 rounded-xl py-1.5 text-[13px] font-bold transition-all cursor-pointer ${
                   equipmentFilter === "dumbbells"
-                    ? "bg-info-soft text-cyan-600 dark:text-cyan-300 border-cyan-500/40"
+                    ? "bg-info-soft text-emerald-700 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40"
                     : "bg-slate-100 dark:bg-black/20 text-slate-500 dark:text-zinc-400 border-slate-200 dark:border-white/5 hover:text-slate-900 dark:hover:text-zinc-300"
                 }`}
               >
@@ -1059,7 +1059,7 @@ export default function CustomWorkoutBuilder({
                 return (
                   <div
                     key={exercise.id || exercise.name}
-                    className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl transition-all duration-200 bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] ${
+                    className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl transition-all duration-200 bg-white fx-surface ${
                       count > 0
                         ? "border-primary/60 shadow-sm"
                         : "border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25"
@@ -1136,7 +1136,7 @@ export default function CustomWorkoutBuilder({
                 {totalSets} Series
               </span>
               <span className="text-slate-400 dark:text-zinc-600">·</span>
-              <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400 flex items-center gap-1">
+              <span className="text-xs font-bold text-emerald-700 dark:text-[color:var(--volt)] flex items-center gap-1">
                 <Clock className="h-3 w-3" /> ~{estimatedMinutes} min
               </span>
             </div>
@@ -1154,7 +1154,7 @@ export default function CustomWorkoutBuilder({
 
           {/* Feedback banner */}
           {saveFeedback && (
-            <div className="mb-2.5 rounded-xl bg-success-soft border-emerald-500/30 py-1 px-3 text-center text-xs font-bold text-emerald-700 dark:text-emerald-300">
+            <div className="mb-2.5 rounded-xl bg-success-soft border-emerald-500/30 py-1 px-3 text-center text-xs font-bold text-emerald-700 dark:text-[color:var(--volt)]">
               {saveFeedback}
             </div>
           )}
@@ -1164,7 +1164,7 @@ export default function CustomWorkoutBuilder({
             <button
               onClick={() => handleStart("guided")}
               disabled={selectedItems.length === 0}
-              className="flex items-center justify-center gap-2 rounded-2xl bg-primary hover:bg-emerald-600 py-3 px-3 text-xs font-bold text-black shadow-sm border-primary transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-primary hover:bg-[#E7FF77] hover:text-[color:var(--volt-ink)] py-3 px-3 text-xs font-bold text-black shadow-sm border-primary transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
             >
               <Play className="h-4 w-4 fill-current" />
               <span>Modo Guiado</span>
@@ -1173,7 +1173,7 @@ export default function CustomWorkoutBuilder({
             <button
               onClick={() => handleStart("individual")}
               disabled={selectedItems.length === 0}
-              className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 py-3 px-3 text-xs font-semibold text-white shadow-lg transition-all hover:brightness-110 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[color:var(--volt)] to-[#8FB800] py-3 px-3 text-xs font-semibold text-white shadow-lg transition-all hover:brightness-110 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
             >
               <Dumbbell className="h-4 w-4" />
               <span>Modo Libre</span>

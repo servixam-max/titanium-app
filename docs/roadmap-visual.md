@@ -107,6 +107,12 @@ principales visibles sin scroll.
   control segmentado de 44 px. Nuevas dependencias: `gsap`, `@gsap/react`,
   `@number-flow/react`. Nada se agranda al pulsar y todo el movimiento se apaga
   con `prefers-reduced-motion`.
+- **V6.1 · Sin restos del tema viejo** (hecho): barrido completo de `cyan-*`,
+  `emerald-*` decorativos y degradados azul marino (`#141828`/`#111422`) en
+  componentes y modales. Las superficies que conservan su propio borde pasan a
+  `.fx-surface`; el visor 3D, los anillos de temporizador, el gráfico de Peso,
+  los logros, el confeti y el constructor de rutinas usan la familia volt. El
+  verde esmeralda queda solo en estados de éxito y avatares.
 - **V6.0 · Piel transversal** (hecho): el lenguaje de la home se aplica a toda
   la app. `--primary-rgb` pasa a volt, así que todos los botones de acción,
   barras y pestañas activas son lima con tinta negra; el esmeralda queda para

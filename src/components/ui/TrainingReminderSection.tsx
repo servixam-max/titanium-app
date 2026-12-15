@@ -226,7 +226,7 @@ export default function TrainingReminderSection({
         {activo && (
           <label className="flex items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-white/10">
             <span className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-              <Clock className="w-4 h-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
+              <Clock className="w-4 h-4 text-emerald-700 dark:text-[color:var(--volt)]" aria-hidden="true" />
               Hora del aviso
             </span>
             <input

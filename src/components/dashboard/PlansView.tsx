@@ -33,9 +33,9 @@ interface PlansViewProps {
 
 const goalLabels: Record<TrainingGoal, { label: string; icon: string; color: string }> = {
   strength: { label: "Fuerza", icon: "💪", color: "text-amber-800 dark:text-amber-400 border-amber-300 dark:border-amber-500/30 bg-amber-100 dark:bg-amber-500/10" },
-  hypertrophy: { label: "Hipertrofia", icon: "🏋️", color: "text-emerald-800 dark:text-emerald-400 border-emerald-300 dark:border-emerald-500/30 bg-emerald-100 dark:bg-emerald-500/10" },
+  hypertrophy: { label: "Hipertrofia", icon: "🏋️", color: "text-emerald-800 dark:text-[color:var(--volt)] border-emerald-300 dark:border-emerald-500/30 bg-emerald-100 dark:bg-emerald-500/10" },
   fat_loss: { label: "Pérdida de grasa", icon: "🔥", color: "text-rose-800 dark:text-rose-400 border-rose-300 dark:border-rose-500/30 bg-rose-100 dark:bg-rose-500/10" },
-  endurance: { label: "Resistencia", icon: "🏃", color: "text-cyan-800 dark:text-cyan-400 border-cyan-300 dark:border-cyan-500/30 bg-cyan-100 dark:bg-cyan-500/10" },
+  endurance: { label: "Resistencia", icon: "🏃", color: "text-emerald-800 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40 bg-[var(--volt-soft)]" },
   mobility: { label: "Movilidad", icon: "🧘", color: "text-purple-800 dark:text-purple-400 border-purple-300 dark:border-purple-500/30 bg-purple-100 dark:bg-purple-500/10" },
 };
 
@@ -229,7 +229,7 @@ export default function PlansView({
             </div>
             <div className="rounded-xl bg-slate-50 dark:bg-black/30 p-2.5 text-center">
               <span className="text-[12px] font-bold text-slate-500 dark:text-zinc-400 block">Duración</span>
-              <span className="text-sm font-semibold text-cyan-600 dark:text-cyan-400">{activePlan.weeks} semanas</span>
+              <span className="text-sm font-semibold text-emerald-700 dark:text-[color:var(--volt)]">{activePlan.weeks} semanas</span>
             </div>
             <div className="rounded-xl bg-slate-50 dark:bg-black/30 p-2.5 text-center">
               <span className="text-[12px] font-bold text-slate-500 dark:text-zinc-400 block">Nivel</span>
@@ -309,7 +309,7 @@ export default function PlansView({
                         {plan.daysPerWeek} días/sem
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
+                        <Clock className="h-3.5 w-3.5 text-emerald-700 dark:text-[color:var(--volt)]" />
                         {plan.weeks} semanas
                       </span>
                       {plan.tags?.map((tag) => (

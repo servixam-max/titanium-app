@@ -55,11 +55,11 @@ const MUSCLE_COLORS: Record<string, string> = {
   chest: "bg-rose-100 dark:bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-500/25",
   back: "bg-sky-100 dark:bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-300 dark:border-sky-500/25",
   shoulders: "bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/25",
-  biceps: "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/25",
+  biceps: "bg-[var(--volt-soft)] text-emerald-800 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40",
   triceps: "bg-violet-100 dark:bg-violet-500/15 text-violet-800 dark:text-violet-300 border-violet-300 dark:border-violet-500/25",
   legs: "bg-orange-100 dark:bg-orange-500/15 text-orange-800 dark:text-orange-300 border-orange-300 dark:border-orange-500/25",
-  core: "bg-cyan-100 dark:bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-300 dark:border-cyan-500/25",
-  full_body: "bg-emerald-100 dark:bg-primary/20 text-emerald-800 dark:text-primary border-emerald-300 dark:border-primary/30",
+  core: "bg-[var(--volt-soft)] text-emerald-800 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40",
+  full_body: "bg-[var(--volt-soft)] text-emerald-800 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40",
 };
 
 const formatRest = (seconds: number) => {
@@ -104,11 +104,11 @@ export default function ExerciseCard({
     <div
       onClick={onClick}
       data-testid="exercise-card"
-      className={`group relative bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] rounded-2xl p-3.5 flex items-center gap-3 min-h-touch-target-min transition-all duration-200 overflow-hidden cursor-pointer shadow-sm dark:shadow-md ${
+      className={`group relative bg-white fx-surface rounded-2xl p-3.5 flex items-center gap-3 min-h-touch-target-min transition-all duration-200 overflow-hidden cursor-pointer shadow-sm dark:shadow-md ${
           isIndividual
             ? "border-slate-200 dark:border-white/10 hover:border-primary/40 hover:bg-slate-50 dark:hover:bg-[#181d2e]"
             : isSelected
-              ? "border-primary shadow-sm dark:shadow-md bg-emerald-50/50 dark:bg-[#131626]"
+              ? "border-primary shadow-sm dark:shadow-md bg-[var(--volt-soft)] dark:bg-[#131626]"
               : "border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 hover:bg-slate-50 dark:hover:bg-[#181d2e]"
         }`}
     >
@@ -160,7 +160,7 @@ export default function ExerciseCard({
           )}
           {exercise.restSeconds > 0 && (
             <span className="text-[12px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#181d2e] text-slate-700 dark:text-zinc-300 flex items-center gap-1">
-              <Timer className="w-2.5 h-2.5 text-cyan-600 dark:text-cyan-400" />
+              <Timer className="w-2.5 h-2.5 text-emerald-700 dark:text-[color:var(--volt)]" />
               {formatRest(exercise.restSeconds)}
             </span>
           )}

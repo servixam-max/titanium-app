@@ -92,7 +92,7 @@ export default function AudioTestPage() {
           <button
             onClick={testSpeechWithExercise}
             disabled={!audioEnabled || testResult === "testing"}
-            className="w-full h-12 bg-primary hover:bg-emerald-600 text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm border-primary disabled:opacity-50 cursor-pointer"
+            className="w-full h-12 bg-primary hover:bg-[#E7FF77] hover:text-[color:var(--volt-ink)] text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm border-primary disabled:opacity-50 cursor-pointer"
           >
             <Mic className="w-4 h-4" />
             <span>PROBAR LECTURA DE EJERCICIOS</span>
@@ -123,7 +123,7 @@ export default function AudioTestPage() {
         )}
 
         {/* Info Box */}
-        <div className="w-full bg-white dark:bg-gradient-to-br dark:from-[#141828] dark:via-[#111422] dark:to-[#0D101A] rounded-2xl p-4 text-left shadow-sm dark:shadow-lg">
+        <div className="w-full bg-white fx-surface rounded-2xl p-4 text-left shadow-sm dark:shadow-lg">
           <p className="text-[12px] font-bold text-emerald-700 dark:text-[color:var(--volt)] mb-2">
             MEJORAS DE AUDIO v5.9:
           </p>

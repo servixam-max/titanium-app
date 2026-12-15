@@ -39,7 +39,7 @@ function RatioChip({ goal }: { goal: WeeklyGoalData }) {
       className={cn(
         "inline-flex flex-shrink-0 items-center rounded-full px-2.5 py-1 text-[13px] font-bold",
         reached
-          ? "bg-success-soft text-emerald-700 dark:text-emerald-400"
+          ? "bg-success-soft text-emerald-700 dark:text-[color:var(--volt)]"
           : "bg-slate-500/10 text-slate-600 dark:text-zinc-300",
       )}
     >
