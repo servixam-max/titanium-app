@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useAppStore } from "@/lib/store";
 import { haptics } from "@/lib/haptics";
 import { hasUnseenNews, WHATS_NEW_SEEN_EVENT } from "@/lib/whats-new";
-import { inkParaFondo } from "@/lib/avatar-ink";
+import UserAvatar from "./UserAvatar";
 
 const SettingsModal = dynamic(() => import("./SettingsModal"), { ssr: false });
 
@@ -107,16 +107,11 @@ export default function TopAppBar({
           {currentUser && (
             <button
               onClick={() => setSettingsOpen(true)}
-              className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shadow-sm transition-all"
-              style={{
-                backgroundColor: currentUser.avatarColor || "#10B981",
-                // La inicial elige tinta por luminancia (F7.3a): en negro fijo,
-                // sobre el violeta de la paleta quedaba en 3,1:1.
-                color: inkParaFondo(currentUser.avatarColor),
-              }}
+              className="fx-press flex h-10 w-10 items-center justify-center"
               title={`Perfil de ${currentUser.username}`}
+              aria-label={`Perfil de ${currentUser.username}`}
             >
-              {currentUser.username.slice(0, 1).toUpperCase()}
+              <UserAvatar user={currentUser} size="md" />
             </button>
           )}
           {showSettings && (
@@ -127,9 +122,9 @@ export default function TopAppBar({
               title={isDark ? "Modo Claro" : "Modo Oscuro"}
             >
               {isDark ? (
-                <Sun className="w-5 h-5 text-amber-400 hover:scale-110 transition-transform" />
+                <Sun className="h-5 w-5 text-[color:var(--text-secondary)]" />
               ) : (
-                <Moon className="w-5 h-5 text-indigo-600 hover:scale-110 transition-transform" />
+                <Moon className="h-5 w-5 text-[color:var(--text-secondary)]" />
               )}
             </button>
           )}

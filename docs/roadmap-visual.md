@@ -107,6 +107,13 @@ principales visibles sin scroll.
   control segmentado de 44 px. Nuevas dependencias: `gsap`, `@gsap/react`,
   `@number-flow/react`. Nada se agranda al pulsar y todo el movimiento se apaga
   con `prefers-reduced-motion`.
+- **V6.3 · Ficha de usuario y últimos flecos** (hecho): el avatar deja de ser
+  una inicial blanca sobre el color de cuenta y pasa a ser una ficha volt con
+  la inicial en Anton y canto, en la barra superior, Ajustes y las pastillas de
+  Estadísticas/Historial/Peso (componente `UserAvatar`). Los iconos de tema de
+  la barra pasan a neutro, la racha de Estadísticas deja de partir «Días
+  consecutivos» y «esta semana», «Cerrar Sesión» cabe en una línea y
+  desaparecen los últimos `scale` de pulsación/hover en controles.
 - **V6.2 · Días claros** (hecho): el selector de sesión se centra al abrirse
   para no quedar bajo el dock; la ficha activa dice «Elegido» y lleva canto,
   las hechas dicen «Hecho» con borde volt, y la sesión libre se presenta como

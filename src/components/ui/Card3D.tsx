@@ -78,7 +78,7 @@ export default function Card3D({
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         onClick={onClick}
-        whileTap={{ scale: 0.985 }}
+        whileTap={{ y: 1 }}
         className="w-full relative select-none"
       >
         {children}

@@ -1660,3 +1660,20 @@ a.fx-card-raised:active {
 .fx-surface {
   background: var(--surface-card);
 }
+
+/* Ficha de usuario: mini botón volt con la inicial en Anton. */
+.fx-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--fx-radius-control);
+  background: var(--volt);
+  color: var(--volt-ink);
+  font-family: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 2px 0 rgba(0, 0, 0, 0.38);
+}

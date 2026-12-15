@@ -527,7 +527,7 @@ export default function CustomWorkoutBuilder({
                         startWorkout(routine, "guided", 0);
                         router.push("/workout/guided");
                       }}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-black font-bold hover:scale-105 transition-all shadow-sm cursor-pointer"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-black font-bold transition-colors shadow-sm cursor-pointer"
                       title="Iniciar Guiado"
                     >
                       <Play className="h-3.5 w-3.5 fill-current ml-0.5" />

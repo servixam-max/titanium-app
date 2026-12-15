@@ -1,5 +1,6 @@
 "use client";
 
+import UserAvatar from "@/components/ui/UserAvatar";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import {
   Flame,
@@ -227,10 +228,7 @@ export default function StatsPage() {
             </p>
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 fx-card rounded-full shadow-sm">
-            <span
-              className="w-2 h-2 rounded-full"
-              style={{ backgroundColor: currentUser?.avatarColor || "#10B981" }}
-            />
+            <UserAvatar user={currentUser} size="xs" />
             <span className="text-[13px] font-bold text-slate-800 dark:text-white">
               {currentUser?.username || "Atleta"}
             </span>
@@ -241,30 +239,27 @@ export default function StatsPage() {
         <section className="fx-card rounded-3xl p-5 shadow-sm dark:shadow-2xl relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-36 h-36 bg-[var(--volt-soft)] rounded-full blur-3xl pointer-events-none" />
 
-          <div className="flex items-center justify-between relative z-10">
-            <div className="flex items-center gap-3.5">
-              <div className="w-14 h-14 rounded-2xl bg-[var(--volt-soft)] border-primary/30 flex items-center justify-center flex-shrink-0 shadow-sm">
-                <Flame className="w-8 h-8 text-emerald-700 dark:text-[color:var(--volt)] fill-primary animate-pulse" />
-              </div>
-              <div>
-                <span className="text-[12px] font-bold text-slate-500 dark:text-zinc-400 block">
+          <div className="relative z-10 flex items-start gap-3.5">
+            <div className="w-14 h-14 rounded-2xl bg-[var(--volt-soft)] border-primary/30 flex items-center justify-center flex-shrink-0 shadow-sm">
+              <Flame className="w-8 h-8 text-emerald-700 dark:text-[color:var(--volt)] fill-primary animate-pulse" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12px] font-bold text-slate-500 dark:text-zinc-400">
                   Racha Actual
                 </span>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="fx-display text-[34px] leading-[1.4] text-slate-900 dark:text-white">
-                    {streak}
-                  </span>
-                  <span className="text-xs font-bold text-emerald-700 dark:text-[color:var(--volt)]">
-                    {streak === 1 ? "Día consecutivo" : "Días consecutivos"}
-                  </span>
-                </div>
+                <span className="whitespace-nowrap rounded-full border-[color:var(--volt)]/30 bg-[var(--volt-soft)] px-2.5 py-1 text-[12px] font-bold text-emerald-700 dark:text-[color:var(--volt)]">
+                  {thisWeek} ESTA SEMANA
+                </span>
               </div>
-            </div>
-
-            <div className="text-right">
-              <span className="text-[12px] font-bold text-emerald-700 dark:text-[color:var(--volt)] bg-[var(--volt-soft)] border-[color:var(--volt)]/30 px-2.5 py-1 rounded-full">
-                {thisWeek} ESTA SEMANA
-              </span>
+              <div className="mt-0.5 flex items-baseline gap-1.5">
+                <span className="fx-display text-[34px] leading-[1.4] text-slate-900 dark:text-white">
+                  {streak}
+                </span>
+                <span className="text-xs font-bold text-emerald-700 dark:text-[color:var(--volt)]">
+                  {streak === 1 ? "Día consecutivo" : "Días consecutivos"}
+                </span>
+              </div>
             </div>
           </div>
         </section>

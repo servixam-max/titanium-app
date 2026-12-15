@@ -199,7 +199,7 @@ export default function ExerciseCard({
 
       {/* Action CTA on Card */}
       {isIndividual ? (
-        <div className="flex items-center gap-1.5 bg-primary text-black px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm group-hover:scale-105 transition-transform flex-shrink-0 border-primary/40">
+        <div className="flex items-center gap-1.5 bg-primary text-black px-3 py-1.5 rounded-xl font-bold text-xs shadow-sm transition-colors flex-shrink-0 border-primary/40">
           <Play className="w-3.5 h-3.5 fill-current" />
           <span>Iniciar</span>
         </div>

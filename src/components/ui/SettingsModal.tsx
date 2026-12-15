@@ -53,7 +53,7 @@ import {
   startInAppUpdate,
 } from "@/lib/app-updater";
 import { getSessions, saveSession, getWeights, saveWeight } from "@/lib/db";
-import { inkParaFondo } from "@/lib/avatar-ink";
+import UserAvatar from "./UserAvatar";
 import ChangelogList from "@/components/ui/ChangelogList";
 import TrainingReminderSection from "@/components/ui/TrainingReminderSection";
 import BodyHeightSection from "@/components/ui/BodyHeightSection";
@@ -430,26 +430,17 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                 {/* User Profile Card */}
                 <section className="fx-card rounded-2xl p-4 flex items-center justify-between shadow-sm dark:shadow-lg relative overflow-hidden">
                   <div className="flex items-center gap-3.5 relative z-10">
-                    <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center font-semibold text-xl shadow-sm"
-                      style={{
-                        backgroundColor: currentUser?.avatarColor || "#10B981",
-                        // Sobre el menta de por defecto el blanco daba 1,9:1 (F7.3a).
-                        color: inkParaFondo(currentUser?.avatarColor),
-                      }}
-                    >
-                      {(currentUser?.username || "A").slice(0, 1).toUpperCase()}
-                    </div>
-                    <div>
+                    <UserAvatar user={currentUser} size="lg" />
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-slate-900 dark:text-white text-base">
+                        <span className="truncate text-base font-bold text-slate-900 dark:text-white">
                           {currentUser?.username || "Atleta"}
                         </span>
-                        <span className="text-[12px] font-bold bg-success-soft text-primary-strong px-2 py-0.5 rounded-full">
+                        <span className="whitespace-nowrap rounded-full bg-success-soft px-2 py-0.5 text-[12px] font-bold text-primary-strong">
                           CONECTADO
                         </span>
                       </div>
-                      <span className="text-xs text-slate-500 dark:text-zinc-400 block mt-0.5">
+                      <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-zinc-400">
                         {currentUser?.email || "atleta@fortixam.com"}
                       </span>
                     </div>
@@ -459,7 +450,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                       logout();
                       onClose();
                     }}
-                    className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 dark:bg-white/5 hover:bg-danger/10 text-slate-700 dark:text-zinc-300 hover:text-danger rounded-xl text-xs font-bold transition-all cursor-pointer"
+                    className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-slate-100 px-2.5 py-2 text-[11px] font-bold text-slate-700 transition-all hover:bg-danger/10 hover:text-danger dark:bg-white/5 dark:text-zinc-300 cursor-pointer"
                     title="Cerrar sesión"
                   >
                     <LogOut className="w-3.5 h-3.5" />
@@ -815,7 +806,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                               setOtaError(result.error || "Fallo en la descarga interna. Puedes descargar desde el navegador.");
                             }
                           }}
-                          className="w-full h-12 bg-primary hover:bg-[#E7FF77] hover:text-[color:var(--volt-ink)] text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm border-primary hover:scale-[1.02] transition-all cursor-pointer"
+                          className="w-full h-12 bg-primary hover:bg-[#E7FF77] hover:text-[color:var(--volt-ink)] text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 shadow-sm border-primary  transition-all cursor-pointer"
                         >
                           <Download className="w-4 h-4" />
                           Descargar e Instalar v{otaInfo.version}

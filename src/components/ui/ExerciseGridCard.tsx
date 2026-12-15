@@ -42,7 +42,7 @@ export default function ExerciseGridCard({
         delay: Math.min(index * 0.03, 0.25),
         ease: [0.22, 1, 0.36, 1],
       }}
-      whileTap={{ scale: 0.98 }}
+      whileTap={{ y: 1 }}
       className="group relative fx-card-raised rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between transition-all duration-300"
     >
       {/* Top Image Box */}

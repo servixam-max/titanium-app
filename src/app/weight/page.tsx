@@ -1,5 +1,6 @@
 "use client";
 
+import UserAvatar from "@/components/ui/UserAvatar";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import {
   Plus,
@@ -323,10 +324,7 @@ export default function WeightPage() {
             </p>
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 fx-card rounded-full shadow-sm">
-            <span
-              className="w-2 h-2 rounded-full"
-              style={{ backgroundColor: currentUser?.avatarColor || "#10B981" }}
-            />
+            <UserAvatar user={currentUser} size="xs" />
             <span className="text-[13px] font-bold text-slate-800 dark:text-white">
               {currentUser?.username || "XAM"}
             </span>
