@@ -24,6 +24,7 @@ import ExerciseDetailModal from "@/components/ui/ExerciseDetailModal";
 import ExerciseGridCard from "@/components/ui/ExerciseGridCard";
 import TopAppBar from "@/components/ui/TopAppBar";
 import TopAppBarSpacer from "@/components/ui/TopAppBarSpacer";
+import Ambient from "@/components/ui/Ambient";
 import BottomNav from "@/components/ui/BottomNav";
 import ExerciseSearchBar, { MuscleCategory, EquipmentFilter } from "@/components/ui/ExerciseSearchBar";
 import { CustomWorkoutBuilder } from "@/components/custom-workout";
@@ -254,10 +255,10 @@ export default function Dashboard() {
 
   return (
     <div
-      className="relative flex min-h-[100dvh] flex-col overflow-x-hidden bg-background pb-28 text-foreground select-none"
+      className="relative flex min-h-[100dvh] flex-col overflow-x-hidden pb-28 text-foreground select-none"
       onClick={handleFirstInteraction}
     >
-      <div className="pointer-events-none fixed top-[-15%] left-[-15%] h-[55%] w-[55%] rounded-full bg-primary/[0.07] blur-[160px]" />
+      <Ambient />
 
       <TopAppBar title="FORTIXAM" showSettings />
 
@@ -368,7 +369,7 @@ export default function Dashboard() {
 
             {/* 2. Selector de sesión, plegado: una fila; se abre solo si se
                 quiere cambiar de día. */}
-            <section id="elige-sesion" className="flex flex-col gap-2">
+            <section id="elige-sesion" className="fx-rise fx-rise-2 flex flex-col gap-2">
               {showDayPicker ? (
                 <>
                   <div className="flex items-baseline justify-between px-1">
@@ -416,7 +417,7 @@ export default function Dashboard() {
             </section>
 
             {/* 3. Accesos rápidos: una fila de dos, sin competir con el CTA */}
-            <section className="flex flex-col gap-2">
+            <section className="fx-rise fx-rise-3 flex flex-col gap-2">
               <WarmupLink exerciseCount={warmUpExercises.length} />
 
               <div className="grid grid-cols-2 gap-2">

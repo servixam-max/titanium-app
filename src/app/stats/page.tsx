@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import TopAppBar from "@/components/ui/TopAppBar";
 import TopAppBarSpacer from "@/components/ui/TopAppBarSpacer";
+import Ambient from "@/components/ui/Ambient";
 import BottomNav from "@/components/ui/BottomNav";
 import { SkeletonStatCard } from "@/components/ui/Skeleton";
 import AnatomicalMuscleViewer from "@/components/ui/AnatomicalMuscleViewer";
@@ -207,12 +208,13 @@ export default function StatsPage() {
   );
 
   return (
-    <div className="min-h-screen pb-[200px] bg-background text-on-background">
+    <div className="relative min-h-screen pb-[200px] text-on-background">
+      <Ambient />
       <TopAppBar title="FORTIXAM" showBack backHref="/" showSettings />
 
       <TopAppBarSpacer />
 
-      <main className="w-full px-4 pt-4 flex flex-col gap-5 max-w-lg mx-auto">
+      <main className="relative z-10 w-full px-4 pt-4 flex flex-col gap-5 max-w-lg mx-auto">
         {/* Header with User Info */}
         <div className="flex items-center justify-between">
           <div>

@@ -201,6 +201,19 @@ html.light {
   --skeleton-mid: #CBD5E1;
   --skeleton-lo: #E2E8F0;
 
+  /* Aurora y superficies del rediseño v8.5.76 */
+  --ambient-a: rgba(16, 185, 129, 0.10);
+  --ambient-b: rgba(37, 99, 235, 0.07);
+  --ambient-c: rgba(139, 92, 246, 0.05);
+  --hero-glow: rgba(5, 150, 105, 0.16);
+  --card-edge: rgba(15, 23, 42, 0.04);
+  --card-top: rgba(255, 255, 255, 0.9);
+  --cta-from: #34D399;
+  --cta-to: #047857;
+  --cta-glow: rgba(5, 150, 105, 0.26);
+  --sheen: rgba(255, 255, 255, 0.55);
+  --grid-line: rgba(15, 23, 42, 0.05);
+
   /* Tinta neutra en claro (F7.3c): los mismos tres niveles, en oscuro. */
   --ink-1-rgb: 15 23 42;
   --ink-2-rgb: 51 65 85;
@@ -468,10 +481,10 @@ body {
 /* Título de sección: limpio, sin mayúsculas ni monoespaciada */
 .fx-section-title {
   font-family: var(--fx-font-display);
-  font-size: 17px;
-  line-height: 1.3;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
   text-transform: none;
 }
@@ -515,7 +528,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border: 0;
   border-radius: 999px;
@@ -532,9 +545,11 @@ body {
 
 .fx-segmented-item[aria-selected="true"],
 .fx-segmented-item[data-active="true"] {
-  background: var(--fx-selected-bg);
+  background: linear-gradient(180deg, rgb(var(--primary-rgb) / 0.22), rgb(var(--primary-rgb) / 0.10));
   color: var(--text-primary);
-  box-shadow: var(--fx-selected-shadow);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 4px 16px -8px rgb(var(--primary-rgb) / 0.55);
 }
 
 /* === v8 Glass & surfaces === */
@@ -808,3 +823,230 @@ nav {
   }
 }
 
+
+/* ═══════════════════════════════════════════════════════════════════
+   v8.5.76 — Capa visual «aurora» (rediseño de superficie)
+   Reglas de la casa: sin bordes en superficies grandes, sin escalar al
+   pulsar, sin vibración. El movimiento es opacidad/traslación y se apaga
+   con prefers-reduced-motion.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ambient-a: rgba(16, 185, 129, 0.16);
+  --ambient-b: rgba(59, 130, 246, 0.12);
+  --ambient-c: rgba(139, 92, 246, 0.10);
+  --hero-glow: rgba(16, 185, 129, 0.22);
+  --card-edge: rgba(255, 255, 255, 0.08);
+  --card-top: rgba(255, 255, 255, 0.06);
+  --cta-from: #3EE6A8;
+  --cta-to: #059669;
+  --cta-glow: rgba(16, 185, 129, 0.38);
+  --sheen: rgba(255, 255, 255, 0.10);
+  --grid-line: rgba(255, 255, 255, 0.045);
+}
+
+/* Fondo ambiental: tres focos de luz muy suaves, siempre por detrás del
+   contenido (las páginas llevan relative z-10). */
+.fx-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fx-ambient::before,
+.fx-ambient::after {
+  content: "";
+  position: absolute;
+  width: 78vmax;
+  height: 78vmax;
+  border-radius: 9999px;
+  filter: blur(40px);
+  will-change: transform;
+}
+.fx-ambient::before {
+  top: -46vmax;
+  right: -34vmax;
+  background: radial-gradient(circle at center, var(--ambient-a), transparent 62%);
+  animation: fx-drift-a 26s ease-in-out infinite alternate;
+}
+.fx-ambient::after {
+  bottom: -54vmax;
+  left: -38vmax;
+  background:
+    radial-gradient(circle at 35% 40%, var(--ambient-b), transparent 58%),
+    radial-gradient(circle at 65% 60%, var(--ambient-c), transparent 55%);
+  animation: fx-drift-b 32s ease-in-out infinite alternate;
+}
+
+/* Retícula técnica muy tenue, solo en la mitad superior y desvanecida.
+   Da textura sin competir con el contenido. */
+.fx-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(95% 62% at 50% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(95% 62% at 50% 0%, #000 0%, transparent 72%);
+  opacity: 0.55;
+}
+
+@keyframes fx-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-4vmax, 3vmax, 0) scale(1.08); }
+}
+@keyframes fx-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.04); }
+  to   { transform: translate3d(5vmax, -3vmax, 0) scale(1); }
+}
+
+/* Tarjeta: luz superior + sombra profunda, sin borde. */
+.fx-card {
+  background:
+    linear-gradient(180deg, var(--card-top), transparent 38%),
+    var(--fx-card);
+  box-shadow:
+    inset 0 1px 0 var(--card-edge),
+    var(--fx-elevation);
+}
+
+/* Héroe: halo esmeralda detrás y barrido de luz lento por encima. */
+.fx-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--hero-glow), transparent 55%),
+    linear-gradient(180deg, var(--card-top), transparent 42%),
+    var(--fx-card);
+  box-shadow:
+    inset 0 1px 0 var(--card-edge),
+    var(--fx-elevation-high);
+}
+.fx-hero::after {
+  content: "";
+  position: absolute;
+  inset: -60% -40%;
+  background: linear-gradient(
+    105deg,
+    transparent 44%,
+    var(--sheen) 50%,
+    transparent 56%
+  );
+  transform: translateX(-70%);
+  animation: fx-sheen 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+.fx-hero > * { position: relative; z-index: 1; }
+
+@keyframes fx-sheen {
+  0%, 62% { transform: translateX(-70%); }
+  100%    { transform: translateX(70%); }
+}
+
+/* Titular del héroe: tinta sólida. Se probó el degradado dentro de las letras
+   y la auditoría de contraste a pie de píxel no puede medirlo, así que no se
+   usa: la jerarquía se consigue con tamaño y peso, no con un truco ilegible. */
+.fx-hero-title {
+  color: var(--text-primary);
+}
+
+/* CTA principal: degradado, halo y un destello que lo recorre. */
+.fx-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
+  color: #04120C;
+  box-shadow:
+    0 10px 30px -10px var(--cta-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.fx-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.35) 50%, transparent 62%);
+  transform: translateX(-120%);
+  animation: fx-cta-sheen 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes fx-cta-sheen {
+  0%, 58% { transform: translateX(-120%); }
+  100%    { transform: translateX(120%); }
+}
+
+/* Punto «en directo»: late, no escala el botón. */
+.fx-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+  animation: fx-pulse 2.4s ease-out infinite;
+}
+@keyframes fx-pulse {
+  0%   { box-shadow: 0 0 0 0 rgb(var(--primary-rgb) / 0.45), 0 0 10px var(--primary); }
+  70%  { box-shadow: 0 0 0 8px rgb(var(--primary-rgb) / 0), 0 0 10px var(--primary); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--primary-rgb) / 0), 0 0 10px var(--primary); }
+}
+
+/* Cápsulas de la semana: la de hoy lleva halo. */
+.fx-day {
+  height: 4px;
+  flex: 1;
+  border-radius: 9999px;
+  background: var(--fx-hairline);
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+.fx-day[data-trained="true"] {
+  background: linear-gradient(90deg, var(--primary-400), var(--primary));
+  box-shadow: 0 0 8px rgb(var(--primary-rgb) / 0.45);
+}
+.fx-day[data-today="true"] {
+  background: rgb(var(--primary-rgb) / 0.38);
+  box-shadow: 0 0 10px rgb(var(--primary-rgb) / 0.35);
+}
+
+/* Entrada de bloques: sube 10 px y aparece. Sin rebote. */
+.fx-rise {
+  animation: fx-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fx-rise-2 { animation-delay: 0.06s; }
+.fx-rise-3 { animation-delay: 0.12s; }
+.fx-rise-4 { animation-delay: 0.18s; }
+@keyframes fx-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Barra inferior: cristal más profundo y halo en la pestaña activa. */
+.fx-nav-item[data-active="true"] {
+  background: radial-gradient(120% 80% at 50% 0%, rgb(var(--primary-rgb) / 0.18), transparent 70%);
+  box-shadow: 0 0 22px -6px rgb(var(--primary-rgb) / 0.55);
+  border-radius: 16px;
+}
+.fx-nav-item[data-active="true"] .fx-nav-icon {
+  filter: drop-shadow(0 0 6px rgb(var(--primary-rgb) / 0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-ambient::before,
+  .fx-ambient::after,
+  .fx-hero::after,
+  .fx-cta::after,
+  .fx-live-dot,
+  .fx-rise {
+    animation: none !important;
+  }
+  .fx-hero::after, .fx-cta::after { opacity: 0; }
+}
+
+/* Barra inferior opaca: con alpha el contenido de detrás se leía a través
+   del cristal cuando el WebView no aplica backdrop-filter (y en capturas). */
+.fx-nav {
+  background: var(--surface-app);
+}

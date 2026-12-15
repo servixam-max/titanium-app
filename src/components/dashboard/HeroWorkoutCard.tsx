@@ -40,17 +40,22 @@ export default function HeroWorkoutCard({
       : `Día ${dayNumber}`;
 
   return (
-    <div className="fx-card flex flex-col gap-4 p-5">
-      <div className="flex flex-col gap-1">
+    <div className="fx-hero fx-rise flex flex-col gap-4 p-5">
+      <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-3">
-          <span className="fx-label-sm">{eyebrow}</span>
+          <span className="text-[12px] font-medium tracking-wide text-[color:var(--text-tertiary)]">
+            {eyebrow}
+          </span>
           {isCompletedToday ? (
             <span className="flex items-center gap-1.5 text-[13px] font-medium text-primary">
               <CheckCircle2 className="h-4 w-4" />
               Hecho hoy
             </span>
           ) : isRecommended ? (
-            <span className="fx-label-sm text-primary">Te toca hoy</span>
+            <span className="flex items-center gap-2 text-[12px] font-semibold text-primary">
+              <span className="fx-live-dot" aria-hidden="true" />
+              Te toca hoy
+            </span>
           ) : null}
         </div>
 
@@ -61,30 +66,32 @@ export default function HeroWorkoutCard({
           }}
           className="text-left"
         >
-          <h3 className="fx-num text-[26px] leading-tight font-semibold tracking-[-0.02em] text-foreground">
+          <h3 className="fx-num fx-hero-title text-[30px] leading-[1.05] font-semibold tracking-[-0.03em]">
             {routine.title}
           </h3>
         </button>
 
         {routine.subtitle && (
-          <p className="mt-0.5 line-clamp-2 text-[15px] leading-snug text-[color:var(--text-secondary)]">
+          <p className="mt-1 line-clamp-2 text-[15px] leading-snug text-[color:var(--text-secondary)]">
             {routine.subtitle}
           </p>
         )}
       </div>
 
-      {/* Datos clave: duración y volumen en una línea; el material, aparte.
-          Antes los tres bloques compartían flex-wrap y el separador «·» podía
-          quedarse solo al final de la línea cuando el material bajaba. */}
-      <div className="flex flex-col gap-0.5">
-        <div className="flex flex-wrap items-baseline gap-x-3 text-[15px] text-[color:var(--text-secondary)]">
-          <span>{routine.duration}</span>
-          <span className="text-[color:var(--text-tertiary)]" aria-hidden="true">·</span>
-          <span>
-            {routine.exercises.length} ejercicios · {totalSets} series
+      {/* Datos clave: duración y volumen en una línea; el material, aparte. */}
+      <div className="flex flex-col gap-1">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 text-[14px] text-[color:var(--text-secondary)]">
+          <span className="rounded-full bg-[var(--fx-inset-soft)] px-2.5 py-1 text-[13px] font-semibold text-foreground">
+            {routine.duration}
+          </span>
+          <span className="rounded-full bg-[var(--fx-inset-soft)] px-2.5 py-1 text-[13px]">
+            {routine.exercises.length} ejercicios
+          </span>
+          <span className="rounded-full bg-[var(--fx-inset-soft)] px-2.5 py-1 text-[13px]">
+            {totalSets} series
           </span>
         </div>
-        <span className="text-[13px] uppercase tracking-wide text-[color:var(--text-tertiary)]">
+        <span className="text-[13px] text-[color:var(--text-tertiary)]">
           {routine.equipment || "Libre"}
         </span>
       </div>
@@ -102,7 +109,7 @@ export default function HeroWorkoutCard({
               }}
               aria-label={`Entrenar solo ${ex.name}`}
               title={`${ex.name} · ${ex.sets} series`}
-              className="fx-press h-14 w-14 flex-shrink-0 overflow-hidden rounded-full bg-[var(--fx-inset)]"
+              className="fx-press h-14 w-14 flex-shrink-0 overflow-hidden rounded-full bg-[var(--fx-inset)] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_8px_20px_-10px_rgba(0,0,0,0.7)]"
             >
               {ex.image ? (
                 <ExerciseImage
@@ -120,7 +127,9 @@ export default function HeroWorkoutCard({
             </button>
           ))}
           {routine.exercises.length > 8 && (
-            <span className="fx-label-sm flex-shrink-0 pl-1">+{routine.exercises.length - 8}</span>
+            <span className="flex-shrink-0 pl-1 text-[12px] text-[color:var(--text-tertiary)]">
+              +{routine.exercises.length - 8}
+            </span>
           )}
         </div>
       )}
@@ -130,7 +139,7 @@ export default function HeroWorkoutCard({
           haptics.impact();
           onStartRoutine();
         }}
-        className="fx-press flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[var(--fx-radius-control)] bg-primary text-[17px] font-semibold text-black"
+        className="fx-press fx-cta flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[var(--fx-radius-control)] text-[17px] font-bold tracking-[-0.01em]"
       >
         <Play className="h-4 w-4 fill-current" />
         Empezar

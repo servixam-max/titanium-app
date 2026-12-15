@@ -97,6 +97,13 @@ principales visibles sin scroll.
 
 ## Fase V4 — Acabado y sistema
 
+- **V4.0 · Lenguaje «Aurora»** (hecho): fondo ambiental con tres focos que se
+  mueven despacio y una retícula tenue; tarjetas con luz superior y sombra
+  profunda; héroe con halo propio y barrido de luz; CTA con degradado, halo y
+  destello; cabecera con racha en píldora y semana en cápsulas; barra inferior
+  opaca con indicador y halo en la pestaña activa; entrada de bloques con
+  desplazamiento de 10 px. Todo el movimiento se apaga con
+  `prefers-reduced-motion` y nada se agranda al pulsar.
 - **V4.1 · Escala tipográfica única**: titulares serif y cuerpo sans ya existen;
   falta una tabla de tamaños/line-height usada en todas las pantallas. Coste M.
 - **V4.2 · Motion sobrio**: transición de ruta por crossfade y cambio de color al
@@ -126,7 +133,7 @@ principales visibles sin scroll.
 | Fichas de día visibles al abrir | 18 | 0 (1 fila «Cambiar de día») | 0 |
 | CTA verdes en Peso vacío | 3 | 3 | 1 |
 | Mensajes de vacío en Peso | 2 | 2 | 1 |
-| Objetivos táctiles < 44 px | — | pestañas de la home a 36 px | 0 |
+| Objetivos táctiles < 44 px | 4 pestañas a 36 px | **0** (44 px) | 0 |
 | Desbordamiento horizontal | 0 | 0 | 0 |
 | Reglas de `scale` al pulsar | 1 global + 114 clases | **0** | 0 |
 | Referencias a `navigator.vibrate` | 1 | **0** | 0 |
