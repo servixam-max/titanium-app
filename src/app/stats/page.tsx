@@ -27,10 +27,14 @@ import AchievementsList from "@/components/ui/AchievementsList";
 import ConsistencyHeatmap from "@/components/ui/ConsistencyHeatmap";
 import RecordsChart from "@/components/ui/RecordsChart";
 import MonthlyComparison from "@/components/ui/MonthlyComparison";
+import WeeklyGoal from "@/components/ui/WeeklyGoal";
 import { getSessions, LocalSession } from "@/lib/db";
 import { useAppStore } from "@/lib/store";
 import { routines } from "@/lib/data";
 import { computeAchievements } from "@/lib/gamification";
+import { leerPlanSemanalId } from "@/lib/notification-route";
+import { getPlanSemanal } from "@/lib/weekly-plans";
+import type { PlanSemanal } from "@/lib/weekly-plan";
 
 function formatDuration(seconds: number) {
   if (!seconds) return "--";
@@ -58,6 +62,7 @@ export default function StatsPage() {
   const [sessions, setSessions] = useState<LocalSession[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [muscleTimeframe, setMuscleTimeframe] = useState<MuscleTimeframe>("week");
+  const [planSemanal, setPlanSemanal] = useState<PlanSemanal | null>(null);
 
   const loadStats = useCallback(async () => {
     setIsLoading(true);
@@ -74,6 +79,13 @@ export default function StatsPage() {
   useEffect(() => {
     loadStats();
   }, [loadStats]);
+
+  // Plan semanal elegido en la home (F13.5): decide si hoy es descanso y, por
+  // tanto, si el aviso de semana corta debe callarse.
+  useEffect(() => {
+    const id = leerPlanSemanalId();
+    setPlanSemanal(id ? getPlanSemanal(id) ?? null : null);
+  }, []);
 
   const completed = useMemo(
     () => sessions.filter((s) => s.completed && s.endTime),
@@ -376,6 +388,10 @@ export default function StatsPage() {
 
         {/* Heatmap de constancia (F3.2): las últimas 4 semanas, día a día */}
         <ConsistencyHeatmap sessions={sessions} />
+
+        {/* Objetivo semanal (F13.5): la semana en curso frente a la media de
+            las cuatro anteriores, con aviso en el tramo final. */}
+        <WeeklyGoal sessions={sessions} plan={planSemanal} />
 
         {/* Gráfica de récords (F3.3): 1RM estimado por ejercicio y semana del récord */}
         <RecordsChart sessions={sessions} />
