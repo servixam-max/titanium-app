@@ -1,11 +1,20 @@
 {
-  "generatedAt": "2026-12-15T10:06:21.040Z",
+  "generatedAt": "2026-12-15T10:13:02.750Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.75",
+      "name": "FORTIXAM v8.5.75",
+      "publishedAt": "2026-12-15T10:13:02.000Z",
+      "notes": [
+        "fix(tactil): la app deja de hundirse y de vibrar al pulsar"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.75"
+    },
+    {
       "version": "8.5.74",
       "name": "FORTIXAM v8.5.74",
-      "publishedAt": "2026-12-15T10:06:20.000Z",
+      "publishedAt": "2026-12-15T10:06:21.000Z",
       "notes": [
         "feat(inicio): una sola decision y plan visual del equipo"
       ],
@@ -112,16 +121,6 @@
         "feat(ci): la CI audita el DEX del APK que publica"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.64"
-    },
-    {
-      "version": "8.5.63",
-      "name": "FORTIXAM v8.5.63",
-      "publishedAt": "2026-11-07T08:09:47.000Z",
-      "notes": [
-        "docs: plan diario — F10.1 v8.5.62",
-        "fix(peso): el separador del objetivo es una línea, no un borde"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.63"
     }
   ]
 }

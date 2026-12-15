@@ -9,8 +9,8 @@ export interface AppVersion {
 
 // canonical current version: bump versionCode when releasing a new APK
 export const APP_VERSION: AppVersion = {
-  version: "8.5.74",
-  versionCode: 8020087,
+  version: "8.5.75",
+  versionCode: 8020088,
   buildType: "release",
 };
 const CANDIDATE_IPS = [

@@ -1,6 +1,6 @@
 {
   "name": "titanium-app",
-  "version": "8.5.74",
+  "version": "8.5.75",
   "private": true,
   "scripts": {
     "dev": "next dev",
