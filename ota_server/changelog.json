@@ -1,11 +1,20 @@
 {
-  "generatedAt": "2026-12-15T12:27:06.407Z",
+  "generatedAt": "2026-12-15T14:12:08.953Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.78",
+      "name": "FORTIXAM v8.5.78",
+      "publishedAt": "2026-12-15T14:12:08.000Z",
+      "notes": [
+        "feat(visual+voz): reflejos de material, tilt del hero y locuciones Phonon"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.78"
+    },
+    {
       "version": "8.5.77",
       "name": "FORTIXAM v8.5.77",
-      "publishedAt": "2026-12-15T12:27:05.000Z",
+      "publishedAt": "2026-12-15T12:27:06.000Z",
       "notes": [
         "feat(visual): fondo WebGL, hero cinematografico y GSAP"
       ],
@@ -109,17 +118,6 @@
         "feat(peso): la altura del IMC se configura en Ajustes"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.67"
-    },
-    {
-      "version": "8.5.66",
-      "name": "FORTIXAM v8.5.66",
-      "publishedAt": "2026-11-10T08:06:24.000Z",
-      "notes": [
-        "docs: plan diario — F11.1 v8.5.65",
-        "docs: plan diario — abre F11.2 (contraste en Peso con datos)",
-        "fix(peso): las etiquetas de la gráfica se leen en los dos temas"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.66"
     }
   ]
 }
