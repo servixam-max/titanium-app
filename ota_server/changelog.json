@@ -1,7 +1,17 @@
 {
-  "generatedAt": "2026-12-15T10:13:02.750Z",
+  "generatedAt": "2026-12-15T10:52:47.634Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
+    {
+      "version": "8.5.76",
+      "name": "FORTIXAM v8.5.76",
+      "publishedAt": "2026-12-15T10:52:47.000Z",
+      "notes": [
+        "docs: corregir la cifra de clases con scale (114, no 18)",
+        "feat(visual): lenguaje Aurora en toda la app"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.76"
+    },
     {
       "version": "8.5.75",
       "name": "FORTIXAM v8.5.75",
@@ -111,16 +121,6 @@
         "fix(peso): la gráfica se lee a 12 px y la auditoría entra con datos"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.65"
-    },
-    {
-      "version": "8.5.64",
-      "name": "FORTIXAM v8.5.64",
-      "publishedAt": "2026-11-08T08:03:20.000Z",
-      "notes": [
-        "docs: plan diario — F10.2 v8.5.63",
-        "feat(ci): la CI audita el DEX del APK que publica"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.64"
     }
   ]
 }
