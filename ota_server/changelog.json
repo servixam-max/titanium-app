@@ -1,11 +1,20 @@
 {
-  "generatedAt": "2026-12-15T14:23:05.723Z",
+  "generatedAt": "2026-12-15T16:06:39.925Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.80",
+      "name": "FORTIXAM v8.5.80",
+      "publishedAt": "2026-12-15T16:06:38.000Z",
+      "notes": [
+        "feat(visual+voz): cartel deportivo, Anton, volt y voz completa"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.80"
+    },
+    {
       "version": "8.5.79",
       "name": "FORTIXAM v8.5.79",
-      "publishedAt": "2026-12-15T14:23:04.000Z",
+      "publishedAt": "2026-12-15T14:23:05.000Z",
       "notes": [
         "fix(hero): las miniaturas vuelven a pintarse en el WebView"
       ],
@@ -105,17 +114,6 @@
         "fix(ci): espejos de Maven delante del central"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.69"
-    },
-    {
-      "version": "8.5.68",
-      "name": "FORTIXAM v8.5.68",
-      "publishedAt": "2026-12-10T23:35:19.000Z",
-      "notes": [
-        "docs: plan diario — F12.1 v8.5.67",
-        "docs: plan diario — abre la Fase 13 (widget, salud, CSV, fotos, volumen y control remoto)",
-        "feat(widget): la sesión de hoy en la pantalla de inicio"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.68"
     }
   ]
 }
