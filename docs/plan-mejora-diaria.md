@@ -710,11 +710,72 @@ Estas tareas miran el artefacto, no el código fuente.
 
 ---
 
+## Fase 14 — Pulir lo que ya se usa
+
+> La Fase 13 cerró el 15 de diciembre con la notificación del entreno (v8.5.85) y
+> dejó la app con widget, Health Connect, CSV, fotos de progreso, objetivo
+> semanal y control desde la pantalla bloqueada. Esta fase no añade otra capa:
+> vuelve sobre lo que ya existe para que se sienta terminado — repetir, avisar,
+> unificar iconos, vigilar la estética en CI y dar a la notificación su último
+> detalle.
+
+- [ ] **F14.1** **Repetir un entreno del historial**: cuando un entreno se repite
+  cada semana, buscarlo en la rutina otra vez es trabajo de más. Debe haber un
+  «Repetir» en la ficha de una sesión pasada que abra la misma rutina o rutina
+  personalizada, con los mismos ejercicios en el mismo orden y, si se quiere, con
+  los pesos de aquel día precargados; si la rutina ya no existe, avisa en claro
+  y ofrece abrir el historial sin romperse.
+  *(Criterio: repetir una sesión de ayer deja la sesión lista para empezar con
+  los mismos ejercicios; una rutina borrada no da error.)*
+
+- [ ] **F14.2** **Aviso de estancamiento**: si un ejercicio lleva tres sesiones
+  seguidas con el mismo peso y las mismas repeticiones, la app debe decirlo en
+  la ficha del ejercicio con una sugerencia concreta (subir una serie, bajar
+  peso y subir reps, cambiar el rango). Se calcula con el historial local, sin
+  red, y no debe saltar en ejercicios con menos de tres registros.
+  *(Criterio: tres sesiones idénticas muestran el aviso; añadir una serie lo
+  quita; no sale con menos de tres datos.)*
+
+- [ ] **F14.3** **Iconografía coherente**: el cuestionario del coach sigue
+  mezclando emojis con iconos de lucide. Debe quedarse un solo grosor y tamaño
+  óptico en toda la app; los emojis decorativos del cuestionario pasan a iconos
+  con el mismo trazo, y las pruebas que cuentan iconos siguen en verde.
+  *(Criterio: no queda ningún emoji en la UI salvo avatares y estados de éxito,
+  y las pantallas no cambian de retícula.)*
+
+- [ ] **F14.4** **Pruebas visuales que sujeten el rediseño**: las capturas de
+  referencia a 390 px de las cuatro pantallas clave —Inicio, Hoy, Estadísticas y
+  Peso— en claro y oscuro deben compararse en CI con un umbral de diferencia.
+  Tienen que generar la referencia los tests, no ir a mano, y el umbral debe
+  permitir cambios de datos pero no de layout; si falta el navegador del CI se
+  salta con un aviso visible, nunca en silencio.
+  *(Criterio: un cambio de color de un botón hace fallar la comparativa; mover
+  un párrafo no; el job dura menos de dos minutos.)*
+
+- [ ] **F14.5** **Cuenta atrás del descanso en la notificación**: la notificación
+  del entreno ya permite completar serie y saltar descanso, pero durante el
+  descanso no dice cuánto queda. Debe mostrar los segundos restantes
+  actualizados cada segundo y, al acabar el descanso, avisar con el texto en vez
+  de quedarse en 0; al cambiar de serie se reinicia sin recrear la notificación.
+  *(Criterio: el contador baja mientras corre el descanso y desaparece al
+  completar la serie; sin sesión activa no hay notificación.)*
+
+- [ ] **F14.6** **Exportar e importar tus rutinas**: una rutina propia del
+  constructor no se puede pasar a otro móvil ni recuperar si se pierde. Debe
+  poder exportarse en JSON legible (nombre, ejercicios, series, repeticiones o
+  segundos) y volver a importarse, con validación del contenido y un aviso claro
+  si el archivo no es válido; las rutinas importadas conviven con las de
+  fábrica y se pueden borrar.
+  *(Criterio: exportar, borrar y reimportar deja la rutina igual; un JSON roto o
+  de otra app no rompe la importación.)*
+
+---
+
 ## Prioridad
 
-Fase 0 → Fase 1 → Fase 2 → Fase 3 → Fase 4 → Fase 5 → Fase 6 → Fase 7 → Fase 8 → Fase 9 → Fase 10 → Fase 11 → Fase 12 → Fase 13. Dentro de cada fase, de arriba abajo.
+Fase 0 → Fase 1 → Fase 2 → Fase 3 → Fase 4 → Fase 5 → Fase 6 → Fase 7 → Fase 8 → Fase 9 → Fase 10 → Fase 11 → Fase 12 → Fase 13 → Fase 14. Dentro de cada fase, de arriba abajo.
 
-**Fase activa: 13.** Las fases 0 a 12 están cerradas (45 tareas, última v8.5.67).
+**Fase activa: 14.** Las fases 0 a 13 están cerradas (51 tareas, última v8.5.85).
 Si al terminar la 13 no hay fase siguiente, el cron debe avisar en vez de
 quedarse dormido: ver la nota de mantenimiento del monitor.
 Si una tarea resulta inviable o demasiado grande, se divide en una tarea nueva
