@@ -1,11 +1,21 @@
 {
-  "generatedAt": "2026-12-15T17:30:53.399Z",
+  "generatedAt": "2026-12-16T09:50:40.951Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.85",
+      "name": "FORTIXAM v8.5.85",
+      "publishedAt": "2026-12-16T09:50:40.000Z",
+      "notes": [
+        "docs: plan diario — F13.5 v8.5.73",
+        "feat(entreno): control del entreno con la pantalla bloqueada"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.85"
+    },
+    {
       "version": "8.5.84",
       "name": "FORTIXAM v8.5.84",
-      "publishedAt": "2026-12-15T17:30:52.000Z",
+      "publishedAt": "2026-12-15T17:30:53.000Z",
       "notes": [
         "feat(ui): ficha de usuario volt y últimos flecos"
       ],
@@ -101,16 +111,6 @@
         "feat(inicio): una sola decision y plan visual del equipo"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.74"
-    },
-    {
-      "version": "8.5.73",
-      "name": "FORTIXAM v8.5.73",
-      "publishedAt": "2026-12-15T08:07:41.000Z",
-      "notes": [
-        "docs: plan diario — F13.4 v8.5.72",
-        "feat(estadisticas): objetivo semanal frente a la media de las cuatro anteriores"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.73"
     }
   ]
 }
