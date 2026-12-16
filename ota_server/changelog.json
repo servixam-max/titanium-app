@@ -1,7 +1,16 @@
 {
-  "generatedAt": "2026-12-16T12:32:08.586Z",
+  "generatedAt": "2026-12-16T13:04:26.004Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
+    {
+      "version": "8.5.88",
+      "name": "FORTIXAM v8.5.88",
+      "publishedAt": "2026-12-16T13:04:25.000Z",
+      "notes": [
+        "fix(ui): barra de estado segura y cancelar entrenamiento"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.88"
+    },
     {
       "version": "8.5.87",
       "name": "FORTIXAM v8.5.87",
@@ -103,16 +112,6 @@
         "feat(visual): fondo WebGL, hero cinematografico y GSAP"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.77"
-    },
-    {
-      "version": "8.5.76",
-      "name": "FORTIXAM v8.5.76",
-      "publishedAt": "2026-12-15T10:52:47.000Z",
-      "notes": [
-        "docs: corregir la cifra de clases con scale (114, no 18)",
-        "feat(visual): lenguaje Aurora en toda la app"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.76"
     }
   ]
 }
