@@ -85,6 +85,16 @@
                 android:resource="@xml/fortixam_widget_info" />
         </receiver>
 
+        <!-- Notificación persistente del entreno activo (F13.6). -->
+        <service
+            android:name=".WorkoutNotificationService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Entrenamiento activo: series, descanso y finalizar" />
+        </service>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -104,6 +114,11 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Control del entreno en curso (F13.6): servicio en primer plano y avisos. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- Health Connect (F13.2): solo escritura de la sesión y sus calorías. -->
     <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />

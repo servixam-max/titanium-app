@@ -3,6 +3,7 @@ package com.servixam.titanium;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.WindowManager;
 import android.webkit.DownloadListener;
 import android.content.pm.ApplicationInfo;
@@ -11,11 +12,27 @@ import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
     @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        int code = event.getKeyCode();
+        if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN) {
+            if (WorkoutControlPlugin.consumirTeclaVolumen(
+                code,
+                event.getAction(),
+                event.getRepeatCount()
+            )) {
+                return true;
+            }
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+    @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(AppUpdatePlugin.class);
         registerPlugin(NativeTTSPlugin.class);
         registerPlugin(HomeWidgetPlugin.class);
         registerPlugin(HealthConnectPlugin.class);
+        registerPlugin(WorkoutControlPlugin.class);
         super.onCreate(savedInstanceState);
         // Keep screen on while app is active (prevents screen lock during workout)
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
