@@ -155,7 +155,7 @@ export default function VoiceLoggerButton({ onParsed, className }: VoiceLoggerBu
         type="button"
         onClick={toggleListening}
         className={cn(
-          "relative flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer shadow-sm",
+          "fx-press relative flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-3 text-[13px] font-bold transition-colors cursor-pointer shadow-sm",
           isListening
             ? "bg-primary text-black border-primary/50 shadow-md animate-pulse font-bold"
             : "bg-white dark:bg-[#131626] border-slate-200 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-primary/40"
@@ -175,7 +175,7 @@ export default function VoiceLoggerButton({ onParsed, className }: VoiceLoggerBu
           </>
         ) : (
           <>
-            <Mic className="w-3.5 h-3.5 text-primary" />
+            <Mic className="h-4 w-4 text-primary" />
             <span className="hidden sm:inline">Dictar</span>
             <Sparkles className="w-2.5 h-2.5 text-emerald-700 dark:text-[color:var(--volt)]" />
           </>

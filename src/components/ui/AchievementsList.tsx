@@ -73,7 +73,11 @@ export default function AchievementsList({ achievements, className }: Achievemen
       </div>
 
       {/* Filter Tabs Carousel */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+      <div
+        role="group"
+        aria-label="Filtrar logros"
+        className="flex flex-wrap items-center gap-1.5 py-1"
+      >
         {[
           { id: "all", label: `Todos (${totalCount})` },
           { id: "unlocked", label: `Desbloqueados (${unlockedCount})` },
@@ -89,11 +93,12 @@ export default function AchievementsList({ achievements, className }: Achievemen
               haptics.tick();
               setActiveFilter(tab.id as AchievementFilter);
             }}
+            aria-pressed={activeFilter === tab.id}
             className={cn(
-              "flex-shrink-0 px-2.5 py-1 rounded-xl text-[12px] font-mono font-bold transition-all",
+              "fx-press flex h-11 items-center rounded-xl px-3 text-[13px] font-bold transition-colors",
               activeFilter === tab.id
-                ? "bg-primary text-black font-bold shadow-sm border-primary/40"
-                : "bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10"
+                ? "bg-primary text-black shadow-sm"
+                : "fx-inset text-[color:var(--text-secondary)] hover:text-foreground"
             )}
           >
             {tab.label}

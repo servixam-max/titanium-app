@@ -107,7 +107,7 @@ export default function TopAppBar({
           {currentUser && (
             <button
               onClick={() => setSettingsOpen(true)}
-              className="fx-press flex h-10 w-10 items-center justify-center"
+              className="fx-press flex h-12 w-11 items-center justify-center"
               title={`Perfil de ${currentUser.username}`}
               aria-label={`Perfil de ${currentUser.username}`}
             >
@@ -117,7 +117,7 @@ export default function TopAppBar({
           {showSettings && (
             <button
               onClick={handleToggleTheme}
-              className="flex items-center justify-center w-8 h-12 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
+              className="flex h-12 w-11 items-center justify-center text-slate-700 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white cursor-pointer"
               aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
               title={isDark ? "Modo Claro" : "Modo Oscuro"}
             >
@@ -131,7 +131,7 @@ export default function TopAppBar({
           {showVolume && (
             <button
               onClick={toggleAudio}
-              className="flex items-center justify-center w-8 h-12 text-slate-700 dark:text-white hover:opacity-80 transition-opacity"
+              className="flex h-12 w-11 items-center justify-center text-slate-700 transition-opacity hover:opacity-80 dark:text-white cursor-pointer"
               aria-label={audioEnabled ? "Desactivar audio" : "Activar audio"}
             >
               {audioEnabled ? (
@@ -144,14 +144,14 @@ export default function TopAppBar({
           {showSettings && (
             <button
               onClick={() => setSettingsOpen(true)}
-              className="relative flex items-center justify-center w-8 h-12 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-opacity"
+              className="relative flex h-12 w-11 items-center justify-center text-slate-700 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white cursor-pointer"
               aria-label={hasNews ? "Ajustes (novedades sin leer)" : "Ajustes"}
             >
               <Settings className="w-6 h-6" />
               {hasNews && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-2.5 right-0.5 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-white dark:ring-[#0E101A]"
+                  className="absolute top-2.5 right-1.5 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-white dark:ring-[#0E101A]"
                 />
               )}
             </button>

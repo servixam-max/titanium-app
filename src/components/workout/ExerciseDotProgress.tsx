@@ -26,7 +26,7 @@ export default function ExerciseDotProgress({
           <button
             key={ex.id}
             onClick={() => onSelect?.(idx)}
-            className={`flex-shrink-0 flex flex-col items-center gap-1 min-w-[44px] ${state === "active" ? "opacity-100" : "opacity-60"}`}
+            className={`flex min-h-11 min-w-[44px] flex-shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-0.5 py-1 ${state === "active" ? "opacity-100" : "opacity-60"}`}
             aria-label={ex.name}
           >
             <div
@@ -35,7 +35,7 @@ export default function ExerciseDotProgress({
                   ? "bg-primary border-primary shadow-sm"
                   : state === "active"
                     ? "bg-white dark:bg-black border-primary shadow-sm scale-110"
-                    : "bg-slate-300 dark:bg-white/20 border-slate-300 dark:border-white/20"}`} /> <span className={`text-[12px] font-mono font-bold leading-tight text-center max-w-[60px] truncate ${ state ==="active" ? "text-primary font-bold" : "text-slate-500 dark:text-zinc-400"
+                    : "bg-slate-300 dark:bg-white/20 border-slate-300 dark:border-white/20"}`} /> <span className={`text-[12px] font-mono font-bold leading-tight text-center max-w-[64px] truncate ${ state ==="active" ? "text-primary font-bold" : "text-slate-500 dark:text-zinc-400"
               }`}
             >
               {ex.name}

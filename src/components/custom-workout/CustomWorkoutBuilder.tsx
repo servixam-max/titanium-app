@@ -429,31 +429,31 @@ export default function CustomWorkoutBuilder({
               <Sparkles className="h-3 w-3 text-emerald-700 dark:text-[color:var(--volt)]" />
               Plantillas Rápidas de 1 Toque
             </span>
-            <div className="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
+            <div className="flex flex-wrap gap-2 py-0.5">
               <button
                 onClick={() => loadPreset("tabata")}
-                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-500/20 to-orange-500/20 border-rose-500/30 px-3 py-1.5 text-xs font-bold text-rose-300 hover:bg-rose-500/30 transition-all"
+                className="fx-press flex h-11 items-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-500/20 to-orange-500/20 border-rose-500/30 px-3 text-[13px] font-bold text-rose-300 transition-colors hover:bg-rose-500/30"
               >
                 <Flame className="h-3.5 w-3.5 text-rose-400" />
                 Tabata 20/10 (Cardio)
               </button>
               <button
                 onClick={() => loadPreset("hiit")}
-                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-500/20 border-amber-500/30 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/30 transition-all"
+                className="fx-press flex h-11 items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-500/20 border-amber-500/30 px-3 text-[13px] font-bold text-amber-300 transition-colors hover:bg-amber-500/30"
               >
                 <Timer className="h-3.5 w-3.5 text-amber-400" />
                 Super HIIT (30/15)
               </button>
               <button
                 onClick={() => loadPreset("push")}
-                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[color:var(--volt)]/20 to-[#8FB800]/20 border-[color:var(--volt)]/30 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-[color:var(--volt)] hover:bg-[var(--volt)]/30 transition-all"
+                className="fx-press flex h-11 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[color:var(--volt)]/20 to-[#8FB800]/20 border-[color:var(--volt)]/30 px-3 text-[13px] font-bold text-emerald-700 transition-colors hover:bg-[var(--volt)]/30 dark:text-[color:var(--volt)]"
               >
                 <Dumbbell className="h-3.5 w-3.5 text-emerald-700 dark:text-[color:var(--volt)]" />
                 Fuerza Empuje
               </button>
               <button
                 onClick={() => loadPreset("legs")}
-                className="flex-shrink-0 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border-emerald-500/30 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/30 transition-all"
+                className="fx-press flex h-11 items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border-emerald-500/30 px-3 text-[13px] font-bold text-emerald-300 transition-colors hover:bg-emerald-500/30"
               >
                 <Layers className="h-3.5 w-3.5 text-emerald-700 dark:text-[color:var(--volt)]" />
                 Pierna & Glúteo
@@ -590,7 +590,7 @@ export default function CustomWorkoutBuilder({
             <div className="flex gap-2">
               <button
                 onClick={() => loadPreset("tabata")}
-                className="rounded-xl bg-primary/15 border-primary/40 px-3.5 py-2 text-xs font-bold text-primary hover:bg-primary/25 transition-all flex items-center gap-1.5 cursor-pointer"
+                className="fx-press flex h-11 items-center gap-1.5 rounded-xl bg-primary/15 px-4 text-[13px] font-bold text-primary border-primary/40 transition-colors hover:bg-primary/25 cursor-pointer"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Cargar Circuito Tabata
@@ -956,7 +956,7 @@ export default function CustomWorkoutBuilder({
           </div>
           <button
             onClick={() => setShowCatalog(!showCatalog)}
-            className="text-xs text-primary font-bold hover:underline"
+            className="fx-press flex h-11 items-center rounded-xl px-3 text-[13px] font-bold text-primary transition-colors hover:bg-primary/10"
           >
             {showCatalog ? "Ocultar" : "Mostrar"}
           </button>
@@ -977,7 +977,7 @@ export default function CustomWorkoutBuilder({
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400 hover:text-white"
+                  className="fx-press absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[13px] text-zinc-400 hover:text-white"
                 >
                   ✕
                 </button>
@@ -985,7 +985,7 @@ export default function CustomWorkoutBuilder({
             </div>
 
             {/* Muscle Filter Strip */}
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            <div className="flex flex-wrap gap-1.5 py-0.5" role="group" aria-label="Filtrar por músculo">
               {MUSCLE_TABS.map((tab) => (
                 <button
                   key={tab.id}
@@ -993,10 +993,11 @@ export default function CustomWorkoutBuilder({
                     haptics.selection();
                     setActiveMuscle(tab.id);
                   }}
-                  className={`flex-shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                  aria-pressed={activeMuscle === tab.id}
+                  className={`fx-press flex h-11 items-center rounded-xl px-3 text-[13px] font-bold transition-colors cursor-pointer ${
                     activeMuscle === tab.id
-                      ? "bg-primary text-black font-bold shadow-sm"
-                      : "bg-slate-100 dark:bg-[#131626] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                      ? "bg-primary text-black shadow-sm"
+                      : "fx-inset text-[color:var(--text-secondary)] hover:text-foreground"
                   }`}
                 >
                   {tab.label}
@@ -1005,13 +1006,13 @@ export default function CustomWorkoutBuilder({
             </div>
 
             {/* Equipment Filter Strip */}
-            <div className="flex gap-1.5">
+            <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Filtrar por equipamiento">
               <button
                 onClick={() => {
                   haptics.selection();
                   setEquipmentFilter("all");
                 }}
-                className={`flex-1 rounded-xl py-1.5 text-[13px] font-bold transition-all cursor-pointer ${
+                className={`fx-press flex h-11 items-center justify-center rounded-xl px-1 text-[12px] font-bold transition-colors cursor-pointer ${
                   equipmentFilter === "all"
                     ? "bg-slate-200 dark:bg-white/15 text-slate-900 dark:text-white border-slate-300 dark:border-white/30"
                     : "bg-slate-100 dark:bg-black/20 text-slate-500 dark:text-zinc-400 border-slate-200 dark:border-white/5 hover:text-slate-900 dark:hover:text-zinc-300"
@@ -1024,7 +1025,7 @@ export default function CustomWorkoutBuilder({
                   haptics.selection();
                   setEquipmentFilter("dumbbells");
                 }}
-                className={`flex-1 rounded-xl py-1.5 text-[13px] font-bold transition-all cursor-pointer ${
+                className={`fx-press flex h-11 items-center justify-center rounded-xl px-1 text-[12px] font-bold transition-colors cursor-pointer ${
                   equipmentFilter === "dumbbells"
                     ? "bg-info-soft text-emerald-700 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40"
                     : "bg-slate-100 dark:bg-black/20 text-slate-500 dark:text-zinc-400 border-slate-200 dark:border-white/5 hover:text-slate-900 dark:hover:text-zinc-300"
@@ -1037,7 +1038,7 @@ export default function CustomWorkoutBuilder({
                   haptics.selection();
                   setEquipmentFilter("bodyweight");
                 }}
-                className={`flex-1 rounded-xl py-1.5 text-[13px] font-bold transition-all cursor-pointer ${
+                className={`fx-press flex h-11 items-center justify-center rounded-xl px-1 text-[12px] font-bold transition-colors cursor-pointer ${
                   equipmentFilter === "bodyweight"
                     ? "bg-success-soft text-primary-strong border-emerald-500/40"
                     : "bg-slate-100 dark:bg-black/20 text-slate-500 dark:text-zinc-400 border-slate-200 dark:border-white/5 hover:text-slate-900 dark:hover:text-zinc-300"
@@ -1103,10 +1104,10 @@ export default function CustomWorkoutBuilder({
 
                       <button
                         onClick={() => handleAddExercise(exercise)}
-                        className={`flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all cursor-pointer ${
+                        className={`fx-press flex h-11 w-full items-center justify-center gap-1.5 rounded-xl text-[13px] font-bold transition-colors cursor-pointer ${
                           count > 0
-                            ? "bg-primary text-black shadow-sm font-bold"
-                            : "bg-slate-100 dark:bg-white/10 text-slate-800 dark:text-white hover:bg-slate-200 dark:hover:bg-white/20"
+                            ? "bg-primary text-black shadow-sm"
+                            : "fx-inset text-foreground hover:brightness-110"
                         }`}
                       >
                         <Plus className="h-3.5 w-3.5" />
@@ -1145,7 +1146,7 @@ export default function CustomWorkoutBuilder({
             <button
               onClick={handleSave}
               disabled={isSaving || selectedItems.length === 0}
-              className="flex items-center gap-1 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 px-2.5 py-1 text-[13px] font-bold text-slate-900 dark:text-white transition-all disabled:opacity-40 cursor-pointer"
+              className="fx-press flex h-11 items-center gap-1.5 rounded-xl bg-slate-100 px-3 text-[13px] font-bold text-slate-900 transition-colors hover:bg-slate-200 disabled:opacity-40 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 cursor-pointer"
             >
               <Save className="h-3.5 w-3.5 text-primary" />
               <span>{isSaving ? "Guardando..." : "Guardar"}</span>
@@ -1164,7 +1165,7 @@ export default function CustomWorkoutBuilder({
             <button
               onClick={() => handleStart("guided")}
               disabled={selectedItems.length === 0}
-              className="flex items-center justify-center gap-2 rounded-2xl bg-primary hover:bg-[#E7FF77] hover:text-[color:var(--volt-ink)] py-3 px-3 text-xs font-bold text-black shadow-sm border-primary transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+              className="fx-press flex h-12 items-center justify-center gap-2 rounded-2xl bg-primary px-3 text-[14px] font-bold text-black shadow-sm border-primary transition-colors hover:brightness-105 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
             >
               <Play className="h-4 w-4 fill-current" />
               <span>Modo Guiado</span>
@@ -1173,7 +1174,7 @@ export default function CustomWorkoutBuilder({
             <button
               onClick={() => handleStart("individual")}
               disabled={selectedItems.length === 0}
-              className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[color:var(--volt)] to-[#8FB800] py-3 px-3 text-xs font-semibold text-white shadow-lg transition-all hover:brightness-110 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+              className="fx-press flex h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[color:var(--volt)] to-[#8FB800] px-3 text-[14px] font-bold text-[color:var(--volt-ink)] shadow-sm transition-colors hover:brightness-105 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
             >
               <Dumbbell className="h-4 w-4" />
               <span>Modo Libre</span>

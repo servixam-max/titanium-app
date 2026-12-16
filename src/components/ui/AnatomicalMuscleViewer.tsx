@@ -39,28 +39,42 @@ export default function AnatomicalMuscleViewer({
   return (
     <div className={`flex flex-col gap-3 ${className}`}>
       {/* Visual Engine Mode Switcher: 3D Real 360° vs 2D Diagrama */}
-      <div className="flex items-center justify-between px-1">
-        <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-[#0d101a] rounded-2xl p-1 shadow-inner">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div
+          role="group"
+          aria-label="Motor de visualización"
+          className="flex items-center gap-1 rounded-2xl bg-panel p-1 text-[13px] font-bold shadow-inner"
+        >
           <button
+            type="button"
+            aria-pressed={renderMode === "3d"}
             onClick={() => {
               haptics.selection();
-              setRenderMode("3d"); }} className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${ renderMode ==="3d"
-                ? "bg-primary text-black font-bold shadow-sm"
-                : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+              setRenderMode("3d");
+            }}
+            className={`fx-press flex h-11 items-center gap-1.5 rounded-xl px-3 transition-colors ${
+              renderMode === "3d"
+                ? "bg-primary text-black shadow-sm"
+                : "text-[color:var(--text-secondary)] hover:text-foreground"
             }`}
           >
-            <Box className="w-3.5 h-3.5" />
+            <Box className="h-4 w-4" />
             <span>3D Real 360°</span>
           </button>
           <button
+            type="button"
+            aria-pressed={renderMode === "2d"}
             onClick={() => {
               haptics.selection();
-              setRenderMode("2d"); }} className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${ renderMode ==="2d"
-                ? "bg-primary text-black font-bold shadow-sm"
-                : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+              setRenderMode("2d");
+            }}
+            className={`fx-press flex h-11 items-center gap-1.5 rounded-xl px-3 transition-colors ${
+              renderMode === "2d"
+                ? "bg-primary text-black shadow-sm"
+                : "text-[color:var(--text-secondary)] hover:text-foreground"
             }`}
           >
-            <Layers className="w-3.5 h-3.5" />
+            <Layers className="h-4 w-4" />
             <span>2D Plano</span>
           </button>
         </div>

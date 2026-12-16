@@ -107,7 +107,7 @@ export default function ExerciseGridCard({
             haptics.impact();
             onQuickStart();
           }}
-          className="w-full h-10 mt-1 bg-primary hover:brightness-105 text-black font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-sm border-primary/40 transition-all cursor-pointer"
+          className="fx-press mt-1 flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-primary text-[13px] font-bold text-black shadow-sm border-primary/40 transition-colors hover:brightness-105 cursor-pointer"
         >
           <Play className="w-3.5 h-3.5 fill-current" />
           <span>Entrenar</span>

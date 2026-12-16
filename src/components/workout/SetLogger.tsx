@@ -204,7 +204,7 @@ export default function SetLogger({
             <button
               type="button"
               onClick={applySuggestion}
-              className="fx-press flex-shrink-0 rounded-full bg-primary/10 px-3 py-1.5 text-[13px] font-semibold text-primary"
+              className="fx-press flex h-11 flex-shrink-0 items-center rounded-xl bg-[var(--volt-soft)] px-4 text-[13px] font-bold text-[color:var(--text-primary)] dark:text-[color:var(--volt)]"
             >
               Usar
             </button>
@@ -294,7 +294,7 @@ export default function SetLogger({
               }}
               aria-pressed={rpe === value}
               aria-label={`Esfuerzo ${value} de 10`}
-              className="fx-segmented-item !min-h-[32px] !px-0 w-9"
+              className="fx-segmented-item !h-11 !min-h-[44px] w-11 !px-0"
             >
               {value}
             </button>

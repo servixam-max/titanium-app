@@ -78,12 +78,24 @@ export default function AudioTestPage() {
             {audioEnabled ? "Audio y Voz Activados" : "Audio Desactivado"}
           </span>
           <button
+            type="button"
+            role="switch"
+            aria-checked={audioEnabled}
+            aria-label="Activar o desactivar audio"
             onClick={toggleAudio}
-            className={`w-12 h-7 rounded-full p-1 transition-all cursor-pointer ${audioEnabled ? "bg-primary shadow-sm" : "bg-slate-200 dark:bg-white/10"}`}
+            className="fx-press flex h-11 w-12 flex-shrink-0 items-center justify-center cursor-pointer"
           >
-            <div
-              className={`w-5 h-5 rounded-full bg-white transition-transform ${audioEnabled ? "translate-x-5" : "translate-x-0"}`}
-            />
+            <span
+              className={`flex h-7 w-12 rounded-full p-1 transition-colors ${
+                audioEnabled ? "bg-primary shadow-sm" : "bg-slate-200 dark:bg-white/10"
+              }`}
+            >
+              <span
+                className={`h-5 w-5 rounded-full bg-white transition-transform ${
+                  audioEnabled ? "translate-x-5" : "translate-x-0"
+                }`}
+              />
+            </span>
           </button>
         </div>
 
@@ -92,7 +104,7 @@ export default function AudioTestPage() {
           <button
             onClick={testSpeechWithExercise}
             disabled={!audioEnabled || testResult === "testing"}
-            className="w-full h-12 bg-primary hover:bg-[#E7FF77] hover:text-[color:var(--volt-ink)] text-black font-bold text-xs rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm border-primary disabled:opacity-50 cursor-pointer"
+            className="fx-press flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary text-[13px] font-bold text-black shadow-sm border-primary transition-colors hover:brightness-105 disabled:opacity-50 cursor-pointer"
           >
             <Mic className="w-4 h-4" />
             <span>PROBAR LECTURA DE EJERCICIOS</span>
@@ -101,7 +113,7 @@ export default function AudioTestPage() {
           <button
             onClick={testChimes}
             disabled={!audioEnabled || testResult === "testing"}
-            className="w-full h-12 bg-slate-100 dark:bg-[#131626] hover:bg-slate-200 dark:hover:bg-[#181d2e] text-slate-800 dark:text-zinc-200 font-bold text-xs rounded-2xl flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+            className="fx-press flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 text-[13px] font-bold text-slate-800 transition-colors hover:bg-slate-200 disabled:opacity-50 dark:bg-[#131626] dark:text-zinc-200 dark:hover:bg-[#181d2e] cursor-pointer"
           >
             <Bell className="w-4 h-4 text-emerald-700 dark:text-[color:var(--volt)]" />
             <span>PROBAR CAMPANADAS Y TICKS TÁCTILES</span>

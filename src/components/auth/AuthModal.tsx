@@ -327,7 +327,7 @@ export default function AuthModal() {
                 haptics.error();
               }
             }}
-            className="text-slate-400 hover:text-primary dark:text-zinc-400 dark:hover:text-primary p-1 cursor-pointer transition-colors"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-slate-400 transition-colors hover:text-primary dark:text-zinc-400 dark:hover:text-primary cursor-pointer"
             title="Reintentar conexión con servidor"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${serverStatus === "checking" ? "animate-spin" : ""}`} />
@@ -415,7 +415,7 @@ export default function AuthModal() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:text-zinc-400 dark:hover:text-white"
+                  className="fx-press absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 hover:text-slate-700 dark:text-zinc-400 dark:hover:text-white"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -453,7 +453,7 @@ export default function AuthModal() {
                 setErrorMsg("");
                 setSuccessMsg("");
               }}
-              className="text-xs text-slate-500 hover:text-primary dark:text-zinc-400 dark:hover:text-primary transition-colors text-center mt-2 underline"
+              className="mx-auto mt-2 flex h-11 items-center justify-center px-3 text-[13px] text-slate-500 underline transition-colors hover:text-primary dark:text-zinc-400 dark:hover:text-primary"
             >
               ¿Olvidaste tu contraseña?
             </button>

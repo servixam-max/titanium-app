@@ -107,6 +107,14 @@ principales visibles sin scroll.
   control segmentado de 44 px. Nuevas dependencias: `gsap`, `@gsap/react`,
   `@number-flow/react`. Nada se agranda al pulsar y todo el movimiento se apaga
   con `prefers-reduced-motion`.
+- **V6.4 · Botones y pestañas a tamaño táctil** (hecho): auditoría de todos
+  los controles a 390 px. El calentamiento sube sus botones a 48 px con texto
+  de 13–15 px; el visor 3D de Estadísticas separa vista, herramientas y periodo
+  en filas con «Semana / Mes / Total» completos; Logros envuelve sus filtros en
+  vez de cortarlos; Historial, Ejercicios, Planes y Crear envuelven sus chips y
+  los suben a 44 px; cabecera, ajustes y entreno llevan sus iconos a 44×44. Nueva
+  guarda `e2e/controles-tamano.spec.js`: ningún botón/pestaña por debajo de 44 px,
+  recortado ni fuera de pantalla (salvo carruseles declarados).
 - **V6.3 · Ficha de usuario y últimos flecos** (hecho): el avatar deja de ser
   una inicial blanca sobre el color de cuenta y pasa a ser una ficha volt con
   la inicial en Anton y canto, en la barra superior, Ajustes y las pastillas de

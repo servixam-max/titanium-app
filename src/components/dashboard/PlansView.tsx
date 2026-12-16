@@ -173,7 +173,7 @@ export default function PlansView({
                 haptics.selection();
                 setShowCoachModal(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-black transition-all hover:bg-primary hover:text-black cursor-pointer"
+              className="fx-press inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-xl bg-slate-100 px-3 text-[13px] font-bold text-slate-800 transition-colors hover:bg-primary hover:text-black dark:bg-white/5 dark:text-black cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Personalizar Plan</span>
@@ -252,7 +252,7 @@ export default function PlansView({
                     haptics.light();
                     onSelectRoutine(r);
                   }}
-                  className="inline-flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-black transition-colors hover:bg-primary/10 cursor-pointer"
+                  className="fx-press inline-flex h-11 items-center gap-2 rounded-xl bg-slate-100 px-3 text-[13px] font-bold text-slate-800 transition-colors hover:bg-primary/10 dark:bg-white/5 dark:text-black cursor-pointer"
                 >
                   <span className="flex h-5 w-5 items-center justify-center rounded-md bg-primary/20 text-[13px] font-semibold text-primary">
                     D{r.day}
@@ -346,7 +346,7 @@ export default function PlansView({
                             haptics.light();
                             onSelectRoutine(r);
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg bg-slate-50 dark:bg-black/40 px-2 py-1 text-[12px] font-medium text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20 cursor-pointer"
+                          className="fx-press inline-flex h-11 items-center gap-1 rounded-xl bg-slate-50 px-3 text-[13px] font-bold text-slate-700 transition-colors hover:text-slate-900 dark:bg-black/40 dark:text-zinc-300 dark:hover:text-white cursor-pointer"
                         >
                           <span className="font-bold text-primary">D{r.day}</span>
                           <span className="truncate max-w-[100px]">{r.title}</span>
@@ -365,7 +365,7 @@ export default function PlansView({
                       <button
                         onClick={() => handleActivate(plan)}
                         disabled={isActivatingId === planId}
-                        className="inline-flex items-center gap-1.5 rounded-xl border-primary/40 bg-primary px-3 py-2 text-xs font-bold text-black transition-all hover:brightness-105 cursor-pointer disabled:opacity-50 shadow-sm"
+                        className="fx-press inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-4 text-[13px] font-bold text-black shadow-sm border-primary/40 transition-colors hover:brightness-105 cursor-pointer disabled:opacity-50"
                       >
                         {isActivatingId === planId ? (
                           <Loader2 className="h-4 w-4 animate-spin" />
@@ -391,7 +391,7 @@ export default function PlansView({
           <div className="relative w-full max-w-md rounded-[14px] border-[color:var(--volt)]/50 fx-card p-6 shadow-xl dark:shadow-[0_0_40px_rgba(201,242,39,0.18)] max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setShowCoachModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
+              className="fx-press absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-xl text-slate-400 transition-colors hover:text-slate-700 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -564,7 +564,7 @@ export default function PlansView({
                       setRestrictionInput("");
                     }
                   }}
-                  className="rounded-xl border-primary/40 bg-primary/15 px-3 py-2 text-xs font-bold text-primary hover:bg-primary hover:text-black cursor-pointer"
+                  className="fx-press flex h-11 items-center rounded-xl bg-primary/15 px-3 text-[13px] font-bold text-primary hover:bg-primary hover:text-black cursor-pointer"
                 >
                   Añadir
                 </button>
@@ -590,7 +590,7 @@ export default function PlansView({
             <button
               onClick={handleCreateCoachPlan}
               disabled={isGenerating}
-              className="w-full h-12 rounded-2xl bg-primary font-bold text-xs text-black transition-all hover:brightness-105 flex items-center justify-center gap-2 cursor-pointer shadow-sm border-primary/40"
+              className="fx-press flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary text-[15px] font-bold text-black shadow-sm border-primary/40 transition-colors hover:brightness-105 cursor-pointer"
             >
               {isGenerating ? (
                 <Loader2 className="h-5 w-5 animate-spin" />

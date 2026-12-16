@@ -127,6 +127,7 @@ export default function ThreeMuscleViewer({
   const [isScannerActive, setIsScannerActive] = useState<boolean>(false);
   const [isAutoRotate, setIsAutoRotate] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [cameraPreset, setCameraPresetState] = useState<"front" | "back" | "left" | "right">("front");
   const [loadError, setLoadError] = useState<string | null>(null);
 
   // References to three objects for runtime updates
@@ -565,6 +566,7 @@ export default function ThreeMuscleViewer({
   // Camera presets
   const setCameraPreset = (preset: "front" | "back" | "left" | "right") => {
     haptics.selection();
+    setCameraPresetState(preset);
     if (!cameraRef.current || !controlsRef.current) return;
     const dist = 1.8;
 
@@ -628,65 +630,104 @@ export default function ThreeMuscleViewer({
   return (
     <div className={`flex flex-col gap-4 ${className}`} ref={containerRef}>
       {/* View Presets & Tools Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        {/* Preset Angle Buttons */}
-        <div className="flex items-center bg-panel rounded-2xl p-1 shadow-inner text-xs font-bold">
-          <button
-            onClick={() => setCameraPreset("front")}
-            className="px-3 py-1.5 rounded-xl hover:bg-inset-strong text-zinc-300 hover:text-white transition-all"
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {/* Preset Angle Buttons */}
+          <div
+            role="group"
+            aria-label="Vista del músculo"
+            className="flex items-center gap-1 rounded-2xl bg-panel p-1 text-[13px] font-bold shadow-inner"
           >
-            Frontal
-          </button>
-          <button
-            onClick={() => setCameraPreset("right")}
-            className="px-3 py-1.5 rounded-xl hover:bg-inset-strong text-zinc-300 hover:text-white transition-all"
-          >
-            Perfil
-          </button>
-          <button
-            onClick={() => setCameraPreset("back")}
-            className="px-3 py-1.5 rounded-xl hover:bg-inset-strong text-zinc-300 hover:text-white transition-all"
-          >
-            Dorsal
-          </button>
+            {(
+              [
+                ["front", "Frontal"],
+                ["right", "Perfil"],
+                ["back", "Dorsal"],
+              ] as const
+            ).map(([preset, label]) => (
+              <button
+                key={preset}
+                type="button"
+                aria-pressed={cameraPreset === preset}
+                onClick={() => setCameraPreset(preset)}
+                className={`fx-press flex h-11 items-center rounded-xl px-3 transition-colors ${
+                  cameraPreset === preset
+                    ? "bg-primary text-black shadow-sm"
+                    : "text-[color:var(--text-secondary)] hover:text-foreground"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {/* 360 Spin & Scanner Tools */}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              aria-pressed={isAutoRotate}
+              onClick={() => {
+                haptics.tick();
+                setIsAutoRotate(!isAutoRotate);
+              }}
+              className={`fx-press flex h-11 items-center gap-1.5 rounded-xl px-3 text-[13px] font-bold transition-colors cursor-pointer ${
+                isAutoRotate
+                  ? "bg-primary text-black shadow-sm"
+                  : "fx-inset text-[color:var(--text-secondary)] hover:text-foreground"
+              }`}
+              title="Giro automático 360°"
+            >
+              {isAutoRotate ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              <span>360°</span>
+            </button>
+            <button
+              type="button"
+              aria-label={isScannerActive ? "Desactivar escáner biométrico" : "Activar escáner biométrico"}
+              aria-pressed={isScannerActive}
+              onClick={() => {
+                haptics.tick();
+                setIsScannerActive(!isScannerActive);
+              }}
+              className={`fx-press flex h-11 w-11 items-center justify-center gap-1.5 rounded-xl text-[13px] font-bold transition-colors cursor-pointer ${
+                isScannerActive
+                  ? "bg-primary text-black shadow-sm"
+                  : "fx-inset text-[color:var(--text-secondary)] hover:text-foreground"
+              }`}
+              title="Escáner biométrico"
+            >
+              <Scan className={`h-4 w-4 ${isScannerActive ? "animate-spin" : ""}`} />
+              <span className="hidden sm:inline">Escáner</span>
+            </button>
+          </div>
         </div>
 
-        {/* 360 Spin & Scanner Tools */}
-        <div className="flex items-center gap-1.5"> {/* Auto-Rotate 360 */} <button onClick={() => { haptics.tick(); setIsAutoRotate(!isAutoRotate); }} className={`px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${ isAutoRotate ?"bg-primary/20 border-primary text-primary shadow-sm"
-                : "bg-slate-100 dark:bg-[#0d101a] border-slate-200 dark:border-white/10 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200"
-            }`}
-            title="Giro automático 360°"
+        {/* Timeframe: pestaña completa, no abreviaturas que se cortan */}
+        {onTimeframeChange && (
+          <div
+            role="group"
+            aria-label="Periodo del mapa muscular"
+            className="grid grid-cols-3 gap-1 rounded-2xl bg-panel p-1 text-[13px] font-bold shadow-inner"
           >
-            {isAutoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5"/>} <span>360°</span> </button> {/* Biometric Laser Scanner */} <button onClick={() => { haptics.tick(); setIsScannerActive(!isScannerActive); }} className={`px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${ isScannerActive ?"bg-info-soft border-[color:var(--volt)] text-emerald-700 dark:text-[color:var(--volt)] shadow-sm"
-                : "bg-slate-100 dark:bg-[#0d101a] border-slate-200 dark:border-white/10 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200"
-            }`}
-          >
-            <Scan className={`w-3.5 h-3.5 ${isScannerActive ? "animate-spin text-emerald-700 dark:text-[color:var(--volt)]" : ""}`} />
-            <span className="hidden sm:inline">Escáner</span>
-          </button>
-
-          {/* Timeframe Chips */}
-          {onTimeframeChange && (
-            <div className="flex items-center bg-panel rounded-2xl p-1 text-[13px]">
-              {(["week", "month", "all"] as MuscleTimeframe[]).map((tf) => (
-                <button
-                  key={tf}
-                  onClick={() => {
-                    haptics.tick();
-                    onTimeframeChange(tf);
-                  }}
-                  className={`px-2.5 py-1 rounded-xl font-bold transition-all ${
-                    timeframe === tf
-                      ? "bg-inset-strong text-white shadow-sm"
-                      : "text-zinc-500 hover:text-zinc-300"
-                  }`}
-                >
-                  {tf === "week" ? "Sem" : tf === "month" ? "Mes" : "Total"}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+            {(["week", "month", "all"] as MuscleTimeframe[]).map((tf) => (
+              <button
+                key={tf}
+                type="button"
+                aria-pressed={timeframe === tf}
+                onClick={() => {
+                  haptics.tick();
+                  onTimeframeChange(tf);
+                }}
+                className={`fx-press flex h-11 items-center justify-center rounded-xl px-2 transition-colors ${
+                  timeframe === tf
+                    ? "bg-primary text-black shadow-sm"
+                    : "text-[color:var(--text-secondary)] hover:text-foreground"
+                }`}
+              >
+                {tf === "week" ? "Semana" : tf === "month" ? "Mes" : "Total"}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Main 3D Canvas Stage */}

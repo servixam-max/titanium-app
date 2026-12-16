@@ -51,13 +51,13 @@ export default function WorkoutShell({
       <header
         className={cn(
           "flex-shrink-0 border-b border-slate-200 dark:border-white/10 flex items-center justify-between px-4 bg-background/90 backdrop-blur-md z-50 transition-all duration-300",
-          focusMode ? "h-[42px] py-1 bg-slate-100/90 dark:bg-black/60" : "h-[56px]"
+          focusMode ? "min-h-[52px] py-1 bg-slate-100/90 dark:bg-black/60" : "h-[56px]"
         )}
       >
         {showBack ? (
           <button
             onClick={onBack}
-            className="flex items-center gap-1 h-9 px-1.5 text-slate-800 dark:text-white hover:opacity-80 cursor-pointer"
+            className="fx-press flex h-11 items-center gap-1 px-2 text-slate-800 transition-opacity hover:opacity-80 dark:text-white cursor-pointer"
             aria-label="Volver atrás"
           >
             <ArrowLeft className={focusMode ? "w-4 h-4 text-slate-500 dark:text-zinc-400" : "w-6 h-6 text-slate-800 dark:text-white"} />
@@ -66,7 +66,7 @@ export default function WorkoutShell({
             )}
           </button>
         ) : (
-          <div className="w-8" />
+          <div className="w-11" />
         )}
 
         {focusMode ? (
@@ -90,7 +90,7 @@ export default function WorkoutShell({
           <button
             onClick={toggleFocus}
             className={cn(
-              "flex items-center justify-center w-9 h-9 rounded-xl transition-all cursor-pointer",
+              "fx-press flex h-11 w-11 items-center justify-center rounded-xl transition-colors cursor-pointer",
               focusMode
                 ? "bg-primary/20 text-emerald-700 dark:text-primary border-primary/40 shadow-sm"
                 : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
@@ -104,7 +104,7 @@ export default function WorkoutShell({
           {onToggleAudio && !focusMode && (
             <button
               onClick={onToggleAudio}
-              className="flex items-center justify-center w-9 h-9 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+              className="fx-press flex h-11 w-11 items-center justify-center text-slate-500 transition-colors hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
               title={audioEnabled ? "Desactivar audio" : "Activar audio"}
             >
               {audioEnabled ? (

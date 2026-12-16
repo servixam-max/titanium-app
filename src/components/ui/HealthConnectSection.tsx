@@ -130,7 +130,7 @@ export default function HealthConnectSection({ userId }: HealthConnectSectionPro
           aria-label="Guardar entrenos en Health Connect"
           onClick={alternar}
           disabled={!nativo || ocupado || consultando}
-          className={`w-full h-touch-target-min rounded-2xl flex items-center justify-between px-4 transition-all ${
+          className={`w-full min-h-touch-target-min rounded-2xl flex items-center justify-between gap-3 px-4 py-2.5 transition-all ${
             nativo ? "cursor-pointer" : "cursor-not-allowed opacity-70"
           } ${
             activo

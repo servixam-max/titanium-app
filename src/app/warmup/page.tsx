@@ -251,14 +251,14 @@ function WarmupContent() {
           <div className="w-full max-w-sm space-y-3 pb-[env(safe-area-inset-bottom,0px)]">
             <button
               onClick={handleSkipToWorkout}
-              className="w-full h-14 bg-primary text-black font-bold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md hover:brightness-105 transition-all cursor-pointer border-primary/40"
+              className="fx-press flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary text-[15px] font-bold text-black shadow-md border-primary/40 transition-colors hover:brightness-105 cursor-pointer"
             >
-              <Play className="w-5 h-5 fill-current" />
+              <Play className="h-5 w-5 fill-current" />
               <span>Empezar Entrenamiento Ya</span>
             </button>
             <button
               onClick={() => setIsPaused((p) => !p)}
-              className="w-full h-10 bg-white dark:bg-[#131626] text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs rounded-xl"
+              className="fx-inset fx-press flex h-12 w-full items-center justify-center rounded-xl px-4 text-[13px] font-bold text-[color:var(--text-secondary)] transition-colors hover:text-foreground cursor-pointer"
             >
               {isPaused ? "Reanudar cuenta" : "Pausar cuenta"}
             </button>
@@ -435,24 +435,24 @@ function WarmupContent() {
             <div className="flex gap-2.5">
               <button
                 onClick={() => setShowExitConfirm(true)}
-                className="fx-inset fx-press h-12 px-4 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs rounded-[10px] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="fx-inset fx-press flex h-12 flex-shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-[13px] font-bold text-[color:var(--text-secondary)] transition-colors hover:text-foreground cursor-pointer"
               >
-                <SkipForward className="w-4 h-4" />
+                <SkipForward className="h-4 w-4" />
                 <span>Saltar</span>
               </button>
 
               <button
                 onClick={() => setIsPaused((p) => !p)}
-                className="fx-inset fx-press h-12 px-4 text-slate-700 dark:text-zinc-300 font-bold text-xs rounded-[10px] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="fx-inset fx-press flex h-12 flex-shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-[13px] font-bold text-[color:var(--text-secondary)] transition-colors hover:text-foreground cursor-pointer"
               >
-                {isPaused ? <Play className="w-4 h-4 text-primary" /> : <Pause className="w-4 h-4" />}
+                {isPaused ? <Play className="h-4 w-4 text-primary" /> : <Pause className="h-4 w-4" />}
                 <span>{isPaused ? "Reanudar" : "Pausar"}</span>
               </button>
 
               {phase === "prep" && (
                 <button
                   onClick={() => startExercise(0)}
-                  className="flex-1 h-12 bg-[var(--volt)] text-[var(--volt-ink)] font-bold text-xs rounded-[10px] flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+                  className="fx-press flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[var(--volt)] px-4 text-[15px] font-bold text-[var(--volt-ink)] shadow-sm transition-colors cursor-pointer"
                 >
                   <span>Empezar ya</span>
                   <ArrowRight className="w-4 h-4" />
@@ -462,7 +462,7 @@ function WarmupContent() {
               {phase === "transition" && (
                 <button
                   onClick={() => startExercise(currentExerciseIndex + 1)}
-                  className="flex-1 h-12 bg-[var(--volt)] text-[var(--volt-ink)] font-bold text-xs rounded-[10px] flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                  className="fx-press flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[var(--volt)] px-4 text-[15px] font-bold text-[var(--volt-ink)] shadow-sm transition-colors cursor-pointer"
                 >
                   <span>Empezar ya</span>
                   <ArrowRight className="w-4 h-4" />
@@ -478,7 +478,7 @@ function WarmupContent() {
                       startTransition(currentExerciseIndex + 1);
                     }
                   }}
-                  className="flex-1 h-12 bg-[var(--volt)] text-[var(--volt-ink)] font-bold text-xs rounded-[10px] flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+                  className="fx-press flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[var(--volt)] px-4 text-[15px] font-bold text-[var(--volt-ink)] shadow-sm transition-colors cursor-pointer"
                 >
                   <span>
                     {currentExerciseIndex >= warmUpExercises.length - 1

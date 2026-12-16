@@ -417,7 +417,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
               </div>
               <button
                 onClick={onClose}
-                className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-all cursor-pointer"
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:bg-white/5 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white cursor-pointer"
                 aria-label="Cerrar ajustes"
               >
                 <X className="w-5 h-5" />
@@ -450,7 +450,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                       logout();
                       onClose();
                     }}
-                    className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-slate-100 px-2.5 py-2 text-[11px] font-bold text-slate-700 transition-all hover:bg-danger/10 hover:text-danger dark:bg-white/5 dark:text-zinc-300 cursor-pointer"
+                    className="fx-press flex h-11 flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-slate-100 px-3 text-[13px] font-bold text-slate-700 transition-colors hover:bg-danger/10 hover:text-danger dark:bg-white/5 dark:text-zinc-300 cursor-pointer"
                     title="Cerrar sesión"
                   >
                     <LogOut className="w-3.5 h-3.5" />
@@ -619,8 +619,10 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                             type="button"
                             onClick={() => {
                               setVoiceRate(preset.rate);
-                              speak("Velocidad ajustada", 1.0, preset.rate); }} className={`py-2 px-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${ isSelected ?"bg-primary text-black border-primary shadow-sm font-bold"
-                                : "bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-zinc-400 border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white"
+                              speak("Velocidad ajustada", 1.0, preset.rate); }} aria-pressed={isSelected} className={`fx-press flex h-11 items-center justify-center rounded-xl px-2 text-[13px] font-bold transition-colors cursor-pointer ${
+                              isSelected
+                                ? "bg-primary text-black shadow-sm"
+                                : "fx-inset text-[color:var(--text-secondary)] hover:text-foreground"
                             }`}
                           >
                             {preset.label}
@@ -651,7 +653,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                         onClick={() =>
                           speak("Prepárate, tres, dos, uno, a entrenar", 1.0, voiceRate)
                         }
-                        className="text-emerald-700 dark:text-[color:var(--volt)] font-bold underline hover:opacity-80 cursor-pointer"
+                        className="fx-press flex h-11 items-center gap-1 rounded-xl px-3 text-[13px] font-bold text-emerald-700 transition-colors hover:opacity-80 dark:text-[color:var(--volt)] cursor-pointer"
                       >
                         🔊 Probar Voz
                       </button>
@@ -981,17 +983,17 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     {!showResetConfirm ? (
                       <button
                         onClick={() => setShowResetConfirm(true)}
-                        className="w-full h-10 bg-slate-50 dark:bg-[#181d2e] border-red-500/20 flex items-center justify-center gap-2 rounded-lg text-danger hover:bg-danger/10 transition-all mt-2 cursor-pointer"
+                        className="fx-press mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-50 text-danger transition-colors hover:bg-danger/10 dark:bg-[#181d2e] border-red-500/20 cursor-pointer"
                       >
-                        <Trash2 className="w-4 h-4" />
-                        <span className="text-xs font-bold">Borrar todos los datos locales</span>
+                        <Trash2 className="h-4 w-4" />
+                        <span className="text-[13px] font-bold">Borrar todos los datos locales</span>
                       </button>
                     ) : (
                       <div className="bg-danger-soft border-error/20 rounded-lg p-3 mt-2">
                         <p className="text-xs text-danger mb-3 text-center">¿Seguro? Se perderán tus entrenamientos en este dispositivo.</p>
                         <div className="flex gap-2">
-                          <button onClick={() => setShowResetConfirm(false)} className="flex-1 h-10 bg-slate-100 dark:bg-[#131626] rounded-md text-xs font-bold text-slate-700 dark:text-white cursor-pointer">Cancelar</button>
-                          <button onClick={handleResetHistory} className="flex-1 h-10 bg-red-500 hover:bg-red-600 text-white rounded-md text-xs font-bold cursor-pointer">Sí, borrar</button>
+                          <button onClick={() => setShowResetConfirm(false)} className="flex h-11 flex-1 items-center justify-center rounded-xl bg-slate-100 text-[13px] font-bold text-slate-700 dark:bg-[#131626] dark:text-white cursor-pointer">Cancelar</button>
+                          <button onClick={handleResetHistory} className="flex h-11 flex-1 items-center justify-center rounded-xl bg-red-500 text-[13px] font-bold text-white hover:bg-red-600 cursor-pointer">Sí, borrar</button>
                         </div>
                       </div>
                     )}

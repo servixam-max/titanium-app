@@ -181,7 +181,7 @@ export default function TrainingReminderSection({
           aria-label="Recordatorio diario de entreno"
           onClick={alternar}
           disabled={!native || busy}
-          className={`w-full h-touch-target-min rounded-2xl flex items-center justify-between px-4 transition-all ${
+          className={`w-full min-h-touch-target-min rounded-2xl flex items-center justify-between gap-3 px-4 py-2.5 transition-all ${
             native ? "cursor-pointer" : "cursor-not-allowed opacity-70"
           } ${
             activo
