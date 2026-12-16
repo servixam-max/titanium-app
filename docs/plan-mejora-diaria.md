@@ -719,7 +719,7 @@ Estas tareas miran el artefacto, no el código fuente.
 > unificar iconos, vigilar la estética en CI y dar a la notificación su último
 > detalle.
 
-- [ ] **F14.1** **Repetir un entreno del historial**: cuando un entreno se repite
+- [x] **F14.1** **Repetir un entreno del historial**: cuando un entreno se repite
   cada semana, buscarlo en la rutina otra vez es trabajo de más. Debe haber un
   «Repetir» en la ficha de una sesión pasada que abra la misma rutina o rutina
   personalizada, con los mismos ejercicios en el mismo orden y, si se quiere, con
@@ -727,6 +727,11 @@ Estas tareas miran el artefacto, no el código fuente.
   y ofrece abrir el historial sin romperse.
   *(Criterio: repetir una sesión de ayer deja la sesión lista para empezar con
   los mismos ejercicios; una rutina borrada no da error.)*
+  *(v8.5.86 · botón «Repetir entrenamiento» en la ficha expandida del historial:
+  busca la rutina por su título —propias y de fábrica— o por día si la sesión
+  antigua no guardó nombre, arranca en el mismo modo con los pesos de aquella
+  sesión precargados y, si la rutina se borró, muestra un aviso claro sin salir
+  del historial. 4 pruebas de lógica, 2 e2e y capturas reales.)*
 
 - [ ] **F14.2** **Aviso de estancamiento**: si un ejercicio lleva tres sesiones
   seguidas con el mismo peso y las mismas repeticiones, la app debe decirlo en
@@ -851,3 +856,4 @@ justo debajo y se documenta el motivo.
 | v8.5.73 | F13.5 | **Objetivo semanal de volumen**: nueva tarjeta «Objetivo Semanal» en Estadísticas que compara el volumen efectivo de la semana en curso con la media de las cuatro semanas anteriores, con dos barras por grupo muscular y aviso ámbar cuando la semana va por debajo del 60 % a falta de dos días (nunca en descanso obligatorio). Las semanas sin entreno no cuentan como cero. `src/lib/weekly-goal.ts` + `WeeklyGoal.tsx`, **35 pruebas** nuevas (775 en Vitest) y `e2e/weekly-goal.spec.js`. |
 | v8.5.74–v8.5.84 | — | Rediseño visual completo fuera del plan diario («Cartel deportivo», Aurora/WebGL, piel transversal, ficha de usuario): ver `docs/roadmap-visual.md`. |
 | v8.5.85 | F13.6 | **Control del entreno desde fuera**: notificación persistente (servicio en primer plano) con botones Completar serie, Saltar descanso y Terminar; botones de volumen con la app en primer plano; se retira sola al terminar o cancelar. En Android 16 el canal pasa a IMPORTANCE_DEFAULT para verse en la pantalla de bloqueo. 817 pruebas en verde y verificado en emulador. |
+| v8.5.86 | F14.1 | **Repetir un entreno del historial**: la ficha de una sesión pasada gana «Repetir entrenamiento». Encuentra la rutina por título (también las propias, que comparten el día 18) o por día en sesiones antiguas, arranca en el mismo modo con los mismos ejercicios en el mismo orden y precarga los pesos de aquel día por encima de los recordados; si la rutina se borró, avisa en claro y deja el historial abierto. Las tarjetas dejan de repetir «Día 1 • Día 1: Empuje». `src/lib/repeat-workout.ts` con 4 pruebas y `e2e/repeat-workout.spec.js` 2/2 en móvil; 821 pruebas en Vitest, 13 e2e de diseño/historial y 26 de contraste. |

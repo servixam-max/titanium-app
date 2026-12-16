@@ -19,6 +19,8 @@ import {
   Check,
   FileSpreadsheet,
   Download,
+  RotateCcw,
+  AlertTriangle,
 } from "lucide-react";
 import { Capacitor } from "@capacitor/core";
 import TopAppBar from "@/components/ui/TopAppBar";
@@ -26,7 +28,7 @@ import TopAppBarSpacer from "@/components/ui/TopAppBarSpacer";
 import Ambient from "@/components/ui/Ambient";
 import BottomNav from "@/components/ui/BottomNav";
 import { SkeletonSessionCard } from "@/components/ui/Skeleton";
-import { getSessions, deleteSession, deleteExerciseFromSession, LocalSession } from "@/lib/db";
+import { getSessions, deleteSession, deleteExerciseFromSession, getRoutines, LocalSession } from "@/lib/db";
 import { routines } from "@/lib/data";
 import { useAppStore } from "@/lib/store";
 import { haptics } from "@/lib/haptics";
@@ -40,6 +42,7 @@ import {
 import { TrainingMode } from "@/lib/types";
 import { MAJOR_GROUPS, type MajorGroupKey } from "@/lib/muscle-engine";
 import { formatThousands } from "@/lib/share-summary";
+import { findRoutineForSession, sessionWeights } from "@/lib/repeat-workout";
 import {
   matchesHistoryFilters,
   sessionMajorGroups,
@@ -50,13 +53,14 @@ import {
 
 export default function HistoryPage() {
   const router = useRouter();
-  const { currentUser } = useAppStore();
+  const { currentUser, startWorkout } = useAppStore();
   const [sessions, setSessions] = useState<LocalSession[]>([]);
   const [filterMode, setFilterMode] = useState<TrainingMode | "all">("all");
   const [filterPeriod, setFilterPeriod] = useState<HistoryPeriod>("all");
   const [filterGroup, setFilterGroup] = useState<MajorGroupKey | "all">("all");
   const [search, setSearch] = useState("");
   const [expandedSession, setExpandedSession] = useState<string | null>(null);
+  const [repeatNotice, setRepeatNotice] = useState<{ sessionId: string; routineName?: string } | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
   const [exerciseDeleteConfirm, setExerciseDeleteConfirm] = useState<string | null>(null);
   const [exportState, setExportState] = useState<"idle" | "working" | "success" | "error">("idle");
@@ -100,7 +104,7 @@ export default function HistoryPage() {
       .filter((s) => {
         if (!search.trim()) return true;
         const routine = routines.find((r) => r.day === s.routineId);
-        const routineLabel = routine?.title || `Día ${s.routineId}`;
+        const routineLabel = s.routineName || routine?.title || `Día ${s.routineId}`;
         const query = search.toLowerCase();
         return (
           routineLabel.toLowerCase().includes(query) ||
@@ -181,6 +185,34 @@ export default function HistoryPage() {
       hour: "2-digit",
       minute: "2-digit",
     });
+  };
+
+  const handleRepeatSession = async (session: LocalSession) => {
+    setRepeatNotice(null);
+    try {
+      const customRoutines = await getRoutines(currentUser?.id);
+      const routine = findRoutineForSession(session, routines, customRoutines);
+      if (!routine) {
+        setExpandedSession(session.id);
+        setRepeatNotice({
+          sessionId: session.id,
+          routineName: session.routineName?.trim() || undefined,
+        });
+        return;
+      }
+      const mode: TrainingMode = session.mode === "guided" ? "guided" : "individual";
+      // Mismos ejercicios y orden de la rutina; los pesos de aquel día mandan
+      // sobre los recordados por el store.
+      startWorkout(routine, mode, 0, sessionWeights(session));
+      router.push(mode === "guided" ? "/workout/guided" : "/workout/individual");
+    } catch (err) {
+      console.error("Error repeating session:", err);
+      setExpandedSession(session.id);
+      setRepeatNotice({
+        sessionId: session.id,
+        routineName: session.routineName?.trim() || undefined,
+      });
+    }
   };
 
   const handleDeleteSession = async (sessionId: string) => {
@@ -578,7 +610,11 @@ export default function HistoryPage() {
           ) : (
             filteredSessions.map((session) => {
               const routine = routines.find((r) => r.day === session.routineId);
-              const routineTitle = routine ? `Día ${routine.day} • ${routine.title}` : `Día ${session.routineId}`;
+              // El nombre que guardó la sesión ya trae «Día N: …» en las de
+              // fábrica y el nombre real en las propias; evita «Día 1 • Día 1:».
+              const routineTitle =
+                session.routineName ||
+                (routine ? `Día ${routine.day} • ${routine.title}` : `Día ${session.routineId}`);
               const isExpanded = expandedSession === session.id;
               const durationMins = session.endTime
                 ? Math.round((new Date(session.endTime).getTime() - new Date(session.startTime).getTime()) / 60000)
@@ -601,7 +637,10 @@ export default function HistoryPage() {
                 >
                   {/* Card Header Summary */}
                   <div
-                    onClick={() => setExpandedSession(isExpanded ? null : session.id)}
+                    onClick={() => {
+                      setRepeatNotice(null);
+                      setExpandedSession(isExpanded ? null : session.id);
+                    }}
                     className="p-4 cursor-pointer flex items-center justify-between"
                   >
                     <div className="flex items-start gap-3">
@@ -763,6 +802,32 @@ export default function HistoryPage() {
                             </div>
                           );
                         })}
+                      </div>
+
+                      {/* Repetir sesión (F14.1) */}
+                      <div className="mb-3">
+                        {repeatNotice?.sessionId === session.id && (
+                          <div
+                            role="alert"
+                            className="fx-note-volt mb-3 flex items-start gap-2 p-3 text-[13px] leading-snug"
+                          >
+                            <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--warning)]" />
+                            <span>
+                              {repeatNotice.routineName
+                                ? `La rutina «${repeatNotice.routineName}» ya no está disponible. `
+                                : "La rutina de esta sesión ya no está disponible. "}
+                              Puedes consultar sus ejercicios aquí mismo, en el historial.
+                            </span>
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleRepeatSession(session)}
+                          className="fx-press flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-bold text-black shadow-sm border-primary/40"
+                        >
+                          <RotateCcw className="h-4 w-4" />
+                          Repetir entrenamiento
+                        </button>
                       </div>
 
                       {/* Delete Session Action */}

@@ -36,6 +36,8 @@ interface AppState {
     routine: Routine,
     mode: TrainingMode,
     startExerciseIndex?: number,
+    /** Pesos de una sesión pasada que se repite: mandan sobre los recordados. */
+    prefillWeights?: Record<string, number>,
   ) => void;
   completeSet: (
     exerciseIndex: number,
@@ -221,7 +223,7 @@ export const useAppStore = create<AppState>()(
         });
       },
 
-      startWorkout: (routine, mode, startExerciseIndex = 0) => {
+      startWorkout: (routine, mode, startExerciseIndex = 0, prefillWeights) => {
         const ownerUserId = getActiveUserId() || "xam-seed-id";
         const session: WorkoutSession = {
           ...makeSyncable(ownerUserId),
@@ -258,6 +260,14 @@ export const useAppStore = create<AppState>()(
             rememberedWeights[ex.id] = lastWeights[ex.id];
           }
         });
+        // Repetir una sesión del historial: los pesos de aquel día tienen
+        // prioridad sobre el último peso recordado.
+        if (prefillWeights) {
+          routine.exercises.forEach((ex) => {
+            const weight = prefillWeights[ex.id];
+            if (typeof weight === "number" && weight > 0) rememberedWeights[ex.id] = weight;
+          });
+        }
 
         set({
           activeWorkout: {
