@@ -678,7 +678,7 @@ Estas tareas miran el artefacto, no el código fuente.
   espacio liberado y 0 peticiones de cámara. `design-system` y `contrast` de
   `/weight` en verde en los dos temas.)*
 
-- [ ] **F13.5** **Un objetivo semanal de volumen, no solo diario**: ahora se ve
+- [x] **F13.5** **Un objetivo semanal de volumen, no solo diario**: ahora se ve
   el volumen por sesión y por mes, pero no si la semana va como debía. Nueva
   tarjeta en Estadísticas con el volumen efectivo de la semana en curso frente a
   la media de las cuatro anteriores, con el mismo reparto por grupo muscular y
@@ -686,6 +686,17 @@ Estas tareas miran el artefacto, no el código fuente.
   `accumulateMuscleStats` para no duplicar el cálculo.
   *(Criterio: las cifras coinciden con la comparativa mensual y el aviso no sale
   los días de descanso ni en semanas sin historial.)*
+  *(v8.5.73 · tarjeta «Objetivo Semanal» en Estadísticas, entre el mapa de
+  constancia y la gráfica de récords: volumen efectivo de la semana en curso
+  (lunes-domingo en hora local) frente a la media de las cuatro semanas
+  anteriores, dos barras por grupo muscular (pecho, espalda, hombros, brazos,
+  piernas y core) y aviso ámbar cuando la semana va por debajo del 60 % en los
+  dos últimos días. No avisa en descanso obligatorio (sí en el opcional del
+  sábado) y las semanas sin entreno no cuentan como cero en la media; sin
+  historial no hay media ni aviso. Lógica pura en `src/lib/weekly-goal.ts`
+  (26 pruebas) y `src/components/ui/WeeklyGoal.tsx` (9), **35 pruebas** nuevas
+  (**775** en Vitest) y `e2e/weekly-goal.spec.js` **10/10** en escritorio y móvil
+  con auditoría de contraste a pie de píxel en los dos temas.)*
 
 - [ ] **F13.6** **El entreno se controla sin sacar el móvil del bolsillo**: con
   la pantalla bloqueada no hay forma de pasar de serie ni de saltar el descanso.
@@ -776,3 +787,5 @@ justo debajo y se documenta el motivo.
 | v8.5.70 | F13.2 | **Las calorías del entreno llegan a Health Connect, detrás de un interruptor**: Ajustes → Salud, apagado por defecto; al encenderlo se pide el permiso de escritura y, si se deniega o se revoca después, vuelve a apagado con un aviso claro sin tocar el entreno. Al terminar una sesión se escribe el ejercicio (tipo, inicio, fin y título) y las calorías estimadas con MET y el último peso del usuario, de forma idempotente por el id de la sesión. Puente nativo propio (`HealthConnectPlugin` → `HealthConnectBridge`) con alias de Android 14+ y pantalla de privacidad. 10 pruebas de `calorias.ts` y 10 de `health-connect.ts` (**702** en Vitest), `assembleDebug` en verde y verificado en emulador Android 16: tras «Día 1: Empuje» el plugin responde `ok:true` con dos `recordIds` y Health Connect lo lista como «9:05–9:06 · FORTIXAM · Strength training · Día 1: Empuje» con 3 kcal. |
 | v8.5.71 | F13.3 | **El historial se abre en una hoja de cálculo**: nuevo «Exportar a CSV» en el Historial, con el número de series que se van a exportar. Una fila por serie —fecha, hora, rutina, modo, ejercicio, número de serie, peso, reps, RPE, volumen y si se completó—, en el mismo orden y con los mismos filtros que la lista (modo, periodo, grupo y búsqueda). `src/lib/history-csv.ts` decide el archivo sin React: separador `;` y coma decimal española (lo que espera Excel en español), BOM UTF-8 para que los acentos no se rompan, CRLF y escapado RFC 4180, con neutralización de fórmulas; si una serie no guardó las reps, usa las prescritas del catálogo. Se guarda y comparte por la misma ruta nativa que la copia de seguridad (`saveTextFileViaShare`, extraído de `backup-save.ts`) y en web descarga con `Blob`. **19 pruebas** nuevas (**721** en Vitest) y e2e `history-csv.spec.js` **4/4** en escritorio y móvil: descarga real, BOM comprobado byte a byte, cabecera de 11 columnas, `62,5` y `500` en su fila, y filtro Pecho que deja solo sus 2 series. El archivo descargado se validó con un lector CSV (UTF-8 con BOM, CRLF, 11 columnas, acentos intactos). `design-system` **22/22** y `contrast` **52/52**, `/history` incluida en ambos temas. |
 | v8.5.72 | F13.4 | **Fotos de progreso con comparador**: Control de Peso gana una tarjeta con una foto por fecha, tomada con la cámara o elegida de la galería. La cámara solo se abre al tocar «Hacer foto» (`input[type=file][capture]` → app de cámara del sistema; FORTIXAM no declara permiso de cámara ni llama a `getUserMedia`), y la foto se comprime en el móvil antes de guardarla —1280 px de lado, JPEG al 72 %—: en el e2e, 1500×2000 queda en 960×1280 y ocupa menos que el original. El comparador pone la fecha más antigua y la más reciente lado a lado (o las que se elijan con los selectores) con la diferencia de peso y los días —«−4,1 kg en 27 días», 80,1 → 76,0 kg—, rellenando el peso de cada fecha desde los pesajes. Las fotos viven en su propia base IndexedDB (`fortixam-progress-photos`), separadas de la base sincronizada: no se suben, no entran en la copia de seguridad y borrar una la elimina de verdad, con el contador de espacio bajando. `src/lib/progress-photos.ts` (helpers puros + almacén) y `src/lib/photo-compress.ts`; **19 pruebas** nuevas (**740** en Vitest) y `e2e/progress-photos.spec.js` **4/4** en escritorio y móvil, con `design-system` y `contrast` de `/weight` en verde en los dos temas. |
+| v8.5.73 | F13.5 | **Objetivo semanal de volumen**: nueva tarjeta «Objetivo Semanal» en Estadísticas que compara el volumen efectivo de la semana en curso con la media de las cuatro semanas anteriores, con dos barras por grupo muscular y aviso ámbar cuando la semana va por debajo del 60 % a falta de dos días (nunca en descanso obligatorio). Las semanas sin entreno no cuentan como cero. `src/lib/weekly-goal.ts` + `WeeklyGoal.tsx`, **35 pruebas** nuevas (775 en Vitest) y `e2e/weekly-goal.spec.js`. |
+| v8.5.74–v8.5.84 | — | Rediseño visual completo fuera del plan diario («Cartel deportivo», Aurora/WebGL, piel transversal, ficha de usuario): ver `docs/roadmap-visual.md`. |
