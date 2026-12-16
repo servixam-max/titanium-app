@@ -1,7 +1,18 @@
 {
-  "generatedAt": "2026-12-16T09:50:40.951Z",
+  "generatedAt": "2026-12-16T12:03:23.502Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
+    {
+      "version": "8.5.86",
+      "name": "FORTIXAM v8.5.86",
+      "publishedAt": "2026-12-16T12:03:23.000Z",
+      "notes": [
+        "docs: plan diario — F13.6 v8.5.85",
+        "docs: plan diario — abre la Fase 14 (repetir, estancamiento, iconos, CI visual, cuenta atrás y rutinas exportables)",
+        "feat(historial): repetir un entreno con sus pesos y aviso si la rutina se borró"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.86"
+    },
     {
       "version": "8.5.85",
       "name": "FORTIXAM v8.5.85",
@@ -102,15 +113,6 @@
         "fix(tactil): la app deja de hundirse y de vibrar al pulsar"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.75"
-    },
-    {
-      "version": "8.5.74",
-      "name": "FORTIXAM v8.5.74",
-      "publishedAt": "2026-12-15T10:06:21.000Z",
-      "notes": [
-        "feat(inicio): una sola decision y plan visual del equipo"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.74"
     }
   ]
 }
