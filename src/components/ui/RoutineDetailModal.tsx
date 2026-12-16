@@ -259,7 +259,7 @@ export default function RoutineDetailModal({
             </div>
 
             {/* Sticky Bottom Action Bar - completely above any navbar */}
-            <div className="p-4 bg-white/95 dark:bg-[#0d101a]/95 backdrop-blur-md border-t border-slate-200 dark:border-white/10 flex-shrink-0 flex gap-2 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg z-30">
+            <div className="safe-bottom-pad flex flex-shrink-0 gap-2 border-t border-slate-200 bg-white/95 p-4 backdrop-blur-md shadow-lg dark:border-white/10 dark:bg-[#0d101a]/95 z-30">
               <button
                 onClick={() => handleStartWorkoutFlow(0)}
                 className="w-full h-14 bg-primary hover:brightness-105 text-black font-bold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md border-primary/40 transition-all cursor-pointer"

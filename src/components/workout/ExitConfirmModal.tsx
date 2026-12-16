@@ -5,9 +5,15 @@ import SectionTitle from "@/components/ui/SectionTitle";
 
 interface ExitConfirmModalProps {
   open: boolean;
-  onSave: () => void;
+  onSave?: () => void;
   onCancel: () => void;
   onContinue: () => void;
+  title?: string;
+  description?: string;
+  saveLabel?: string;
+  cancelLabel?: string;
+  /** En la home no hay progreso que guardar: solo cancelar o seguir. */
+  showSave?: boolean;
 }
 
 export default function ExitConfirmModal({
@@ -15,27 +21,37 @@ export default function ExitConfirmModal({
   onSave,
   onCancel,
   onContinue,
+  title = "¿Salir del entreno?",
+  description = "Puedes guardar el progreso realizado o cancelar el entrenamiento.",
+  saveLabel = "Guardar y salir",
+  cancelLabel = "Cancelar entreno",
+  showSave = true,
 }: ExitConfirmModalProps) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[70] bg-background/95 backdrop-blur-sm flex flex-col items-center justify-center px-6">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className="safe-top-pad safe-bottom-pad fixed inset-0 z-[70] flex flex-col items-center justify-center bg-background/95 px-6 backdrop-blur-sm"
+    >
       <div className="w-full max-w-sm fx-card-raised rounded-3xl p-6 shadow-2xl">
         <SectionTitle align="center" className="mb-2">
-          ¿Salir del entreno?
+          {title}
         </SectionTitle>
-        <p className="text-zinc-400 text-center mb-6 text-sm">
-          Puedes guardar el progreso realizado o cancelar el entrenamiento.
-        </p>
+        <p className="text-zinc-400 text-center mb-6 text-sm">{description}</p>
         <div className="space-y-2.5">
-          <PrimaryButton onClick={onSave}>Guardar y salir</PrimaryButton>
+          {showSave && onSave && (
+            <PrimaryButton onClick={onSave}>{saveLabel}</PrimaryButton>
+          )}
           <PrimaryButton variant="danger" onClick={onCancel}>
-            Cancelar entreno
+            {cancelLabel}
           </PrimaryButton>
           <button
             type="button"
             onClick={onContinue}
-            className="w-full py-3 text-center text-sm font-bold text-zinc-400 hover:text-white"
+            className="fx-press flex h-12 w-full items-center justify-center rounded-xl text-[15px] font-bold text-[color:var(--text-secondary)] transition-colors hover:text-foreground"
           >
             Continuar entrenando
           </button>

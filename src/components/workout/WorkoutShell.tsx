@@ -50,8 +50,8 @@ export default function WorkoutShell({
       {/* Header — can be collapsed in focus mode */}
       <header
         className={cn(
-          "flex-shrink-0 border-b border-slate-200 dark:border-white/10 flex items-center justify-between px-4 bg-background/90 backdrop-blur-md z-50 transition-all duration-300",
-          focusMode ? "min-h-[52px] py-1 bg-slate-100/90 dark:bg-black/60" : "h-[56px]"
+          "safe-top flex-shrink-0 border-b border-slate-200 dark:border-white/10 flex items-center justify-between px-4 bg-background/90 backdrop-blur-md z-50 transition-all duration-300",
+          focusMode ? "fx-workout-bar--focus py-1 bg-slate-100/90 dark:bg-black/60" : "fx-workout-bar"
         )}
       >
         {showBack ? (
@@ -131,7 +131,7 @@ export default function WorkoutShell({
       </main>
 
       {footer && (
-        <footer className="flex-shrink-0 px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-2 bg-background border-t border-slate-200 dark:border-white/10 z-50">
+        <footer className="safe-bottom-pad flex-shrink-0 px-4 pt-2 bg-background border-t border-slate-200 dark:border-white/10 z-50">
           {footer}
         </footer>
       )}

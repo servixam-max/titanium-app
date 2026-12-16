@@ -705,13 +705,41 @@ body {
   min-width: 48px;
 }
 
-/* Safe area helpers */
+/* Safe area helpers.
+   Capacitor 8 (SystemBars) inyecta --safe-area-inset-* en :root; en el
+   navegador/WebView antiguo se usa env(). Antes solo se leía env(), que en
+   Android con edge-to-edge devolvía 0 y la barra de estado se comía la
+   cabecera. */
 .safe-top {
-  padding-top: env(safe-area-inset-top, 0px);
+  padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
 }
 
 .safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-top-pad {
+  padding-top: max(1rem, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+
+.safe-bottom-pad {
+  padding-bottom: max(1rem, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+
+.safe-bottom-nav {
+  bottom: max(10px, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+
+.fx-appbar-spacer {
+  height: calc(48px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+
+.fx-workout-bar {
+  min-height: calc(56px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+
+.fx-workout-bar--focus {
+  min-height: calc(52px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
 }
 
 /* Timer circle animation */

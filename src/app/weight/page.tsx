@@ -14,7 +14,6 @@ import {
   Activity,
 } from "lucide-react";
 import TopAppBar from "@/components/ui/TopAppBar";
-import TopAppBarSpacer from "@/components/ui/TopAppBarSpacer";
 import Ambient from "@/components/ui/Ambient";
 import BottomNav from "@/components/ui/BottomNav";
 import { SkeletonWeightEntry } from "@/components/ui/Skeleton";
@@ -309,7 +308,6 @@ export default function WeightPage() {
       <Ambient />
       <TopAppBar title="FORTIXAM" showBack backHref="/" showSettings />
 
-      <TopAppBarSpacer />
 
       <main className="relative z-10 w-full px-4 pt-4 flex flex-col gap-5 max-w-lg mx-auto">
         {/* Header with User Info */}

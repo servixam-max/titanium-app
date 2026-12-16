@@ -212,7 +212,7 @@ export default function UpdateChecker() {
   };
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-scrim/70 backdrop-blur-sm">
+    <div className="safe-top-pad safe-bottom-pad fixed inset-0 z-[200] flex items-center justify-center p-4 bg-scrim/70 backdrop-blur-sm">
       <div className="bg-white fx-surface border-slate-200 dark:border-primary/50 rounded-3xl p-6 w-full max-w-sm shadow-xl dark:shadow-[0_0_40px_rgba(0,245,155,0.25)] animate-fade-in-up relative overflow-hidden max-h-[88dvh] overflow-x-hidden overflow-y-auto" data-testid="update-dialog">
         {/* Glow effect */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-40 bg-primary/15 rounded-full blur-[60px] pointer-events-none" />

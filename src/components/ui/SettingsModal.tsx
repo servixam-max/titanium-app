@@ -405,7 +405,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
             aria-labelledby="settings-title"
           >
             {/* Header */}
-            <div className="sticky top-0 bg-white/95 dark:bg-[#0d101a]/95 backdrop-blur-md border-b border-slate-200 dark:border-white/10 p-container-padding flex items-center justify-between z-10">
+            <div className="safe-top sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white/95 p-container-padding backdrop-blur-md dark:border-white/10 dark:bg-[#0d101a]/95">
               <div className="flex items-center gap-3">
                 <Settings className="w-5 h-5 text-primary hidden md:block" />
                 <h2

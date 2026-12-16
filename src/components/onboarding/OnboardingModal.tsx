@@ -181,13 +181,13 @@ export default function OnboardingModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-[9998] bg-background/95 backdrop-blur-2xl flex items-center justify-center p-4">
+    <div className="safe-top-pad safe-bottom-pad fixed inset-0 z-[9998] flex items-center justify-center bg-background/95 p-4 backdrop-blur-2xl">
       <div className="w-full max-w-md glass-panel p-6 sm:p-8 flex flex-col gap-6">
         <div className="flex items-center justify-between">
           <button
             disabled={step === 0}
             onClick={() => setStep(step - 1)}
-            className="p-2 rounded-xl hover:bg-inset-soft disabled:opacity-0 transition-colors"
+            className="fx-press flex h-11 w-11 items-center justify-center rounded-xl transition-colors hover:bg-inset-soft disabled:opacity-0"
           >
             <ArrowLeft className="w-5 h-5 text-text-secondary" />
           </button>

@@ -55,6 +55,17 @@ export function applyTheme(theme: AppTheme): void {
     metaThemeColor.setAttribute("content", isDark ? DARK_THEME_COLOR : LIGHT_THEME_COLOR);
   }
 
+  // En Android (Capacitor 8) los iconos de la barra de estado deben contrastar
+  // con la cabecera: claros sobre tema oscuro y oscuros sobre tema claro.
+  const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+  if (cap?.isNativePlatform?.()) {
+    void import("@capacitor/core")
+      .then(({ SystemBars, SystemBarsStyle }) =>
+        SystemBars.setStyle({ style: isDark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }),
+      )
+      .catch(() => {});
+  }
+
   // Attach system listener once if in system mode
   if (theme === "system" && !systemListenerAttached && window.matchMedia) {
     systemListenerAttached = true;

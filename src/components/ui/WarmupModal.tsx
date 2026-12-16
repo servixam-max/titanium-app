@@ -21,7 +21,7 @@ export default function WarmupModal({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[120] flex flex-col items-center justify-center p-4">
+        <div className="safe-top-pad safe-bottom-pad fixed inset-0 z-[120] flex flex-col items-center justify-center p-4">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}

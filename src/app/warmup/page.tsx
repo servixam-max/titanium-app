@@ -12,7 +12,6 @@ import {
   Dumbbell,
 } from "lucide-react";
 import TopAppBar from "@/components/ui/TopAppBar";
-import TopAppBarSpacer from "@/components/ui/TopAppBarSpacer";
 import { useAppStore } from "@/lib/store";
 import { warmUpExercises } from "@/lib/data";
 import {
@@ -190,7 +189,6 @@ function WarmupContent() {
         showVolume
       />
 
-      <TopAppBarSpacer />
 
       {/* Post-Warmup Rest Fullscreen Screen */}
       {phase === "post_rest" ? (
@@ -248,7 +246,7 @@ function WarmupContent() {
             </div>
           </div>
 
-          <div className="w-full max-w-sm space-y-3 pb-[env(safe-area-inset-bottom,0px)]">
+          <div className="safe-bottom w-full max-w-sm space-y-3">
             <button
               onClick={handleSkipToWorkout}
               className="fx-press flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary text-[15px] font-bold text-black shadow-md border-primary/40 transition-colors hover:brightness-105 cursor-pointer"
@@ -431,7 +429,7 @@ function WarmupContent() {
           </div>
 
           {/* Action Footer */}
-          <footer className="flex-shrink-0 px-4 pb-[env(safe-area-inset-bottom,0px)] pt-2 bg-white dark:bg-[#0A0B10]">
+          <footer className="safe-bottom flex-shrink-0 px-4 pt-2 bg-white dark:bg-[#0A0B10]">
             <div className="flex gap-2.5">
               <button
                 onClick={() => setShowExitConfirm(true)}
@@ -496,8 +494,24 @@ function WarmupContent() {
       {/* Exit confirmation modal */}
       <ExitConfirmModal
         open={showExitConfirm}
+        title="¿Salir del calentamiento?"
+        description={
+          redirectAfter.startsWith("/workout")
+            ? "Puedes empezar el entrenamiento sin terminar el calentamiento o cancelar y volver al inicio."
+            : "Puedes saltar el calentamiento y volver al inicio cuando quieras."
+        }
+        saveLabel={
+          redirectAfter.startsWith("/workout")
+            ? "Empezar entrenamiento"
+            : "Saltar calentamiento"
+        }
+        cancelLabel="Cancelar y volver al inicio"
         onSave={handleSkipToWorkout}
-        onCancel={handleSkipToWorkout}
+        onCancel={() => {
+          useAppStore.getState().cancelWorkout();
+          setShowExitConfirm(false);
+          router.push("/");
+        }}
         onContinue={() => setShowExitConfirm(false)}
       />
     </div>

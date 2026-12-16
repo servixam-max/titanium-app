@@ -24,7 +24,6 @@ import {
 } from "lucide-react";
 import { Capacitor } from "@capacitor/core";
 import TopAppBar from "@/components/ui/TopAppBar";
-import TopAppBarSpacer from "@/components/ui/TopAppBarSpacer";
 import Ambient from "@/components/ui/Ambient";
 import BottomNav from "@/components/ui/BottomNav";
 import { SkeletonSessionCard } from "@/components/ui/Skeleton";
@@ -299,7 +298,6 @@ export default function HistoryPage() {
       <Ambient />
       <TopAppBar title="FORTIXAM" showBack backHref="/" showSettings />
 
-      <TopAppBarSpacer />
 
       <main className="relative z-10 w-full px-4 pt-4 flex flex-col gap-5 max-w-lg mx-auto">
         {/* Header Title with User Chip */}

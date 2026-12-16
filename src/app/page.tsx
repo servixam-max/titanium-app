@@ -23,7 +23,6 @@ import RoutineDetailModal from "@/components/ui/RoutineDetailModal";
 import ExerciseDetailModal from "@/components/ui/ExerciseDetailModal";
 import ExerciseGridCard from "@/components/ui/ExerciseGridCard";
 import TopAppBar from "@/components/ui/TopAppBar";
-import TopAppBarSpacer from "@/components/ui/TopAppBarSpacer";
 import Ambient from "@/components/ui/Ambient";
 import BottomNav from "@/components/ui/BottomNav";
 import ExerciseSearchBar, { MuscleCategory, EquipmentFilter } from "@/components/ui/ExerciseSearchBar";
@@ -274,11 +273,9 @@ export default function Dashboard() {
 
       <TopAppBar title="FORTIXAM" showSettings />
 
-      <TopAppBarSpacer />
 
-      {/* El hueco de la TopAppBar fija lo reserva `TopAppBarSpacer` (48 px).
-          No se suma padding aquí: duplicaba el espacio y dejaba el saludo 56 px
-          más abajo de lo necesario. */}
+      {/* La TopAppBar fija reserva su propio hueco (48 px + barra de estado).
+          No se añade otro espaciador: duplicaba el hueco y bajaba el saludo. */}
       <main className="relative z-10 flex flex-1 flex-col gap-5 px-5 pb-28">
         <DashboardHeader
           user={currentUser}

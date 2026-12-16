@@ -34,7 +34,7 @@ const variantClasses: Record<TopAppBarVariant, string> = {
   workout: "glass-titanium",
 };
 
-export const topAppBarHeightClass = "h-touch-target-min";
+export const topAppBarHeightClass = "min-h-[48px]";
 
 export default function TopAppBar({
   title,
@@ -159,12 +159,7 @@ export default function TopAppBar({
         </div>
       </header>
 
-      {withSpacer && (
-        <div
-          className={`w-full ${topAppBarHeightClass} safe-top`}
-          aria-hidden="true"
-        />
-      )}
+      {withSpacer && <div className="fx-appbar-spacer w-full" aria-hidden="true" />}
 
       <SettingsModal
         isOpen={settingsOpen}

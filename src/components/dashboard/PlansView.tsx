@@ -387,7 +387,7 @@ export default function PlansView({
 
       {/* Modal Coach IA */}
       {showCoachModal && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-scrim/70 backdrop-blur-sm animate-fade-in">
+        <div className="safe-top-pad safe-bottom-pad fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-scrim/70 backdrop-blur-sm animate-fade-in">
           <div className="relative w-full max-w-md rounded-[14px] border-[color:var(--volt)]/50 fx-card p-6 shadow-xl dark:shadow-[0_0_40px_rgba(201,242,39,0.18)] max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setShowCoachModal(false)}

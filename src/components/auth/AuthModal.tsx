@@ -274,7 +274,7 @@ export default function AuthModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-scrim/70 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div className="safe-top-pad safe-bottom-pad fixed inset-0 z-[9999] flex items-center justify-center bg-scrim/70 p-4 backdrop-blur-md overflow-y-auto">
       <div className="fx-card-raised relative my-auto flex w-full max-w-md flex-col overflow-hidden p-6 sm:p-8">
         {/* Ambient Glows */}
         <div className="absolute -top-16 -left-16 w-48 h-48 bg-primary/10 rounded-full blur-[70px] pointer-events-none" />

@@ -154,7 +154,7 @@ export default function RestTimer() {
   };
 
   return (
-    <div className="fixed inset-0 z-[60] bg-background/98 backdrop-blur-md flex flex-col justify-between p-4 overflow-hidden">
+    <div className="safe-top-pad safe-bottom-pad fixed inset-0 z-[60] flex flex-col justify-between overflow-hidden bg-background/98 p-4 backdrop-blur-md">
       {/* Top Navigation Bar */}
       <header className="flex-shrink-0 h-[56px] flex items-center justify-between px-2 w-full z-20">
         <button

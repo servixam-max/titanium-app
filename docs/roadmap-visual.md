@@ -107,6 +107,14 @@ principales visibles sin scroll.
   control segmentado de 44 px. Nuevas dependencias: `gsap`, `@gsap/react`,
   `@number-flow/react`. Nada se agranda al pulsar y todo el movimiento se apaga
   con `prefers-reduced-motion`.
+- **V6.5 · Barra de estado y cancelar entreno** (hecho): la app lee los insets
+  de Capacitor 8 (`--safe-area-inset-*`, con `env()` como respaldo) en lugar de
+  solo `env()`. La cabecera, el espaciador, la pantalla de entreno, Ajustes,
+  modales y el pie de página respetan la barra de estado y la de gestos; se
+  elimina el doble espaciador de la home. El banner de entreno activo gana un
+  botón de cancelar con confirmación, y el modal del calentamiento cancela de
+  verdad (antes «Cancelar entreno» arrancaba el entreno). Los iconos de la barra
+  de estado siguen al tema claro/oscuro (`SystemBars`).
 - **V6.4 · Botones y pestañas a tamaño táctil** (hecho): auditoría de todos
   los controles a 390 px. El calentamiento sube sus botones a 48 px con texto
   de 13–15 px; el visor 3D de Estadísticas separa vista, herramientas y periodo

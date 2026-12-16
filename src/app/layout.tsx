@@ -51,7 +51,8 @@ export const viewport: Viewport = {
   // De borde a borde: sin esto el WebView no cubre la zona de la barra de
   // gestos de Android (quedan ~63 px muertos abajo) y el gesto lateral del
   // sistema se come pulsaciones cerca del borde. Con `cover`, la app recibe
-  // los insets reales y los gestiona con env(safe-area-inset-*).
+  // los insets reales y los gestiona con --safe-area-inset-* (Capacitor 8) o
+  // env(safe-area-inset-*) como respaldo.
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0A0B10" },
