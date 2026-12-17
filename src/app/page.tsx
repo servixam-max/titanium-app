@@ -596,6 +596,7 @@ export default function Dashboard() {
       <ExerciseDetailModal
         exercise={selectedExerciseForModal}
         isOpen={Boolean(selectedExerciseForModal)}
+        sessions={sessionsList.length > 0 ? sessionsList : storeSessions}
         onClose={() => setSelectedExerciseForModal(null)}
         onStartExercise={(exercise) => {
           setSelectedExerciseForModal(null);

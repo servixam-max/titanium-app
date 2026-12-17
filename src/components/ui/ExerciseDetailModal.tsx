@@ -1,16 +1,20 @@
 "use client";
 
+import { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Play, Clock, Dumbbell, Activity, Layers } from "lucide-react";
-import { Exercise } from "@/lib/types";
+import { X, Play, Clock, Dumbbell, Activity, Layers, AlertTriangle } from "lucide-react";
+import { Exercise, WorkoutSession } from "@/lib/types";
 import ExerciseImage from "@/components/ui/ExerciseImage";
 import { haptics } from "@/lib/haptics";
+import { getStagnation } from "@/lib/stagnation";
 
 interface ExerciseDetailModalProps {
   exercise: Exercise | null;
   isOpen: boolean;
   onClose: () => void;
   onStartExercise: (exercise: Exercise) => void;
+  /** Historial local del usuario para el aviso de estancamiento (F14.2). */
+  sessions?: WorkoutSession[];
 }
 
 const MUSCLE_NAMES: Record<string, string> = {
@@ -29,7 +33,13 @@ export default function ExerciseDetailModal({
   isOpen,
   onClose,
   onStartExercise,
+  sessions,
 }: ExerciseDetailModalProps) {
+  const stagnation = useMemo(
+    () => (exercise ? getStagnation(sessions ?? [], exercise) : null),
+    [sessions, exercise],
+  );
+
   if (!exercise) return null;
 
   const muscle = MUSCLE_NAMES[exercise.category || ""] || exercise.category || "General";
@@ -106,6 +116,32 @@ export default function ExerciseDetailModal({
                   </span>
                 )}
               </div>
+
+              {/* Aviso de estancamiento (F14.2): tres sesiones con la misma marca */}
+              {stagnation?.stagnant && stagnation.markLabel && stagnation.suggestion && (
+                <div
+                  role="status"
+                  data-testid="exercise-stagnation"
+                  className="flex items-start gap-2.5 rounded-2xl bg-warning-soft px-3.5 py-3"
+                >
+                  <AlertTriangle
+                    className="mt-0.5 h-4 w-4 flex-shrink-0 text-warning"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 flex flex-col gap-1">
+                    <span className="text-xs font-bold text-warning">
+                      Estancamiento: {stagnation.streak} sesiones seguidas con la misma marca
+                    </span>
+                    <span className="text-xs text-slate-700 dark:text-zinc-200">
+                      {stagnation.markLabel}.{" "}
+                      <strong className="font-semibold text-slate-900 dark:text-white">
+                        {stagnation.suggestion.title}:
+                      </strong>{" "}
+                      {stagnation.suggestion.detail}
+                    </span>
+                  </div>
+                </div>
+              )}
 
               {/* Key Specs Pills */}
               <div className="grid grid-cols-3 gap-2 py-1">
