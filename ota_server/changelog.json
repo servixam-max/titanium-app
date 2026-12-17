@@ -1,11 +1,20 @@
 {
-  "generatedAt": "2026-12-16T13:04:26.004Z",
+  "generatedAt": "2026-12-17T08:04:19.425Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.89",
+      "name": "FORTIXAM v8.5.89",
+      "publishedAt": "2026-12-17T08:04:18.000Z",
+      "notes": [
+        "feat(entreno): aviso de estancamiento en la ficha del ejercicio"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.89"
+    },
+    {
       "version": "8.5.88",
       "name": "FORTIXAM v8.5.88",
-      "publishedAt": "2026-12-16T13:04:25.000Z",
+      "publishedAt": "2026-12-16T13:04:26.000Z",
       "notes": [
         "fix(ui): barra de estado segura y cancelar entrenamiento"
       ],
@@ -103,15 +112,6 @@
         "feat(visual+voz): reflejos de material, tilt del hero y locuciones Phonon"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.78"
-    },
-    {
-      "version": "8.5.77",
-      "name": "FORTIXAM v8.5.77",
-      "publishedAt": "2026-12-15T12:27:06.000Z",
-      "notes": [
-        "feat(visual): fondo WebGL, hero cinematografico y GSAP"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.77"
     }
   ]
 }
