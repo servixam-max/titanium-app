@@ -733,13 +733,21 @@ Estas tareas miran el artefacto, no el código fuente.
   sesión precargados y, si la rutina se borró, muestra un aviso claro sin salir
   del historial. 4 pruebas de lógica, 2 e2e y capturas reales.)*
 
-- [ ] **F14.2** **Aviso de estancamiento**: si un ejercicio lleva tres sesiones
+- [x] **F14.2** **Aviso de estancamiento**: si un ejercicio lleva tres sesiones
   seguidas con el mismo peso y las mismas repeticiones, la app debe decirlo en
   la ficha del ejercicio con una sugerencia concreta (subir una serie, bajar
   peso y subir reps, cambiar el rango). Se calcula con el historial local, sin
   red, y no debe saltar en ejercicios con menos de tres registros.
   *(Criterio: tres sesiones idénticas muestran el aviso; añadir una serie lo
   quita; no sale con menos de tres datos.)*
+  *(v8.5.89 · `src/lib/stagnation.ts` compara la marca completa de cada sesión
+  —peso, repeticiones y número de series— desde la más reciente hacia atrás; la
+  ficha del ejercicio del catálogo muestra la marca repetida y una sugerencia
+  concreta: subir una serie si está en el tope del rango, bajar peso y subir
+  repeticiones si está dentro y cambiar el rango a la cuarta sesión igual.
+  Reconoce el ejercicio por id o nombre, ignora sesiones a medias y no avisa
+  con menos de tres registros. 14 pruebas de lógica, 4 de componente y 3 e2e en
+  escritorio y móvil.)*
 
 - [ ] **F14.3** **Iconografía coherente**: el cuestionario del coach sigue
   mezclando emojis con iconos de lucide. Debe quedarse un solo grosor y tamaño
@@ -859,3 +867,4 @@ justo debajo y se documenta el motivo.
 | v8.5.86 | F14.1 | **Repetir un entreno del historial**: la ficha de una sesión pasada gana «Repetir entrenamiento». Encuentra la rutina por título (también las propias, que comparten el día 18) o por día en sesiones antiguas, arranca en el mismo modo con los mismos ejercicios en el mismo orden y precarga los pesos de aquel día por encima de los recordados; si la rutina se borró, avisa en claro y deja el historial abierto. Las tarjetas dejan de repetir «Día 1 • Día 1: Empuje». `src/lib/repeat-workout.ts` con 4 pruebas y `e2e/repeat-workout.spec.js` 2/2 en móvil; 821 pruebas en Vitest, 13 e2e de diseño/historial y 26 de contraste. |
 | v8.5.87 | — | **Botones y pestañas a tamaño táctil**: auditoría de controles a 390 px y arreglo de todos los que quedaban por debajo de 44 px, recortados o fuera de pantalla. Calentamiento con botones de 48 px y textos 13–15 px; visor 3D de Estadísticas con filas separadas y pestañas «Semana/Mes/Total» completas; Logros envuelve sus filtros; Historial, Ejercicios, Planes y Crear envuelven chips y suben a 44 px; cabecera, Ajustes, entreno y acceso con objetivos de 44×44. Nueva guarda `e2e/controles-tamano.spec.js` (1 prueba, 28 s) que recorre rutas, pestañas, Ajustes, entrenos y acceso. 821 pruebas en Vitest, 15 e2e de diseño/historial/repetición y 26 de contraste. |
 | v8.5.88 | — | **Barra de estado y cancelar entrenamiento**: la web lee los insets de Capacitor 8 (`--safe-area-inset-*`) y no solo `env()`, y la cabecera/espaciador/entreno/Ajustes/modales/pies respetan la barra de estado y la de gestos (se elimina el doble espaciador de la home). El banner de entreno activo añade botón de cancelar con confirmación; el modal del calentamiento cancela de verdad y vuelve al inicio; los iconos de la barra de estado siguen al tema (`SystemBars`). Guarda `e2e/area-segura-y-cancelar.spec.js` (2 pruebas) con inset superior simulado de 28 px. 821 Vitest, 18 e2e de área segura/controles/diseño/historial/repetición y 26 de contraste. |
+| v8.5.89 | F14.2 | **Aviso de estancamiento**: la ficha del ejercicio del catálogo avisa cuando lleva tres sesiones seguidas con la misma marca (mismo peso, mismas repeticiones y mismo número de series) y propone un ajuste concreto — subir una serie si está en el tope del rango, bajar peso y subir repeticiones si está dentro, o cambiar el rango a la cuarta sesión igual. Se calcula con el historial local (sin red), reconoce el ejercicio por id o nombre aunque cambie el día de la rutina, ignora sesiones a medias, no avisa con menos de tres registros y añadir una serie lo retira. `src/lib/stagnation.ts` (14 pruebas), 4 de componente y `e2e/stagnation-exercise.spec.js` 3/3 en escritorio y móvil; 839 pruebas en Vitest. Capturas reales a 375 px en claro y oscuro. |
