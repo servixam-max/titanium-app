@@ -749,12 +749,20 @@ Estas tareas miran el artefacto, no el código fuente.
   con menos de tres registros. 14 pruebas de lógica, 4 de componente y 3 e2e en
   escritorio y móvil.)*
 
-- [ ] **F14.3** **Iconografía coherente**: el cuestionario del coach sigue
+- [x] **F14.3** **Iconografía coherente**: el cuestionario del coach sigue
   mezclando emojis con iconos de lucide. Debe quedarse un solo grosor y tamaño
   óptico en toda la app; los emojis decorativos del cuestionario pasan a iconos
   con el mismo trazo, y las pruebas que cuentan iconos siguen en verde.
   *(Criterio: no queda ningún emoji en la UI salvo avatares y estados de éxito,
   y las pantallas no cambian de retícula.)*
+  *(v8.5.90 · `src/lib/iconografia.ts` define el mapa único de iconos por
+  objetivo, compartido por el cuestionario del coach y el modal de planes; los
+  emojis decorativos de planes, logros, historial, peso, detalle de rutina,
+  constructor, ajustes de voz, día de descanso y resumen del entreno pasan a
+  iconos de lucide con el trazo por defecto (2), y los logros guardan el
+  componente de icono en vez de una cadena. Guard de fuentes en
+  `src/lib/iconografia.test.tsx` (4 pruebas), 843 pruebas en Vitest y
+  `e2e/iconografia.spec.js` 4/4 en escritorio y móvil.)*
 
 - [ ] **F14.4** **Pruebas visuales que sujeten el rediseño**: las capturas de
   referencia a 390 px de las cuatro pantallas clave —Inicio, Hoy, Estadísticas y
@@ -868,3 +876,4 @@ justo debajo y se documenta el motivo.
 | v8.5.87 | — | **Botones y pestañas a tamaño táctil**: auditoría de controles a 390 px y arreglo de todos los que quedaban por debajo de 44 px, recortados o fuera de pantalla. Calentamiento con botones de 48 px y textos 13–15 px; visor 3D de Estadísticas con filas separadas y pestañas «Semana/Mes/Total» completas; Logros envuelve sus filtros; Historial, Ejercicios, Planes y Crear envuelven chips y suben a 44 px; cabecera, Ajustes, entreno y acceso con objetivos de 44×44. Nueva guarda `e2e/controles-tamano.spec.js` (1 prueba, 28 s) que recorre rutas, pestañas, Ajustes, entrenos y acceso. 821 pruebas en Vitest, 15 e2e de diseño/historial/repetición y 26 de contraste. |
 | v8.5.88 | — | **Barra de estado y cancelar entrenamiento**: la web lee los insets de Capacitor 8 (`--safe-area-inset-*`) y no solo `env()`, y la cabecera/espaciador/entreno/Ajustes/modales/pies respetan la barra de estado y la de gestos (se elimina el doble espaciador de la home). El banner de entreno activo añade botón de cancelar con confirmación; el modal del calentamiento cancela de verdad y vuelve al inicio; los iconos de la barra de estado siguen al tema (`SystemBars`). Guarda `e2e/area-segura-y-cancelar.spec.js` (2 pruebas) con inset superior simulado de 28 px. 821 Vitest, 18 e2e de área segura/controles/diseño/historial/repetición y 26 de contraste. |
 | v8.5.89 | F14.2 | **Aviso de estancamiento**: la ficha del ejercicio del catálogo avisa cuando lleva tres sesiones seguidas con la misma marca (mismo peso, mismas repeticiones y mismo número de series) y propone un ajuste concreto — subir una serie si está en el tope del rango, bajar peso y subir repeticiones si está dentro, o cambiar el rango a la cuarta sesión igual. Se calcula con el historial local (sin red), reconoce el ejercicio por id o nombre aunque cambie el día de la rutina, ignora sesiones a medias, no avisa con menos de tres registros y añadir una serie lo retira. `src/lib/stagnation.ts` (14 pruebas), 4 de componente y `e2e/stagnation-exercise.spec.js` 3/3 en escritorio y móvil; 839 pruebas en Vitest. Capturas reales a 375 px en claro y oscuro. |
+| v8.5.90 | F14.3 | **Iconografía coherente**: toda la app usa ya iconos de lucide con el mismo trazo (2) y deja de mezclarlos con emojis del sistema. El cuestionario del coach y el modal de planes comparten un mapa único por objetivo (`src/lib/iconografia.ts`: fuerza, hipertrofia, pérdida de grasa, resistencia y movilidad); los logros guardan el componente de icono en vez de un emoji y pasan a lucide en la lista y en el detalle; también cambian los emojis decorativos del día de descanso, historial, peso, detalle de rutina, constructor, ajustes de voz y consejo del resumen. El texto que se comparte por WhatsApp conserva sus emojis porque no es pantalla de la app. Guard de fuentes (4 pruebas), 843 pruebas en Vitest y `e2e/iconografia.spec.js` 4/4 en escritorio y móvil; capturas reales a 375 px en claro y oscuro. |
