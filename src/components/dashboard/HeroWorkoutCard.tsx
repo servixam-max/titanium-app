@@ -148,7 +148,7 @@ export default function HeroWorkoutCard({
           className="fx-poster-cta fx-press"
         >
           Empezar
-          <ArrowUpRight className="h-6 w-6" strokeWidth={2.4} />
+          <ArrowUpRight className="h-6 w-6" />
         </button>
 
         {routine.exercises.length > 0 && (

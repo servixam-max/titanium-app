@@ -678,14 +678,17 @@ export default function HistoryPage() {
 
                         {/* Metric chips */}
                         <div className="flex items-center gap-2 mt-2">
-                          <span className="text-[12px] font-bold bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md text-slate-700 dark:text-zinc-300">
-                            ⏱️ {durationMins > 0 ? `${durationMins} min` : "< 1 min"}
+                          <span className="inline-flex items-center gap-1 text-[12px] font-bold bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md text-slate-700 dark:text-zinc-300">
+                            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                            {durationMins > 0 ? `${durationMins} min` : "< 1 min"}
                           </span>
-                          <span className="text-[12px] font-bold bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md text-slate-700 dark:text-zinc-300">
-                            💪 {session.exercises.length} ejer.
+                          <span className="inline-flex items-center gap-1 text-[12px] font-bold bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md text-slate-700 dark:text-zinc-300">
+                            <Dumbbell className="h-3.5 w-3.5" aria-hidden="true" />
+                            {session.exercises.length} ejer.
                           </span>
-                          <span className="text-[12px] font-bold bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md text-slate-700 dark:text-zinc-300">
-                            ⚡ {totalSets} series
+                          <span className="inline-flex items-center gap-1 text-[12px] font-bold bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md text-slate-700 dark:text-zinc-300">
+                            <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+                            {totalSets} series
                           </span>
                         </div>
 

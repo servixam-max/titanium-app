@@ -85,10 +85,10 @@ export function generateWorkoutDebrief(
   const tags: WorkoutDebriefResult["tags"] = [];
 
   if (volumeDeltaPercent > 5) {
-    headline = `🔥 ¡Sobrecarga progresiva lograda, ${athleteName}!`;
+    headline = `¡Sobrecarga progresiva lograda, ${athleteName}!`;
     tags.push({ label: `+${volumeDeltaPercent}% Volumen`, variant: "success" });
   } else if (volumeDeltaPercent < -5) {
-    headline = `⚡ Sesión de descarga y velocidad, ${athleteName}`;
+    headline = `Sesión de descarga y velocidad, ${athleteName}`;
     tags.push({ label: `${volumeDeltaPercent}% Carga`, variant: "warning" });
   } else {
     tags.push({ label: "Ritmo Constante", variant: "cyan" });

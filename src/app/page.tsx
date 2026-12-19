@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { SlidersHorizontal, ChevronRight, ChevronDown, CalendarDays } from "lucide-react";
+import { SlidersHorizontal, ChevronRight, ChevronDown, CalendarDays, CloudSun, MoonStar } from "lucide-react";
 import {
   DashboardHeader,
   ActiveWorkoutBanner,
@@ -329,9 +329,11 @@ export default function Dashboard() {
               {hoy.esDescanso && !recommendedRoutine ? (
                 <div className="fx-card flex flex-col gap-3 rounded-2xl p-4">
                   <div className="flex items-center gap-2">
-                    <span aria-hidden="true" className="text-lg">
-                      {hoy.descansoOpcional ? "🌤️" : "😴"}
-                    </span>
+                    {hoy.descansoOpcional ? (
+                      <CloudSun className="h-5 w-5 text-[color:var(--text-secondary)]" aria-hidden="true" />
+                    ) : (
+                      <MoonStar className="h-5 w-5 text-[color:var(--text-secondary)]" aria-hidden="true" />
+                    )}
                     <span className="text-sm font-semibold text-foreground">
                       {hoy.etiqueta}
                     </span>

@@ -19,6 +19,9 @@ import {
   Layers,
   SlidersHorizontal,
   FolderHeart,
+  Zap,
+  X,
+  BicepsFlexed,
 } from "lucide-react";
 import { Exercise, Routine, TrainingMode, MuscleCategory, EquipmentType } from "@/lib/types";
 import { useAppStore } from "@/lib/store";
@@ -830,39 +833,39 @@ export default function CustomWorkoutBuilder({
                               haptics.tick();
                               handleUpdateItem(item.uid, { workSeconds: 20, restSeconds: 10 });
                             }}
-                            className={`flex-shrink-0 px-2.5 py-1 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
+                            className={`inline-flex flex-shrink-0 items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
                               item.workSeconds === 20 && item.restSeconds === 10
                                 ? "bg-rose-500 text-white shadow-sm"
                                 : "bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
                             }`}
                           >
-                            🔥 Tabata 20s / 10s
+                            <Flame className="h-3.5 w-3.5" aria-hidden="true" /> Tabata 20s / 10s
                           </button>
                           <button
                             onClick={() => {
                               haptics.tick();
                               handleUpdateItem(item.uid, { workSeconds: 30, restSeconds: 15 });
                             }}
-                            className={`flex-shrink-0 px-2.5 py-1 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
+                            className={`inline-flex flex-shrink-0 items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
                               item.workSeconds === 30 && item.restSeconds === 15
                                 ? "bg-amber-500 text-white shadow-sm"
                                 : "bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
                             }`}
                           >
-                            ⚡ HIIT 30s / 15s
+                            <Zap className="h-3.5 w-3.5" aria-hidden="true" /> HIIT 30s / 15s
                           </button>
                           <button
                             onClick={() => {
                               haptics.tick();
                               handleUpdateItem(item.uid, { workSeconds: 45, restSeconds: 15 });
                             }}
-                            className={`flex-shrink-0 px-2.5 py-1 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
+                            className={`inline-flex flex-shrink-0 items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
                               item.workSeconds === 45 && item.restSeconds === 15
                                 ? "bg-[var(--volt)] text-[color:var(--volt-ink)] shadow-sm"
                                 : "bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
                             }`}
                           >
-                            💪 45s / 15s
+                            <BicepsFlexed className="h-3.5 w-3.5" aria-hidden="true" /> 45s / 15s
                           </button>
                         </div>
 
@@ -977,9 +980,10 @@ export default function CustomWorkoutBuilder({
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
+                  aria-label="Borrar búsqueda"
                   className="fx-press absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[13px] text-zinc-400 hover:text-white"
                 >
-                  ✕
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </div>

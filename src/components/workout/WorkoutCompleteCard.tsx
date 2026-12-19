@@ -1,6 +1,6 @@
 "use client";
 
-import { Trophy, Clock, Dumbbell, Hash, Calendar, Home, Sparkles } from "lucide-react";
+import { Trophy, Clock, Dumbbell, Hash, Calendar, Home, Sparkles, Lightbulb } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { WorkoutSession } from "@/lib/types";
@@ -285,7 +285,7 @@ export default function WorkoutCompleteCard({
           </p>
 
           <div className="pt-2 border-t border-slate-100 dark:border-white/5 flex items-start gap-2">
-            <span className="text-sm flex-shrink-0">💡</span>
+            <Lightbulb className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" aria-hidden="true" />
             <p className="text-[12px] text-slate-600 dark:text-zinc-400 leading-tight">
               <strong className="text-primary font-bold">Consejo para mañana: </strong>
               {aiDebrief.recommendationTomorrow}

@@ -1,4 +1,26 @@
 import { LocalSession } from "./db";
+import {
+  BadgeCheck,
+  BicepsFlexed,
+  Crown,
+  Dumbbell,
+  Flame,
+  Gauge,
+  Hammer,
+  Mountain,
+  Moon,
+  ShieldCheck,
+  Star,
+  Sunrise,
+  Sword,
+  Swords,
+  Target,
+  Truck,
+  Trophy,
+  Wind,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 
 export interface LevelInfo {
   level: number;
@@ -87,7 +109,7 @@ export function getAthleteLevel(xp: number): {
 
 export interface Achievement {
   id: string;
-  icon: string;
+  icon: LucideIcon;
   title: string;
   description: string;
   category: "streak" | "volume" | "discipline" | "milestone";
@@ -191,7 +213,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
   return [
     {
       id: "first_workout",
-      icon: "🔥",
+      icon: Flame,
       title: "Primera Llama",
       description: "Completa tu primer entrenamiento",
       category: "milestone",
@@ -202,7 +224,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "streak_3",
-      icon: "⚡",
+      icon: Zap,
       title: "Fuego Constante",
       description: "Alcanza una racha de 3 días seguidos",
       category: "streak",
@@ -213,7 +235,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "streak_7",
-      icon: "🛡️",
+      icon: ShieldCheck,
       title: "Hábito de Hierro",
       description: "Entrena 7 días consecutivos sin fallar",
       category: "streak",
@@ -224,7 +246,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "streak_14",
-      icon: "🔱",
+      icon: Swords,
       title: "Espíritu Inquebrantable",
       description: "2 semanas (14 días) continuas de disciplina",
       category: "streak",
@@ -235,7 +257,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "streak_30",
-      icon: "👑",
+      icon: Crown,
       title: "Leyenda de Titanio",
       description: "Racha imparable de 30 días de constancia",
       category: "streak",
@@ -246,7 +268,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "workouts_10",
-      icon: "🎯",
+      icon: Target,
       title: "Dedicación",
       description: "Supera los 10 entrenamientos totales",
       category: "milestone",
@@ -257,7 +279,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "workouts_25",
-      icon: "⚔️",
+      icon: Sword,
       title: "Guerrero Habitual",
       description: "Alcanza las 25 sesiones completadas",
       category: "milestone",
@@ -268,7 +290,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "workouts_50",
-      icon: "🦅",
+      icon: Trophy,
       title: "Cuerpo Forjado",
       description: "50 entrenamientos en tu historial",
       category: "milestone",
@@ -279,7 +301,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "century_sets",
-      icon: "💯",
+      icon: BadgeCheck,
       title: "Centurión del Hierro",
       description: "Completa 100 series totales de esfuerzo",
       category: "milestone",
@@ -290,7 +312,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "custom_routine",
-      icon: "🛠️",
+      icon: Hammer,
       title: "Arquitecto del Titanio",
       description: "Crea o entrena tu propia rutina personalizada",
       category: "milestone",
@@ -301,7 +323,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "tabata_master",
-      icon: "⚡",
+      icon: Zap,
       title: "Furia Tabata",
       description: "Supera una sesión de alta intensidad o Tabata",
       category: "milestone",
@@ -312,7 +334,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "volume_1t",
-      icon: "🏋️",
+      icon: Dumbbell,
       title: "Primer Tonel",
       description: "Mueve 1.000 kg acumulados de carga",
       category: "volume",
@@ -323,7 +345,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "volume_10t",
-      icon: "💪",
+      icon: BicepsFlexed,
       title: "Fuerza Colosal",
       description: "10.000 kg de volumen total levantado",
       category: "volume",
@@ -334,7 +356,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "volume_50t",
-      icon: "🌋",
+      icon: Mountain,
       title: "Titán del Acero",
       description: "50.000 kg acumulados — nivel élite",
       category: "volume",
@@ -345,7 +367,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "ton_single",
-      icon: "🚛",
+      icon: Truck,
       title: "Golpe de Tonelada",
       description: "Supera 1.500 kg en una única sesión",
       category: "volume",
@@ -356,7 +378,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "rep_storm",
-      icon: "🌪️",
+      icon: Wind,
       title: "Tormenta de Reps",
       description: "Ejecuta más de 100 repeticiones en una sola sesión",
       category: "volume",
@@ -367,7 +389,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "early_bird",
-      icon: "🌅",
+      icon: Sunrise,
       title: "Madrugador",
       description: "Entrena antes de las 8:00 AM",
       category: "discipline",
@@ -378,7 +400,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "night_owl",
-      icon: "🌙",
+      icon: Moon,
       title: "Guerrero Nocturno",
       description: "Entrena después de las 21:00 PM",
       category: "discipline",
@@ -389,7 +411,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "weekend_warrior",
-      icon: "🌟",
+      icon: Star,
       title: "Fin de Semana Imparable",
       description: "Entrena un sábado o domingo sin excusas",
       category: "discipline",
@@ -400,7 +422,7 @@ export function computeAchievements(sessions: LocalSession[], currentStreak: num
     },
     {
       id: "speed_demon",
-      icon: "⏱️",
+      icon: Gauge,
       title: "Sesión Relámpago",
       description: "Entrenamiento completado en 25 minutos o menos",
       category: "discipline",

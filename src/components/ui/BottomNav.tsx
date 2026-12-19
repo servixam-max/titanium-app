@@ -49,7 +49,6 @@ export default function BottomNav() {
               <Icon
                 className="fx-nav-icon w-5 h-5 transition-transform duration-200"
                 fill={isActive ? "currentColor" : "none"}
-                strokeWidth={isActive ? 2.5 : 1.8}
               />
               <span className="font-label-caps text-[12px] tracking-wide">
                 {item.label}

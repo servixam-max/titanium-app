@@ -194,8 +194,8 @@ export default function RoutineCard({
                 <span className="text-[12px] font-semibold text-slate-700 dark:text-slate-400">
                   Lista de Ejercicios del Día
                 </span>
-                <span className="text-[12px] text-slate-600 dark:text-slate-400">
-                  Toca ▶ para entrenar uno suelto
+                <span className="inline-flex items-center gap-1 text-[12px] text-slate-600 dark:text-slate-400">
+                  Toca <Play className="h-3.5 w-3.5" aria-hidden="true" /> para entrenar uno suelto
                 </span>
               </div>
 

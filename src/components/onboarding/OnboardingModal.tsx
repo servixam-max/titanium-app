@@ -11,6 +11,7 @@ import {
   Check,
   Sparkles,
   ArrowLeft,
+  X,
 } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { fetchWithAuth } from "@/lib/auth";
@@ -18,13 +19,14 @@ import { buildPlan } from "@/lib/coach";
 import { savePlan, saveProfile, makeSyncable, getProfile } from "@/lib/db";
 import { UserProfile, TrainingGoal, ExperienceLevel, EquipmentType } from "@/lib/types";
 import { syncNow } from "@/lib/sync";
+import { GOAL_ICONS } from "@/lib/iconografia";
 
-const goals: { value: TrainingGoal; label: string; desc: string; icon: string }[] = [
-  { value: "strength", label: "Fuerza", desc: "Levanta más peso y gana potencia", icon: "💪" },
-  { value: "hypertrophy", label: "Hipertrofia", desc: "Gana masa muscular y definición", icon: "🏋️" },
-  { value: "fat_loss", label: "Pérdida de grasa", desc: "Quema calorías con rutinas intensas", icon: "🔥" },
-  { value: "endurance", label: "Resistencia", desc: "Mejora tu capacidad cardiovascular", icon: "🏃" },
-  { value: "mobility", label: "Movilidad", desc: "Recupera rango y control corporal", icon: "🧘" },
+const goals: { value: TrainingGoal; label: string; desc: string }[] = [
+  { value: "strength", label: "Fuerza", desc: "Levanta más peso y gana potencia" },
+  { value: "hypertrophy", label: "Hipertrofia", desc: "Gana masa muscular y definición" },
+  { value: "fat_loss", label: "Pérdida de grasa", desc: "Quema calorías con rutinas intensas" },
+  { value: "endurance", label: "Resistencia", desc: "Mejora tu capacidad cardiovascular" },
+  { value: "mobility", label: "Movilidad", desc: "Recupera rango y control corporal" },
 ];
 
 const levels: { value: ExperienceLevel; label: string; desc: string }[] = [
@@ -218,24 +220,27 @@ export default function OnboardingModal() {
                 <h2 className="fx-display text-[26px] leading-[1.3] text-white">¿Cuál es tu objetivo principal?</h2>
                 <p className="text-body-sm text-text-secondary mt-1">El coach generará tu plan a medida.</p>
               </div>
-              {goals.map((g) => (
-                <button
-                  key={g.value}
-                  onClick={() => setGoal(g.value)}
-                  className={`flex items-center gap-4 p-4 rounded-2xl text-left transition-all ${
-                    goal === g.value
-                      ? "border-primary bg-primary/10"
-                      : "border-hairline bg-inset-soft hover:bg-inset-strong"
-                  }`}
-                >
-                  <span className="text-2xl">{g.icon}</span>
-                  <div>
-                    <div className="font-semibold text-white">{g.label}</div>
-                    <div className="text-body-sm text-text-secondary">{g.desc}</div>
-                  </div>
-                  {goal === g.value && <Check className="w-5 h-5 text-primary ml-auto" />}
-                </button>
-              ))}
+              {goals.map((g) => {
+                const GoalIcon = GOAL_ICONS[g.value];
+                return (
+                  <button
+                    key={g.value}
+                    onClick={() => setGoal(g.value)}
+                    className={`flex items-center gap-4 p-4 rounded-2xl text-left transition-all ${
+                      goal === g.value
+                        ? "border-primary bg-primary/10"
+                        : "border-hairline bg-inset-soft hover:bg-inset-strong"
+                    }`}
+                  >
+                    <GoalIcon className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+                    <div>
+                      <div className="font-semibold text-white">{g.label}</div>
+                      <div className="text-body-sm text-text-secondary">{g.desc}</div>
+                    </div>
+                    {goal === g.value && <Check className="w-5 h-5 text-primary ml-auto" />}
+                  </button>
+                );
+              })}
             </motion.div>
           )}
 
@@ -369,9 +374,9 @@ export default function OnboardingModal() {
                   <button
                     key={r}
                     onClick={() => removeRestriction(r)}
-                    className="px-3 py-1.5 rounded-full bg-accent-rose/10 border-accent-rose/30 text-accent-rose text-sm"
+                    className="inline-flex items-center gap-1 rounded-full border-accent-rose/30 bg-accent-rose/10 px-3 py-1.5 text-sm text-accent-rose"
                   >
-                    {r} ×
+                    {r} <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 ))}
               </div>

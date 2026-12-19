@@ -655,7 +655,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                         }
                         className="fx-press flex h-11 items-center gap-1 rounded-xl px-3 text-[13px] font-bold text-emerald-700 transition-colors hover:opacity-80 dark:text-[color:var(--volt)] cursor-pointer"
                       >
-                        🔊 Probar Voz
+                        <Speaker className="h-4 w-4" aria-hidden="true" /> Probar Voz
                       </button>
                       <span className="text-slate-400 dark:text-zinc-400">1.30x</span>
                     </div>

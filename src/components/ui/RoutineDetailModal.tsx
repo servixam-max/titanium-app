@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { X, Play, Clock, Layers, CheckCircle2 } from "lucide-react";
+import { X, Play, Clock, Layers, CheckCircle2, Dumbbell, PersonStanding } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Exercise, Routine, TrainingMode } from "@/lib/types";
 import { getSupersetPartnerInRoutine } from "@/lib/supersets";
@@ -180,7 +180,7 @@ export default function RoutineDetailModal({
                         : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
-                    <span>🏋️</span> Con Mancuernas
+                    <Dumbbell className="h-3.5 w-3.5" aria-hidden="true" /> Con Mancuernas
                   </button>
                   <button
                     type="button"
@@ -189,7 +189,7 @@ export default function RoutineDetailModal({
                         : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
-                    <span>🤸</span> Peso Corporal
+                    <PersonStanding className="h-3.5 w-3.5" aria-hidden="true" /> Peso Corporal
                   </button>
                 </div>
               )}

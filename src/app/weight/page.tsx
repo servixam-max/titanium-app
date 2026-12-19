@@ -12,6 +12,7 @@ import {
   Sparkles,
   CheckCircle2,
   Activity,
+  BicepsFlexed,
 } from "lucide-react";
 import TopAppBar from "@/components/ui/TopAppBar";
 import Ambient from "@/components/ui/Ambient";
@@ -844,17 +845,17 @@ export default function WeightPage() {
               <div className="mt-5 w-full flex flex-col gap-2 text-left">
                 {[
                   {
-                    icono: "⚖️",
+                    Icono: Scale,
                     titulo: "Pésate siempre igual",
                     detalle: "En ayunas y a la misma hora, una o dos veces por semana.",
                   },
                   {
-                    icono: "📉",
+                    Icono: TrendingDown,
                     titulo: "Mira la tendencia, no el día",
                     detalle: "El peso oscila ±1 kg al día; lo que importa es la línea a varias semanas.",
                   },
                   {
-                    icono: "💪",
+                    Icono: BicepsFlexed,
                     titulo: "Cruza con tus entrenos",
                     detalle: "Si subes peso corporal pero el volumen sube, es músculo, no grasa.",
                   },
@@ -863,9 +864,10 @@ export default function WeightPage() {
                     key={t.titulo}
                     className="flex items-start gap-2.5 rounded-xl bg-[var(--fx-inset)] p-3"
                   >
-                    <span aria-hidden="true" className="text-base leading-none">
-                      {t.icono}
-                    </span>
+                    <t.Icono
+                      className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 dark:text-zinc-400"
+                      aria-hidden="true"
+                    />
                     <div className="min-w-0">
                       <p className="text-[13px] font-semibold text-foreground">{t.titulo}</p>
                       <p className="mt-0.5 text-[12px] leading-relaxed text-[color:var(--text-tertiary)]">

@@ -1,12 +1,17 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Trophy, CheckCircle2, Lock } from "lucide-react";
+import { Trophy, CheckCircle2, Lock, type LucideIcon } from "lucide-react";
 import { Achievement } from "@/lib/gamification";
 import { cn } from "@/lib/utils";
 import Card3D from "@/components/ui/Card3D";
 import BorderBeam from "@/components/ui/BorderBeam";
 import { haptics } from "@/lib/haptics";
+
+/** Los logros dibujan su icono con el mismo trazo y tamaño óptico que el resto. */
+function AchievementGlyph({ icon: Icon, className }: { icon: LucideIcon; className?: string }) {
+  return <Icon className={className} aria-hidden="true" />;
+}
 
 interface AchievementsListProps {
   achievements: Achievement[];
@@ -134,7 +139,13 @@ export default function AchievementsList({ achievements, className }: Achievemen
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-2xl drop-shadow-md">{achievement.icon}</span>
+                  <AchievementGlyph
+                    icon={achievement.icon}
+                    className={cn(
+                      "h-6 w-6 drop-shadow-md",
+                      achievement.isUnlocked ? "text-primary" : "text-zinc-500"
+                    )}
+                  />
                   {achievement.isUnlocked ? (
                     <span className="flex items-center gap-0.5 text-[12px] font-semibold text-primary">
                       <CheckCircle2 className="w-3 h-3 text-primary" />
@@ -202,9 +213,10 @@ export default function AchievementsList({ achievements, className }: Achievemen
 
                 <div className="relative z-10">
                   <div className="w-24 h-24 mx-auto mb-3 rounded-full bg-gradient-to-tr from-black/80 to-white/5 border-primary/30 flex items-center justify-center shadow-[0_0_18px_rgba(201,242,39,0.22)]">
-                    <span className="text-5xl block select-none">
-                      {selectedAchievement.icon}
-                    </span>
+                    <AchievementGlyph
+                      icon={selectedAchievement.icon}
+                      className="h-12 w-12 text-primary"
+                    />
                   </div>
 
                   <span className="text-[12px] font-bold text-zinc-400 block mb-1">

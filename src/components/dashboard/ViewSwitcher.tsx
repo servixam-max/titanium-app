@@ -40,7 +40,7 @@ export default function ViewSwitcher({ value, onChange }: ViewSwitcherProps) {
             }}
             className="fx-segmented-item"
           >
-            <Icon className="h-4 w-4 flex-shrink-0" strokeWidth={selected ? 2.2 : 1.9} />
+            <Icon className="h-4 w-4 flex-shrink-0" />
             <span className="truncate">{label}</span>
           </button>
         );

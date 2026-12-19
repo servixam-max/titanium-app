@@ -14,6 +14,7 @@ import {
   Target,
   ShieldAlert,
   Loader2,
+  type LucideIcon,
 } from "lucide-react";
 import { Plan, Routine, TrainingGoal, ExperienceLevel, EquipmentType } from "@/lib/types";
 import { plans as presetPlans, routines } from "@/lib/data";
@@ -22,6 +23,7 @@ import { buildPlan } from "@/lib/coach";
 import { fetchWithAuth } from "@/lib/auth";
 import { syncNow } from "@/lib/sync";
 import { haptics } from "@/lib/haptics";
+import { GOAL_ICONS } from "@/lib/iconografia";
 
 interface PlansViewProps {
   activePlan: Plan | null;
@@ -31,13 +33,18 @@ interface PlansViewProps {
   currentUserId?: string;
 }
 
-const goalLabels: Record<TrainingGoal, { label: string; icon: string; color: string }> = {
-  strength: { label: "Fuerza", icon: "💪", color: "text-amber-800 dark:text-amber-400 border-amber-300 dark:border-amber-500/30 bg-amber-100 dark:bg-amber-500/10" },
-  hypertrophy: { label: "Hipertrofia", icon: "🏋️", color: "text-emerald-800 dark:text-[color:var(--volt)] border-emerald-300 dark:border-emerald-500/30 bg-emerald-100 dark:bg-emerald-500/10" },
-  fat_loss: { label: "Pérdida de grasa", icon: "🔥", color: "text-rose-800 dark:text-rose-400 border-rose-300 dark:border-rose-500/30 bg-rose-100 dark:bg-rose-500/10" },
-  endurance: { label: "Resistencia", icon: "🏃", color: "text-emerald-800 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40 bg-[var(--volt-soft)]" },
-  mobility: { label: "Movilidad", icon: "🧘", color: "text-purple-800 dark:text-purple-400 border-purple-300 dark:border-purple-500/30 bg-purple-100 dark:bg-purple-500/10" },
+const goalLabels: Record<TrainingGoal, { label: string; icon: LucideIcon; color: string }> = {
+  strength: { label: "Fuerza", icon: GOAL_ICONS.strength, color: "text-amber-800 dark:text-amber-400 border-amber-300 dark:border-amber-500/30 bg-amber-100 dark:bg-amber-500/10" },
+  hypertrophy: { label: "Hipertrofia", icon: GOAL_ICONS.hypertrophy, color: "text-emerald-800 dark:text-[color:var(--volt)] border-emerald-300 dark:border-emerald-500/30 bg-emerald-100 dark:bg-emerald-500/10" },
+  fat_loss: { label: "Pérdida de grasa", icon: GOAL_ICONS.fat_loss, color: "text-rose-800 dark:text-rose-400 border-rose-300 dark:border-rose-500/30 bg-rose-100 dark:bg-rose-500/10" },
+  endurance: { label: "Resistencia", icon: GOAL_ICONS.endurance, color: "text-emerald-800 dark:text-[color:var(--volt)] border-[color:var(--volt)]/40 bg-[var(--volt-soft)]" },
+  mobility: { label: "Movilidad", icon: GOAL_ICONS.mobility, color: "text-purple-800 dark:text-purple-400 border-purple-300 dark:border-purple-500/30 bg-purple-100 dark:bg-purple-500/10" },
 };
+
+function GoalIcon({ goal, className }: { goal: TrainingGoal; className?: string }) {
+  const Icon = goalLabels[goal].icon;
+  return <Icon className={className} aria-hidden="true" />;
+}
 
 const levelLabels: Record<ExperienceLevel, string> = {
   beginner: "Principiante",
@@ -205,11 +212,12 @@ export default function PlansView({
             </div>
             {activePlan.goal && goalLabels[activePlan.goal] && (
               <span
-                className={`rounded-lg px-2.5 py-0.5 text-[12px] font-bold ${
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-[12px] font-bold ${
                   goalLabels[activePlan.goal].color
                 }`}
               >
-                {goalLabels[activePlan.goal].icon} {goalLabels[activePlan.goal].label}
+                <GoalIcon goal={activePlan.goal} className="h-3.5 w-3.5" />{" "}
+                {goalLabels[activePlan.goal].label}
               </span>
             )}
           </div>
@@ -427,7 +435,7 @@ export default function PlansView({
                         : "border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-white/10"
                     }`}
                   >
-                    <span className="text-base">{goalLabels[g].icon}</span>
+                    <GoalIcon goal={g} className="h-4 w-4 shrink-0" />
                     <span>{goalLabels[g].label}</span>
                   </button>
                 ))}
