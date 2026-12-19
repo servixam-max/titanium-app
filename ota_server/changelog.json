@@ -1,11 +1,21 @@
 {
-  "generatedAt": "2026-12-17T08:04:19.425Z",
+  "generatedAt": "2026-12-19T08:02:05.493Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
     {
+      "version": "8.5.90",
+      "name": "FORTIXAM v8.5.90",
+      "publishedAt": "2026-12-19T08:02:05.000Z",
+      "notes": [
+        "docs: plan diario — F14.2 v8.5.89",
+        "feat(ui): iconografía coherente sin emojis"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.90"
+    },
+    {
       "version": "8.5.89",
       "name": "FORTIXAM v8.5.89",
-      "publishedAt": "2026-12-17T08:04:18.000Z",
+      "publishedAt": "2026-12-17T08:04:19.000Z",
       "notes": [
         "feat(entreno): aviso de estancamiento en la ficha del ejercicio"
       ],
@@ -103,15 +113,6 @@
         "fix(hero): las miniaturas vuelven a pintarse en el WebView"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.79"
-    },
-    {
-      "version": "8.5.78",
-      "name": "FORTIXAM v8.5.78",
-      "publishedAt": "2026-12-15T14:12:09.000Z",
-      "notes": [
-        "feat(visual+voz): reflejos de material, tilt del hero y locuciones Phonon"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.78"
     }
   ]
 }
