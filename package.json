@@ -18,6 +18,8 @@
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "test": "vitest",
     "test:e2e": "playwright test",
+    "test:visual": "node scripts/test-visual.mjs",
+    "test:visual:update": "ACTUALIZAR_REFERENCIAS=1 node scripts/test-visual.mjs",
     "voice:generate": "python3 scripts/generate-voice-clips.py"
   },
   "dependencies": {

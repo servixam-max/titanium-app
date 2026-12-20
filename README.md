@@ -102,11 +102,29 @@ npm run verify:apk    # abre el APK compilado y audita su DEX: falla si
 npm test              # Vitest: sync-merge y sync-mapping, progresión, coach,
                       # biomecánica, gamificación, récords, voz, theme, auth server
 npm run test:e2e      # Playwright contra dist-apk (requiere el export: npm run build:apk)
+npm run test:visual   # comparativa visual de las 4 pantallas clave a 390 px
+                      # (claro y oscuro) contra e2e-visual/referencias
+npm run test:visual:update  # el propio test regenera las referencias PNG
 npm run lint          # ESLint
 npx tsc --noEmit      # TypeScript
 ```
 
 Los e2e siembran un usuario en localStorage (`fortixam_server_user`) para saltar AuthModal y cubren, en escritorio y móvil (Pixel 7): el humo de la PWA, el flujo de entreno completo (rutina → modal de calentamiento → guiado/individual, hasta completar todas las series y ver el resumen), el registro de un pesaje que sobrevive a una recarga, el constructor personalizado, la copia de seguridad y el contraste del modo claro con estilos calculados.
+
+### Comparativa visual (F14.4)
+
+`npm run test:visual` captura Inicio, Hoy (`/workout/guided`), Estadísticas y
+Peso a 390 × 844 con reloj fijado y datos de ejemplo, en claro y oscuro, y las
+compara con `e2e-visual/referencias/*.png`. Las referencias las genera el propio
+test (`npm run test:visual:update`), nunca se editan a mano. El comparador
+(`scripts/lib/visual-diff.mjs`, probado en `src/lib/visual-diff.test.ts`) reduce
+las capturas al 25 % y las desenfoca: tolera que cambie un número o se mueva un
+párrafo, pero falla si cambia el color de un botón o se desplaza un bloque. El
+workflow [`.github/workflows/visual.yml`](./.github/workflows/visual.yml) lo
+ejecuta en cada push a `main` y en cada pull request; si Chromium no está
+disponible no se salta en silencio: deja un aviso visible (anotación de GitHub,
+resumen del job y `test-results/visual-skip.txt`) y termina en verde. Requiere
+un `dist-apk` fresco, igual que los e2e funcionales.
 
 Nota: los e2e corren contra `dist-apk`, así que este debe ser un export fresco de `main` (`BUILD_MODE=apk npx next build && node scripts/generate-sw.js dist-apk`). Con un export de una versión anterior, la app ve la última release publicada como «actualización disponible» y su aviso tapa los clics.
 

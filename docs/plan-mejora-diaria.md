@@ -764,7 +764,7 @@ Estas tareas miran el artefacto, no el código fuente.
   `src/lib/iconografia.test.tsx` (4 pruebas), 843 pruebas en Vitest y
   `e2e/iconografia.spec.js` 4/4 en escritorio y móvil.)*
 
-- [ ] **F14.4** **Pruebas visuales que sujeten el rediseño**: las capturas de
+- [x] **F14.4** **Pruebas visuales que sujeten el rediseño**: las capturas de
   referencia a 390 px de las cuatro pantallas clave —Inicio, Hoy, Estadísticas y
   Peso— en claro y oscuro deben compararse en CI con un umbral de diferencia.
   Tienen que generar la referencia los tests, no ir a mano, y el umbral debe
@@ -772,6 +772,18 @@ Estas tareas miran el artefacto, no el código fuente.
   salta con un aviso visible, nunca en silencio.
   *(Criterio: un cambio de color de un botón hace fallar la comparativa; mover
   un párrafo no; el job dura menos de dos minutos.)*
+  *(v8.5.91 · `e2e-visual/` captura Inicio, Hoy, Estadísticas y Peso a 390 × 844
+  con reloj fijado y datos de ejemplo, en claro y oscuro: 8 referencias PNG que
+  solo escribe el propio test con `npm run test:visual:update`. El comparador
+  `scripts/lib/visual-diff.mjs` reduce al 25 %, desenfoca 4 px y mide distancia
+  YIQ por píxel: falla si más del 0,3 % de la imagen reducida cambia de color,
+  así que un botón que cambia de color o un bloque que se desplaza rompen la
+  prueba mientras que un número distinto o un párrafo movido no. 7 pruebas en
+  `src/lib/visual-diff.test.ts`, 850 pruebas en Vitest (80 archivos) y
+  `npm run test:visual` 8/8 en 6,8 s. `.github/workflows/visual.yml` lo corre en
+  cada push a `main` y en cada pull request; si falta Chromium deja aviso en
+  anotación, resumen del job y `test-results/visual-skip.txt`, nunca en
+  silencio.)*
 
 - [ ] **F14.5** **Cuenta atrás del descanso en la notificación**: la notificación
   del entreno ya permite completar serie y saltar descanso, pero durante el
@@ -877,3 +889,4 @@ justo debajo y se documenta el motivo.
 | v8.5.88 | — | **Barra de estado y cancelar entrenamiento**: la web lee los insets de Capacitor 8 (`--safe-area-inset-*`) y no solo `env()`, y la cabecera/espaciador/entreno/Ajustes/modales/pies respetan la barra de estado y la de gestos (se elimina el doble espaciador de la home). El banner de entreno activo añade botón de cancelar con confirmación; el modal del calentamiento cancela de verdad y vuelve al inicio; los iconos de la barra de estado siguen al tema (`SystemBars`). Guarda `e2e/area-segura-y-cancelar.spec.js` (2 pruebas) con inset superior simulado de 28 px. 821 Vitest, 18 e2e de área segura/controles/diseño/historial/repetición y 26 de contraste. |
 | v8.5.89 | F14.2 | **Aviso de estancamiento**: la ficha del ejercicio del catálogo avisa cuando lleva tres sesiones seguidas con la misma marca (mismo peso, mismas repeticiones y mismo número de series) y propone un ajuste concreto — subir una serie si está en el tope del rango, bajar peso y subir repeticiones si está dentro, o cambiar el rango a la cuarta sesión igual. Se calcula con el historial local (sin red), reconoce el ejercicio por id o nombre aunque cambie el día de la rutina, ignora sesiones a medias, no avisa con menos de tres registros y añadir una serie lo retira. `src/lib/stagnation.ts` (14 pruebas), 4 de componente y `e2e/stagnation-exercise.spec.js` 3/3 en escritorio y móvil; 839 pruebas en Vitest. Capturas reales a 375 px en claro y oscuro. |
 | v8.5.90 | F14.3 | **Iconografía coherente**: toda la app usa ya iconos de lucide con el mismo trazo (2) y deja de mezclarlos con emojis del sistema. El cuestionario del coach y el modal de planes comparten un mapa único por objetivo (`src/lib/iconografia.ts`: fuerza, hipertrofia, pérdida de grasa, resistencia y movilidad); los logros guardan el componente de icono en vez de un emoji y pasan a lucide en la lista y en el detalle; también cambian los emojis decorativos del día de descanso, historial, peso, detalle de rutina, constructor, ajustes de voz y consejo del resumen. El texto que se comparte por WhatsApp conserva sus emojis porque no es pantalla de la app. Guard de fuentes (4 pruebas), 843 pruebas en Vitest y `e2e/iconografia.spec.js` 4/4 en escritorio y móvil; capturas reales a 375 px en claro y oscuro. |
+| v8.5.91 | F14.4 | **Pruebas visuales que sujeten el rediseño**: Inicio, Hoy, Estadísticas y Peso se capturan a 390 × 844 con reloj fijado y datos de ejemplo, en claro y oscuro, y se comparan contra 8 referencias PNG que solo escribe el propio test (`npm run test:visual:update`), nunca a mano. El comparador (`scripts/lib/visual-diff.mjs`) reduce al 25 %, desenfoca 4 px y mide distancia YIQ por píxel, así que un botón que cambia de color o un bloque que se desplaza rompen la prueba mientras que un número distinto o un párrafo movido no pasan el umbral; las 7 pruebas de `src/lib/visual-diff.test.ts` fijan ese comportamiento. `.github/workflows/visual.yml` lo corre en cada push a `main` y pull request y, si falta Chromium, avisa en anotación, resumen del job y `test-results/visual-skip.txt` en vez de saltarse en silencio. `npm run verify` 3/3 en verde con 850 pruebas en Vitest (80 archivos) y `npm run test:visual` 8/8 en 6,8 s. |
