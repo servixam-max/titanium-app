@@ -1,7 +1,17 @@
 {
-  "generatedAt": "2026-12-19T08:02:05.493Z",
+  "generatedAt": "2026-12-20T21:06:24.785Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
+    {
+      "version": "8.5.91",
+      "name": "FORTIXAM v8.5.91",
+      "publishedAt": "2026-12-20T21:06:24.000Z",
+      "notes": [
+        "docs: plan diario — F14.3 v8.5.90",
+        "feat(test): comparativa visual de las 4 pantallas clave"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.91"
+    },
     {
       "version": "8.5.90",
       "name": "FORTIXAM v8.5.90",
@@ -104,15 +114,6 @@
         "feat(visual+voz): cartel deportivo, Anton, volt y voz completa"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.80"
-    },
-    {
-      "version": "8.5.79",
-      "name": "FORTIXAM v8.5.79",
-      "publishedAt": "2026-12-15T14:23:05.000Z",
-      "notes": [
-        "fix(hero): las miniaturas vuelven a pintarse en el WebView"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.79"
     }
   ]
 }
