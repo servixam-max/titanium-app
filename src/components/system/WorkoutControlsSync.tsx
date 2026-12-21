@@ -30,8 +30,11 @@ import {
  * «Terminar». También escucha las teclas de volumen cuando la app está en la
  * pantalla de entreno. En la PWA no hace absolutamente nada.
  *
- * No se suscribe a `restTimeRemaining`: el tic del descanso no debe
- * re-renderizar este puente.
+ * Durante el descanso (F14.5) se suscribe solo a los segundos restantes para
+ * que la notificación muestre la cuenta atrás actualizada cada segundo; el
+ * resto del tiempo ese valor es 0 y no provoca repintados. Las actualizaciones
+ * van por `update` sobre la notificación ya creada, nunca por `start`: al
+ * cambiar de serie el contador se reinicia sin recrear la notificación.
  */
 export default function WorkoutControlsSync() {
   const routine = useAppStore((s) => s.activeWorkout.routine);
@@ -41,6 +44,9 @@ export default function WorkoutControlsSync() {
   const currentSet = useAppStore((s) => s.activeWorkout.currentSet);
   const currentRound = useAppStore((s) => s.activeWorkout.currentRound);
   const isResting = useAppStore((s) => s.activeWorkout.isResting);
+  const restTimeRemaining = useAppStore(
+    (s) => s.activeWorkout.isResting ? s.activeWorkout.restTimeRemaining : 0,
+  );
   const isWorking = useAppStore((s) => s.activeWorkout.isWorking);
   const session = useAppStore((s) => s.activeWorkout.session);
   const justFinished = useAppStore((s) => s.activeWorkout.justFinished);
@@ -113,6 +119,7 @@ export default function WorkoutControlsSync() {
     currentSet,
     currentRound,
     isResting,
+    restTimeRemaining,
     isWorking,
     session,
     justFinished,

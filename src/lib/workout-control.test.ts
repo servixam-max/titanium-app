@@ -13,6 +13,7 @@ import {
   estadoNotificacionEntreno,
   ejecutarAccionControl,
   repsPorDefecto,
+  textoDescansoNotificacion,
   type EstadoEntrenoParaAviso,
   type StoreControlEntreno,
 } from "./workout-control";
@@ -144,6 +145,58 @@ describe("estadoNotificacionEntreno (F13.6)", () => {
     expect(aviso?.resting).toBe(true);
   });
 
+  it("en descanso con segundos restantes muestra la cuenta atrás (F14.5)", () => {
+    const aviso = estadoNotificacionEntreno(
+      estado({ currentSet: 2, isResting: true, restTimeRemaining: 75 }),
+    );
+    expect(aviso?.text).toBe("Descanso · 1:15 · siguiente: serie 2/3");
+    expect(aviso?.resting).toBe(true);
+
+    const casi = estadoNotificacionEntreno(
+      estado({ currentSet: 2, isResting: true, restTimeRemaining: 9 }),
+    );
+    expect(casi?.text).toBe("Descanso · 0:09 · siguiente: serie 2/3");
+  });
+
+  it("el contador baja al cambiar los segundos y desaparece al dejar el descanso", () => {
+    const diez = estadoNotificacionEntreno(
+      estado({ currentSet: 2, isResting: true, restTimeRemaining: 10 }),
+    );
+    const nueve = estadoNotificacionEntreno(
+      estado({ currentSet: 2, isResting: true, restTimeRemaining: 9 }),
+    );
+    expect(diez?.text).toBe("Descanso · 0:10 · siguiente: serie 2/3");
+    expect(nueve?.text).toBe("Descanso · 0:09 · siguiente: serie 2/3");
+
+    const trasDescanso = estadoNotificacionEntreno(
+      estado({ currentSet: 2, isResting: false, restTimeRemaining: 0 }),
+    );
+    expect(trasDescanso?.text).toBe("Serie 2/3 · 14 % completado");
+    expect(trasDescanso?.text).not.toContain("Descanso");
+    expect(trasDescanso?.text).not.toContain("0:00");
+  });
+
+  it("al acabar el descanso avisa con texto y nunca se queda en 0", () => {
+    const aviso = estadoNotificacionEntreno(
+      estado({ currentSet: 2, isResting: true, restTimeRemaining: 0 }),
+    );
+    expect(aviso?.text).toBe("Descanso terminado · siguiente: serie 2/3");
+    expect(aviso?.text).not.toContain("0:00");
+    expect(aviso?.resting).toBe(true);
+  });
+
+  it("al cambiar de serie el contador se reinicia con la nueva serie", () => {
+    const serie2 = estadoNotificacionEntreno(
+      estado({ currentSet: 2, isResting: true, restTimeRemaining: 2 }),
+    );
+    const serie3 = estadoNotificacionEntreno(
+      estado({ currentSet: 3, isResting: true, restTimeRemaining: 75 }),
+    );
+    expect(serie2?.text).toBe("Descanso · 0:02 · siguiente: serie 2/3");
+    expect(serie3?.text).toBe("Descanso · 1:15 · siguiente: serie 3/3");
+    expect(serie3?.sessionId).toBe("s1");
+  });
+
   it("con el ejercicio fuera de rango usa 3 series por defecto y no rompe", () => {
     const aviso = estadoNotificacionEntreno(
       estado({ currentExerciseIndex: 99, currentSet: 1 }),
@@ -162,6 +215,38 @@ describe("estadoNotificacionEntreno (F13.6)", () => {
       estado({ routine: cinco, currentSet: 3, isResting: true }),
     );
     expect(aviso?.text).toBe("Descanso · siguiente: serie 3/5");
+  });
+});
+
+describe("textoDescansoNotificacion (F14.5)", () => {
+  it("formatea la cuenta atrás con minutos y segundos a dos cifras", () => {
+    expect(textoDescansoNotificacion(75, 2, 3)).toBe(
+      "Descanso · 1:15 · siguiente: serie 2/3",
+    );
+    expect(textoDescansoNotificacion(45, 1, 4)).toBe(
+      "Descanso · 0:45 · siguiente: serie 1/4",
+    );
+    expect(textoDescansoNotificacion(5, 3, 5)).toBe(
+      "Descanso · 0:05 · siguiente: serie 3/5",
+    );
+  });
+
+  it("al agotarse avisa con texto en vez de 0:00", () => {
+    expect(textoDescansoNotificacion(0, 2, 3)).toBe(
+      "Descanso terminado · siguiente: serie 2/3",
+    );
+    expect(textoDescansoNotificacion(-4, 2, 3)).toBe(
+      "Descanso terminado · siguiente: serie 2/3",
+    );
+  });
+
+  it("sin contador conserva el texto de la serie siguiente", () => {
+    expect(textoDescansoNotificacion(undefined, 2, 3)).toBe(
+      "Descanso · siguiente: serie 2/3",
+    );
+    expect(textoDescansoNotificacion(Number.NaN, 2, 3)).toBe(
+      "Descanso · siguiente: serie 2/3",
+    );
   });
 });
 

@@ -7,6 +7,7 @@
  * y los tests comparten exactamente las mismas reglas.
  */
 
+import { formatRestClock } from "./rest-timer";
 import type { Exercise, Routine, WorkoutSession } from "./types";
 
 export type AccionControl = "complete" | "skipRest" | "finish";
@@ -17,6 +18,8 @@ export interface EstadoEntrenoParaAviso {
   currentSet: number;
   currentRound?: number;
   isResting: boolean;
+  /** Segundos que quedan de descanso; se actualiza cada segundo (F14.5). */
+  restTimeRemaining?: number;
   isWorking?: boolean;
   session: WorkoutSession | null;
   justFinished?: boolean;
@@ -60,6 +63,31 @@ function seriesDeEjercicio(exercise: Exercise | null | undefined): number {
 }
 
 /**
+ * Texto del descanso con la cuenta atrás (F14.5).
+ *
+ * - Con segundos restantes: «Descanso · 0:45 · siguiente: serie 2/3».
+ * - Al agotarse: avisa con texto, nunca se queda en «0:00».
+ * - Sin contador (estado antiguo): conserva el texto anterior.
+ */
+export function textoDescansoNotificacion(
+  restTimeRemaining: number | undefined,
+  currentSet: number,
+  sets: number,
+): string {
+  const siguiente = `siguiente: serie ${currentSet}/${sets}`;
+  if (
+    typeof restTimeRemaining !== "number" ||
+    !Number.isFinite(restTimeRemaining)
+  ) {
+    return `Descanso · ${siguiente}`;
+  }
+  if (restTimeRemaining <= 0) {
+    return `Descanso terminado · ${siguiente}`;
+  }
+  return `Descanso · ${formatRestClock(restTimeRemaining)} · ${siguiente}`;
+}
+
+/**
  * Estado visible de la notificación persistente, o null si no hay entreno
  * activo (sin sesión/rutina, sesión completada o recién terminado).
  */
@@ -76,7 +104,7 @@ export function estadoNotificacionEntreno(
   if (estado.isResting) {
     return {
       title,
-      text: `Descanso · siguiente: serie ${currentSet}/${sets}`,
+      text: textoDescansoNotificacion(estado.restTimeRemaining, currentSet, sets),
       resting: true,
       sessionId: session?.id ?? "",
     };
