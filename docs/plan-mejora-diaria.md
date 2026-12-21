@@ -785,13 +785,20 @@ Estas tareas miran el artefacto, no el código fuente.
   anotación, resumen del job y `test-results/visual-skip.txt`, nunca en
   silencio.)*
 
-- [ ] **F14.5** **Cuenta atrás del descanso en la notificación**: la notificación
+- [x] **F14.5** **Cuenta atrás del descanso en la notificación**: la notificación
   del entreno ya permite completar serie y saltar descanso, pero durante el
   descanso no dice cuánto queda. Debe mostrar los segundos restantes
   actualizados cada segundo y, al acabar el descanso, avisar con el texto en vez
   de quedarse en 0; al cambiar de serie se reinicia sin recrear la notificación.
   *(Criterio: el contador baja mientras corre el descanso y desaparece al
   completar la serie; sin sesión activa no hay notificación.)*
+  *(v8.5.92 · durante el descanso la notificación muestra los segundos restantes
+  en formato `m:ss` y se actualiza cada segundo; al acabar pasa al texto de la
+  serie —nunca «0:00»— y al cambiar de serie el contador se reinicia con
+  `update` sobre la misma notificación, sin volver a crearla. La lógica vive en
+  `textoDescansoNotificacion` de `src/lib/workout-control.ts` y el puente en
+  `WorkoutControlsSync.tsx`; 7 pruebas nuevas de lógica, 3 de componente y 860
+  pruebas en Vitest.)*
 
 - [ ] **F14.6** **Exportar e importar tus rutinas**: una rutina propia del
   constructor no se puede pasar a otro móvil ni recuperar si se pierde. Debe
@@ -890,3 +897,4 @@ justo debajo y se documenta el motivo.
 | v8.5.89 | F14.2 | **Aviso de estancamiento**: la ficha del ejercicio del catálogo avisa cuando lleva tres sesiones seguidas con la misma marca (mismo peso, mismas repeticiones y mismo número de series) y propone un ajuste concreto — subir una serie si está en el tope del rango, bajar peso y subir repeticiones si está dentro, o cambiar el rango a la cuarta sesión igual. Se calcula con el historial local (sin red), reconoce el ejercicio por id o nombre aunque cambie el día de la rutina, ignora sesiones a medias, no avisa con menos de tres registros y añadir una serie lo retira. `src/lib/stagnation.ts` (14 pruebas), 4 de componente y `e2e/stagnation-exercise.spec.js` 3/3 en escritorio y móvil; 839 pruebas en Vitest. Capturas reales a 375 px en claro y oscuro. |
 | v8.5.90 | F14.3 | **Iconografía coherente**: toda la app usa ya iconos de lucide con el mismo trazo (2) y deja de mezclarlos con emojis del sistema. El cuestionario del coach y el modal de planes comparten un mapa único por objetivo (`src/lib/iconografia.ts`: fuerza, hipertrofia, pérdida de grasa, resistencia y movilidad); los logros guardan el componente de icono en vez de un emoji y pasan a lucide en la lista y en el detalle; también cambian los emojis decorativos del día de descanso, historial, peso, detalle de rutina, constructor, ajustes de voz y consejo del resumen. El texto que se comparte por WhatsApp conserva sus emojis porque no es pantalla de la app. Guard de fuentes (4 pruebas), 843 pruebas en Vitest y `e2e/iconografia.spec.js` 4/4 en escritorio y móvil; capturas reales a 375 px en claro y oscuro. |
 | v8.5.91 | F14.4 | **Pruebas visuales que sujeten el rediseño**: Inicio, Hoy, Estadísticas y Peso se capturan a 390 × 844 con reloj fijado y datos de ejemplo, en claro y oscuro, y se comparan contra 8 referencias PNG que solo escribe el propio test (`npm run test:visual:update`), nunca a mano. El comparador (`scripts/lib/visual-diff.mjs`) reduce al 25 %, desenfoca 4 px y mide distancia YIQ por píxel, así que un botón que cambia de color o un bloque que se desplaza rompen la prueba mientras que un número distinto o un párrafo movido no pasan el umbral; las 7 pruebas de `src/lib/visual-diff.test.ts` fijan ese comportamiento. `.github/workflows/visual.yml` lo corre en cada push a `main` y pull request y, si falta Chromium, avisa en anotación, resumen del job y `test-results/visual-skip.txt` en vez de saltarse en silencio. `npm run verify` 3/3 en verde con 850 pruebas en Vitest (80 archivos) y `npm run test:visual` 8/8 en 6,8 s. |
+| v8.5.92 | F14.5 | **Cuenta atrás del descanso en la notificación**: durante el descanso la notificación del entreno muestra los segundos restantes en formato `m:ss` actualizados cada segundo y, al acabar, pasa al texto de la serie en vez de quedarse en «0:00»; al cambiar de serie el contador se reinicia con `update` sobre la misma notificación, sin volver a crearla. `textoDescansoNotificacion` en `src/lib/workout-control.ts`, suscripción mínima en `WorkoutControlsSync.tsx`; 7 pruebas nuevas de lógica, 3 de componente y 860 en Vitest. |
