@@ -1,7 +1,16 @@
 {
-  "generatedAt": "2026-12-20T21:06:24.785Z",
+  "generatedAt": "2026-12-21T08:07:28.527Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
+    {
+      "version": "8.5.92",
+      "name": "FORTIXAM v8.5.92",
+      "publishedAt": "2026-12-21T08:07:28.000Z",
+      "notes": [
+        "feat(entreno): cuenta atrás del descanso en la notificación"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.92"
+    },
     {
       "version": "8.5.91",
       "name": "FORTIXAM v8.5.91",
@@ -105,15 +114,6 @@
         "feat(ui): piel de cartel en toda la app, volt global y botones con canto"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.81"
-    },
-    {
-      "version": "8.5.80",
-      "name": "FORTIXAM v8.5.80",
-      "publishedAt": "2026-12-15T16:06:39.000Z",
-      "notes": [
-        "feat(visual+voz): cartel deportivo, Anton, volt y voz completa"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.80"
     }
   ]
 }
