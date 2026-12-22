@@ -800,7 +800,7 @@ Estas tareas miran el artefacto, no el código fuente.
   `WorkoutControlsSync.tsx`; 7 pruebas nuevas de lógica, 3 de componente y 860
   pruebas en Vitest.)*
 
-- [ ] **F14.6** **Exportar e importar tus rutinas**: una rutina propia del
+- [x] **F14.6** **Exportar e importar tus rutinas**: una rutina propia del
   constructor no se puede pasar a otro móvil ni recuperar si se pierde. Debe
   poder exportarse en JSON legible (nombre, ejercicios, series, repeticiones o
   segundos) y volver a importarse, con validación del contenido y un aviso claro
@@ -808,16 +808,81 @@ Estas tareas miran el artefacto, no el código fuente.
   fábrica y se pueden borrar.
   *(Criterio: exportar, borrar y reimportar deja la rutina igual; un JSON roto o
   de otra app no rompe la importación.)*
+  *(v8.5.93 · `src/lib/routine-transfer.ts` escribe la rutina en un JSON legible
+  con claves en español —`nombre`, `ejercicios`, `series`, `repeticiones` o
+  `segundos`, `descanso`— y la valida al importar: JSON roto, archivo de otra
+  app, copia de seguridad de FORTIXAM, rutina sin nombre o sin ejercicios y
+  ejercicios sin series, repeticiones o segundos se rechazan con un mensaje
+  concreto sin romper la pantalla. `saveRoutine` completa `ownerUserId` y
+  `createdAt`, así que las rutinas guardadas o importadas aparecen por fin en
+  «Mis Rutinas»; cada tarjeta de la lista gana su botón de exportar (compartir
+  nativo en el APK, descarga en web) e «Importar rutina» está siempre visible.
+  22 pruebas nuevas de lógica llevan Vitest a 882; `e2e/routine-export-import.spec.js`
+  3/3 en escritorio y móvil: ida y vuelta con descarga real, HIIT con segundos y
+  rechazo de archivos inválidos.)*
+
+---
+
+## Fase 15 — Tus rutinas y tu copia, a salvo
+
+> La Fase 14 se cerró el 22 de diciembre con la exportación de rutinas
+> (v8.5.93). Esta fase remata lo que rodea a los datos propios: que la copia de
+> seguridad no se olvide de las rutinas, que se puedan duplicar, que un borrado
+> se pueda deshacer, que viajen todas juntas y que se encuentren cuando se
+> acumulan.
+
+- [ ] **F15.1** **La copia de seguridad se lleva también tus rutinas**: hoy
+  «Exportar Copia de Seguridad» guarda entrenamientos, pesajes y marcas por
+  ejercicio, pero una rutina propia del constructor se pierde al restaurar en
+  otro móvil. El archivo debe incluir las rutinas propias y al restaurarlo
+  volver a «Mis Rutinas» sin duplicar las que ya estén, con el resumen de
+  restauración diciendo cuántas rutinas entraron. Las copias antiguas sin
+  rutinas deben seguir restaurándose igual.
+  *(Criterio: crear una rutina, exportar la copia, borrarla y restaurar la copia
+  la deja en «Mis Rutinas» igual y lista para empezar; una copia sin rutinas no
+  rompe la restauración.)*
+
+- [ ] **F15.2** **Duplicar una rutina guardada**: para variar un día sin
+  estropear el original, cada rutina de «Mis Rutinas» debe poder duplicarse en
+  un toque. La copia se llama «Título (copia)», tiene identidad propia y se
+  abre en el constructor para retocarla; el original queda intacto.
+  *(Criterio: duplicar y cambiar una serie deja la original igual; la copia
+  aparece en la lista, se puede iniciar y se puede borrar.)*
+
+- [ ] **F15.3** **Deshacer al borrar una rutina**: el borrado pide confirmación,
+  pero un toque equivocado se lleva la rutina para siempre. Tras borrar debe
+  quedar un aviso de unos 5 segundos con «Deshacer» que la devuelva a «Mis
+  Rutinas» tal y como estaba; si no se pulsa, desaparece y el borrado persiste.
+  *(Criterio: borrar y pulsar «Deshacer» recupera la rutina y se puede iniciar;
+  no pulsar o recargar mantiene el borrado.)*
+
+- [ ] **F15.4** **Todas tus rutinas en un solo archivo**: además de exportar de
+  una en una, «Mis Rutinas» debe ofrecer «Exportar todas» en un único JSON
+  legible con la lista de rutinas, e importar un archivo que traiga varias de
+  golpe. La importación valida todas antes de guardar ninguna: si una no es
+  válida, no entra ninguna y se dice cuál falla. Los archivos de una sola rutina
+  de F14.6 deben seguir funcionando.
+  *(Criterio: exportar tres rutinas, borrarlas e importar el archivo devuelve
+  las tres iguales; un lote con una rota no guarda ninguna y avisa.)*
+
+- [ ] **F15.5** **Encontrar tu rutina en «Mis Rutinas»**: cuando la lista
+  crece, hay que poder buscar por nombre de rutina o de ejercicio, con un campo
+  de 16 px que filtre al escribir y diga «Sin resultados» si no hay
+  coincidencias; con la lista corta (menos de 5) el buscador puede estar oculto
+  para no meter ruido. La lista debe mostrar las más recientes primero.
+  *(Criterio: con seis rutinas, escribir el nombre de un ejercicio deja solo
+  las que lo usan; borrar el texto devuelve la lista completa y la más reciente
+  arriba.)*
 
 ---
 
 ## Prioridad
 
-Fase 0 → Fase 1 → Fase 2 → Fase 3 → Fase 4 → Fase 5 → Fase 6 → Fase 7 → Fase 8 → Fase 9 → Fase 10 → Fase 11 → Fase 12 → Fase 13 → Fase 14. Dentro de cada fase, de arriba abajo.
+Fase 0 → Fase 1 → Fase 2 → Fase 3 → Fase 4 → Fase 5 → Fase 6 → Fase 7 → Fase 8 → Fase 9 → Fase 10 → Fase 11 → Fase 12 → Fase 13 → Fase 14 → Fase 15. Dentro de cada fase, de arriba abajo.
 
-**Fase activa: 14.** Las fases 0 a 13 están cerradas (51 tareas, última v8.5.85).
-Si al terminar la 13 no hay fase siguiente, el cron debe avisar en vez de
-quedarse dormido: ver la nota de mantenimiento del monitor.
+**Fase activa: 15.** Las fases 0 a 14 están cerradas (última v8.5.93).
+Si al terminar la fase activa no hay fase siguiente, el cron debe avisar en vez
+de quedarse dormido: ver la nota de mantenimiento del monitor.
 Si una tarea resulta inviable o demasiado grande, se divide en una tarea nueva
 justo debajo y se documenta el motivo.
 
@@ -898,3 +963,4 @@ justo debajo y se documenta el motivo.
 | v8.5.90 | F14.3 | **Iconografía coherente**: toda la app usa ya iconos de lucide con el mismo trazo (2) y deja de mezclarlos con emojis del sistema. El cuestionario del coach y el modal de planes comparten un mapa único por objetivo (`src/lib/iconografia.ts`: fuerza, hipertrofia, pérdida de grasa, resistencia y movilidad); los logros guardan el componente de icono en vez de un emoji y pasan a lucide en la lista y en el detalle; también cambian los emojis decorativos del día de descanso, historial, peso, detalle de rutina, constructor, ajustes de voz y consejo del resumen. El texto que se comparte por WhatsApp conserva sus emojis porque no es pantalla de la app. Guard de fuentes (4 pruebas), 843 pruebas en Vitest y `e2e/iconografia.spec.js` 4/4 en escritorio y móvil; capturas reales a 375 px en claro y oscuro. |
 | v8.5.91 | F14.4 | **Pruebas visuales que sujeten el rediseño**: Inicio, Hoy, Estadísticas y Peso se capturan a 390 × 844 con reloj fijado y datos de ejemplo, en claro y oscuro, y se comparan contra 8 referencias PNG que solo escribe el propio test (`npm run test:visual:update`), nunca a mano. El comparador (`scripts/lib/visual-diff.mjs`) reduce al 25 %, desenfoca 4 px y mide distancia YIQ por píxel, así que un botón que cambia de color o un bloque que se desplaza rompen la prueba mientras que un número distinto o un párrafo movido no pasan el umbral; las 7 pruebas de `src/lib/visual-diff.test.ts` fijan ese comportamiento. `.github/workflows/visual.yml` lo corre en cada push a `main` y pull request y, si falta Chromium, avisa en anotación, resumen del job y `test-results/visual-skip.txt` en vez de saltarse en silencio. `npm run verify` 3/3 en verde con 850 pruebas en Vitest (80 archivos) y `npm run test:visual` 8/8 en 6,8 s. |
 | v8.5.92 | F14.5 | **Cuenta atrás del descanso en la notificación**: durante el descanso la notificación del entreno muestra los segundos restantes en formato `m:ss` actualizados cada segundo y, al acabar, pasa al texto de la serie en vez de quedarse en «0:00»; al cambiar de serie el contador se reinicia con `update` sobre la misma notificación, sin volver a crearla. `textoDescansoNotificacion` en `src/lib/workout-control.ts`, suscripción mínima en `WorkoutControlsSync.tsx`; 7 pruebas nuevas de lógica, 3 de componente y 860 en Vitest. |
+| v8.5.93 | F14.6 | **Exportar e importar tus rutinas**: una rutina propia se exporta a un JSON legible —`nombre`, `ejercicios`, `series`, `repeticiones` o `segundos`, `descanso`— y se reimporta con validación (JSON roto, archivo de otra app, copia de seguridad, sin ejercicios o con series/reps inválidas se rechazan con aviso claro). `src/lib/routine-transfer.ts` (22 pruebas), botón de exportar en cada rutina (compartir nativo en el APK, descarga en web) e «Importar rutina» siempre visible; `saveRoutine` completa `ownerUserId` y `createdAt`, así que las rutinas guardadas e importadas aparecen por fin en «Mis Rutinas» y se pueden borrar. 882 pruebas en Vitest y `e2e/routine-export-import.spec.js` 3/3 en escritorio y móvil. |
