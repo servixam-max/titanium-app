@@ -709,7 +709,9 @@ export async function saveRoutine(routine: Routine): Promise<void> {
   const version = (routine.version || 0) + 1;
   const enriched: Routine = {
     ...routine,
+    ownerUserId: routine.ownerUserId || getActiveUserId() || "xam-seed-id",
     clientId: getClientId(),
+    createdAt: routine.createdAt || nowIso(),
     modifiedAt: nowIso(),
     version,
   };

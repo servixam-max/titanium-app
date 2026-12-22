@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -22,12 +22,22 @@ import {
   Zap,
   X,
   BicepsFlexed,
+  Download,
+  Upload,
 } from "lucide-react";
+import { Capacitor } from "@capacitor/core";
 import { Exercise, Routine, TrainingMode, MuscleCategory, EquipmentType } from "@/lib/types";
 import { useAppStore } from "@/lib/store";
 import { saveRoutine, getRoutines, deleteRoutine, nowIso } from "@/lib/db";
 import { haptics } from "@/lib/haptics";
 import { filterCatalog } from "@/lib/catalog-filter";
+import { downloadTextFile, saveTextFileViaShare } from "@/lib/backup-save";
+import {
+  RoutineParseError,
+  importRoutineFromJson,
+  routineExportText,
+  routineFileName,
+} from "@/lib/routine-transfer";
 import ExerciseImage from "@/components/ui/ExerciseImage";
 
 export interface CustomExerciseItem {
@@ -81,6 +91,11 @@ export default function CustomWorkoutBuilder({
   const [savedRoutines, setSavedRoutines] = useState<Routine[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [saveFeedback, setSaveFeedback] = useState<string | null>(null);
+  const [routineFeedback, setRoutineFeedback] = useState<{
+    kind: "ok" | "error";
+    text: string;
+  } | null>(null);
+  const importInputRef = useRef<HTMLInputElement | null>(null);
 
   // Catalog search & filter state
   const [searchQuery, setSearchQuery] = useState("");
@@ -307,6 +322,103 @@ export default function CustomWorkoutBuilder({
     setViewSavedList(false);
   };
 
+  // Exportar una rutina guardada a un JSON legible (F14.6)
+  const handleExportSaved = async (routine: Routine) => {
+    haptics.selection();
+    try {
+      const fileName = routineFileName(routine.title, new Date().toISOString());
+      const jsonText = routineExportText(routine);
+
+      // APK: misma ruta nativa que la copia de seguridad (escribir + compartir).
+      if (Capacitor.isNativePlatform()) {
+        const result = await saveTextFileViaShare(fileName, jsonText, {
+          title: "Rutina de FORTIXAM",
+          text: `Rutina «${routine.title}»`,
+          dialogTitle: "Guardar o compartir tu rutina",
+        });
+        if (result.cancelled) {
+          setRoutineFeedback({
+            kind: "error",
+            text: "Cerraste la hoja: la rutina no se ha guardado fuera de la app.",
+          });
+          return;
+        }
+        if (!result.ok) {
+          setRoutineFeedback({
+            kind: "error",
+            text: "No se pudo exportar: el archivo no se ha podido crear.",
+          });
+          return;
+        }
+        setRoutineFeedback({ kind: "ok", text: "Rutina lista para guardar o compartir." });
+        return;
+      }
+
+      // Web/PWA: descarga directa.
+      if (!downloadTextFile(fileName, jsonText, "application/json")) {
+        setRoutineFeedback({
+          kind: "error",
+          text: "No se pudo exportar: el navegador no descargó el archivo.",
+        });
+        return;
+      }
+      setRoutineFeedback({ kind: "ok", text: `Rutina exportada: ${fileName}` });
+    } catch (err) {
+      console.error("Error exporting routine:", err);
+      setRoutineFeedback({
+        kind: "error",
+        text: "No se pudo exportar: la rutina no se ha podido preparar.",
+      });
+    }
+  };
+
+  // Importar una rutina desde un archivo JSON (F14.6)
+  const handleImportRoutine = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    // Limpiar el selector permite volver a importar el mismo archivo.
+    e.target.value = "";
+    if (!file) return;
+
+    if (file.size > 256 * 1024) {
+      setRoutineFeedback({
+        kind: "error",
+        text: "No se pudo importar: el archivo es demasiado grande (máximo 256 KB).",
+      });
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = async (event) => {
+      try {
+        const text = event.target?.result as string;
+        const routine = importRoutineFromJson(text);
+        await saveRoutine(routine);
+        await loadSavedRoutines();
+        setViewSavedList(true);
+        setRoutineFeedback({
+          kind: "ok",
+          text: `Rutina «${routine.title}» importada: ya está en Mis Rutinas.`,
+        });
+      } catch (err) {
+        console.error("Error importing routine:", err);
+        setRoutineFeedback({
+          kind: "error",
+          text:
+            err instanceof RoutineParseError
+              ? `No se pudo importar: ${err.userMessage}`
+              : "No se pudo importar: El archivo no es una rutina válida.",
+        });
+      }
+    };
+    reader.onerror = () => {
+      setRoutineFeedback({
+        kind: "error",
+        text: "No se pudo importar: no se ha podido leer el archivo.",
+      });
+    };
+    reader.readAsText(file);
+  };
+
   // Presets / Quick Loaders
   const loadPreset = (presetType: "tabata" | "hiit" | "push" | "legs") => {
     haptics.impact();
@@ -393,23 +505,6 @@ export default function CustomWorkoutBuilder({
                 </h2>
               </div>
             </div>
-
-            {savedRoutines.length > 0 && (
-              <button
-                onClick={() => {
-                  haptics.selection();
-                  setViewSavedList(!viewSavedList);
-                }}
-                className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
-                  viewSavedList
-                    ? "bg-primary text-black border-primary font-bold shadow-sm"
-                    : "bg-slate-100 dark:bg-[#131626] text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#181d2e]"
-                }`}
-              >
-                <FolderHeart className="h-3.5 w-3.5" />
-                <span>Mis Rutinas ({savedRoutines.length})</span>
-              </button>
-            )}
           </div>
 
           {/* Routine Name Input */}
@@ -425,6 +520,59 @@ export default function CustomWorkoutBuilder({
               className="w-full rounded-xl border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-black/40 px-3.5 py-2.5 text-sm font-bold text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:border-primary focus:outline-none transition-all"
             />
           </div>
+
+          {/* Mis Rutinas + Importar (F14.6) */}
+          <div className="flex flex-wrap gap-2 mt-1">
+            <button
+              type="button"
+              onClick={() => {
+                haptics.selection();
+                setViewSavedList(!viewSavedList);
+              }}
+              aria-pressed={viewSavedList}
+              className={`fx-press flex h-11 items-center gap-1.5 rounded-xl px-3 text-[13px] font-bold transition-colors cursor-pointer ${
+                viewSavedList
+                  ? "bg-primary text-black shadow-sm"
+                  : "bg-slate-100 dark:bg-[#131626] text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-white/10 hover:bg-slate-200 dark:hover:bg-[#181d2e]"
+              }`}
+            >
+              <FolderHeart className="h-4 w-4" />
+              <span>Mis Rutinas ({savedRoutines.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                haptics.selection();
+                importInputRef.current?.click();
+              }}
+              className="fx-press flex h-11 items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-[#131626] border border-slate-200 dark:border-white/10 px-3 text-[13px] font-bold text-slate-700 dark:text-zinc-300 transition-colors hover:bg-slate-200 dark:hover:bg-[#181d2e] cursor-pointer"
+            >
+              <Upload className="h-4 w-4" />
+              <span>Importar rutina</span>
+            </button>
+          </div>
+
+          <input
+            ref={importInputRef}
+            type="file"
+            accept=".json,application/json"
+            className="hidden"
+            data-testid="routine-import-input"
+            aria-label="Importar rutina desde archivo JSON"
+            onChange={handleImportRoutine}
+          />
+
+          {routineFeedback && (
+            <p
+              role={routineFeedback.kind === "error" ? "alert" : "status"}
+              data-testid="routine-feedback"
+              className={`text-[12px] font-semibold ${
+                routineFeedback.kind === "error" ? "text-danger" : "text-primary"
+              }`}
+            >
+              {routineFeedback.text}
+            </p>
+          )}
 
           {/* Quick Presets Carousel */}
           <div className="flex flex-col gap-1.5 mt-1">
@@ -491,10 +639,15 @@ export default function CustomWorkoutBuilder({
             </div>
 
             <div className="flex flex-col gap-2.5 max-h-64 overflow-y-auto no-scrollbar">
+              {savedRoutines.length === 0 && (
+                <p className="rounded-2xl bg-slate-50 dark:bg-[#131626] p-4 text-center text-[13px] text-slate-600 dark:text-zinc-400">
+                  Aún no tienes rutinas guardadas. Puedes importar una desde un archivo JSON.
+                </p>
+              )}
               {savedRoutines.map((routine) => (
                 <div
                   key={routine.id || routine.title}
-                  className="flex items-center justify-between gap-3 rounded-2xl bg-slate-50 dark:bg-[#131626] p-3 transition-all"
+                  className="flex flex-col gap-3 rounded-2xl bg-slate-50 dark:bg-[#131626] p-3 transition-all sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="h-11 w-11 rounded-xl overflow-hidden bg-scrim/40 flex-shrink-0">
@@ -516,10 +669,10 @@ export default function CustomWorkoutBuilder({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 flex-shrink-0">
+                  <div className="flex items-center justify-end gap-1.5 flex-shrink-0">
                     <button
                       onClick={() => handleLoadSavedRoutine(routine)}
-                      className="rounded-lg bg-primary/15 border-primary/30 px-2.5 py-1 text-[13px] font-bold text-primary hover:bg-primary/25 transition-all cursor-pointer"
+                      className="fx-press flex h-11 items-center rounded-lg bg-primary/15 border-primary/30 px-3 text-[13px] font-bold text-primary hover:bg-primary/25 transition-all cursor-pointer"
                       title="Editar en el constructor"
                     >
                       Cargar
@@ -530,17 +683,28 @@ export default function CustomWorkoutBuilder({
                         startWorkout(routine, "guided", 0);
                         router.push("/workout/guided");
                       }}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-black font-bold transition-colors shadow-sm cursor-pointer"
+                      className="fx-press flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-black font-bold transition-colors shadow-sm cursor-pointer"
                       title="Iniciar Guiado"
+                      aria-label={`Iniciar rutina ${routine.title}`}
                     >
                       <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
                     </button>
                     <button
-                      onClick={() => handleDeleteSaved(routine.id)}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-zinc-400 hover:text-danger hover:bg-danger/10 transition-all cursor-pointer"
-                      title="Eliminar rutina"
+                      onClick={() => handleExportSaved(routine)}
+                      className="fx-press flex h-11 w-11 items-center justify-center rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-zinc-400 hover:text-primary hover:bg-primary/10 transition-all cursor-pointer"
+                      aria-label={`Exportar rutina ${routine.title}`}
+                      data-testid="routine-export"
+                      title="Exportar rutina"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Download className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => handleDeleteSaved(routine.id)}
+                      className="fx-press flex h-11 w-11 items-center justify-center rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-zinc-400 hover:text-danger hover:bg-danger/10 transition-all cursor-pointer"
+                      title="Eliminar rutina"
+                      aria-label={`Eliminar rutina ${routine.title}`}
+                    >
+                      <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
