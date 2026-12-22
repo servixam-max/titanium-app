@@ -1,7 +1,17 @@
 {
-  "generatedAt": "2026-12-21T08:07:28.527Z",
+  "generatedAt": "2026-12-22T08:13:12.030Z",
   "repo": "servixam-max/titanium-app",
   "releases": [
+    {
+      "version": "8.5.93",
+      "name": "FORTIXAM v8.5.93",
+      "publishedAt": "2026-12-22T08:13:11.000Z",
+      "notes": [
+        "docs: plan diario — F14.5 v8.5.92",
+        "feat(rutinas): exportar e importar rutinas propias en JSON"
+      ],
+      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.93"
+    },
     {
       "version": "8.5.92",
       "name": "FORTIXAM v8.5.92",
@@ -105,15 +115,6 @@
         "refactor(ui): barrido total del cian y de las superficies antiguas"
       ],
       "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.82"
-    },
-    {
-      "version": "8.5.81",
-      "name": "FORTIXAM v8.5.81",
-      "publishedAt": "2026-12-15T16:38:06.000Z",
-      "notes": [
-        "feat(ui): piel de cartel en toda la app, volt global y botones con canto"
-      ],
-      "url": "https://github.com/servixam-max/titanium-app/releases/tag/v8.5.81"
     }
   ]
 }
