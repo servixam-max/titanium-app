@@ -91,7 +91,7 @@ export class RoutineParseError extends Error {
   }
 }
 
-const MUSCLE_CATEGORIES: MuscleCategory[] = [
+export const MUSCLE_CATEGORIES: MuscleCategory[] = [
   "chest",
   "back",
   "shoulders",
@@ -105,9 +105,9 @@ const MUSCLE_CATEGORIES: MuscleCategory[] = [
   "arms",
 ];
 
-const EQUIPMENT_TYPES: EquipmentType[] = ["dumbbells", "bodyweight", "both"];
+export const EQUIPMENT_TYPES: EquipmentType[] = ["dumbbells", "bodyweight", "both"];
 
-const DIFFICULTIES: Difficulty[] = ["Principiante", "Intermedio", "Avanzado", "Cardio HIIT"];
+export const DIFFICULTIES: Difficulty[] = ["Principiante", "Intermedio", "Avanzado", "Cardio HIIT"];
 
 /** Igual que el constructor: un ejercicio es HIIT si trabaja por tiempo. */
 export function isHiitExercise(exercise: Exercise): boolean {

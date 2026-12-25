@@ -705,11 +705,14 @@ export async function saveSyncState(state: SyncState): Promise<void> {
 // Routines / Exercises (local edits and community clones)
 // =========================================================
 
-export async function saveRoutine(routine: Routine): Promise<void> {
+/** Aviso para que «Mis Rutinas» se recargue tras restaurar una copia (F15.1). */
+export const ROUTINES_CHANGED_EVENT = "fortixam:routines-changed";
+
+export async function saveRoutine(routine: Routine, targetUserId?: string): Promise<void> {
   const version = (routine.version || 0) + 1;
   const enriched: Routine = {
     ...routine,
-    ownerUserId: routine.ownerUserId || getActiveUserId() || "xam-seed-id",
+    ownerUserId: targetUserId || routine.ownerUserId || getActiveUserId() || "xam-seed-id",
     clientId: getClientId(),
     createdAt: routine.createdAt || nowIso(),
     modifiedAt: nowIso(),

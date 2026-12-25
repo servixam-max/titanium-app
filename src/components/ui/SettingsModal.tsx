@@ -52,7 +52,15 @@ import {
   requestInstallPermission,
   startInAppUpdate,
 } from "@/lib/app-updater";
-import { getSessions, saveSession, getWeights, saveWeight } from "@/lib/db";
+import {
+  getSessions,
+  saveSession,
+  getWeights,
+  saveWeight,
+  getRoutines,
+  saveRoutine,
+  ROUTINES_CHANGED_EVENT,
+} from "@/lib/db";
 import UserAvatar from "./UserAvatar";
 import ChangelogList from "@/components/ui/ChangelogList";
 import TrainingReminderSection from "@/components/ui/TrainingReminderSection";
@@ -64,6 +72,7 @@ import {
   parseBackupJson,
   backupFileName,
   mergeLastExerciseWeights,
+  planRoutineRestore,
   restoreSummary,
   BackupParseError,
 } from "@/lib/backup";
@@ -182,6 +191,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
       setSyncMsg("Generando copia de seguridad...");
       const userSessions = await getSessions(currentUser?.id);
       const userWeights = await getWeights(currentUser?.id);
+      const userRoutines = await getRoutines(currentUser?.id);
       const payload = buildBackupPayload({
         version: APP_VERSION.version,
         user: {
@@ -192,6 +202,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
         sessions: userSessions,
         weights: userWeights,
         lastExerciseWeights: useAppStore.getState().lastExerciseWeights,
+        routines: userRoutines,
       });
 
       const jsonStr = JSON.stringify(payload, null, 2);
@@ -256,6 +267,21 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
           weightCount++;
         }
 
+        // Rutinas propias (F15.1): vuelven a «Mis Rutinas» sin duplicar las que
+        // ya estén en este dispositivo; el resumen dice cuántas entraron.
+        const existingRoutines = await getRoutines(targetUserId);
+        const routinePlan = planRoutineRestore({
+          incoming: backup.routines,
+          existing: existingRoutines,
+          ownerUserId: targetUserId,
+        });
+        for (const routine of routinePlan.toSave) {
+          await saveRoutine(routine, targetUserId);
+        }
+        if (routinePlan.added > 0) {
+          window.dispatchEvent(new CustomEvent(ROUTINES_CHANGED_EVENT));
+        }
+
         // "Última marca por ejercicio": lo que ya hay en este dispositivo no se
         // pisa (puede ser más reciente); lo que falta se rellena desde el archivo.
         const merged = mergeLastExerciseWeights(
@@ -270,6 +296,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
           restoreSummary({
             sessions: sessionCount,
             weights: weightCount,
+            routines: routinePlan.added,
             lastWeights: Object.keys(backup.lastExerciseWeights).length,
           }),
         );

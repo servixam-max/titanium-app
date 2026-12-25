@@ -28,7 +28,7 @@ import {
 import { Capacitor } from "@capacitor/core";
 import { Exercise, Routine, TrainingMode, MuscleCategory, EquipmentType } from "@/lib/types";
 import { useAppStore } from "@/lib/store";
-import { saveRoutine, getRoutines, deleteRoutine, nowIso } from "@/lib/db";
+import { saveRoutine, getRoutines, deleteRoutine, nowIso, ROUTINES_CHANGED_EVENT } from "@/lib/db";
 import { haptics } from "@/lib/haptics";
 import { filterCatalog } from "@/lib/catalog-filter";
 import { downloadTextFile, saveTextFileViaShare } from "@/lib/backup-save";
@@ -119,6 +119,15 @@ export default function CustomWorkoutBuilder({
 
   useEffect(() => {
     loadSavedRoutines();
+  }, [loadSavedRoutines]);
+
+  // Tras restaurar una copia de seguridad (F15.1), la lista se recarga sola.
+  useEffect(() => {
+    const reload = () => {
+      void loadSavedRoutines();
+    };
+    window.addEventListener(ROUTINES_CHANGED_EVENT, reload);
+    return () => window.removeEventListener(ROUTINES_CHANGED_EVENT, reload);
   }, [loadSavedRoutines]);
 
   // Filter exercises

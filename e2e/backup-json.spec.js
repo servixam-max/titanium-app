@@ -176,11 +176,112 @@ test.describe('Copia de seguridad JSON (F3.1)', () => {
     expect(json.app).toBe('FORTIXAM');
     expect(Array.isArray(json.sessions)).toBe(true);
     expect(Array.isArray(json.weights)).toBe(true);
+    expect(Array.isArray(json.routines)).toBe(true);
     expect(json.sessions.some((s) => s.id === 'backup-session-1')).toBe(true);
     expect(json.weights.some((w) => w.id === 'backup-weight-1')).toBe(true);
     expect(json.lastExerciseWeights['e2e-curl']).toBe(16);
 
     // El aviso de éxito en pantalla
     await expect(page.getByText(/¡Copia de seguridad descargada!/)).toBeVisible();
+  });
+});
+
+test.describe('Copia de seguridad y rutinas propias (F15.1)', () => {
+  const CREADOR = 'input[placeholder*="Tabata Quemagrasa"]';
+
+  test('exportar la copia, borrar la rutina y restaurarla vuelve a «Mis Rutinas»', async ({
+    page,
+  }) => {
+    await seedSession(page);
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(600);
+
+    // 1. Una rutina propia creada en el constructor.
+    const tabCrear = page.locator('[role="tab"]:has-text("Crear")').first();
+    await expect(tabCrear).toBeVisible({ timeout: 8000 });
+    await tabCrear.click({ force: true });
+    await expect(page.locator(CREADOR).first()).toBeVisible({ timeout: 8000 });
+    await page.locator(CREADOR).first().fill('Rutina en la Copia');
+    for (let i = 0; i < 2; i++) {
+      await page.getByRole('button', { name: 'Añadir', exact: true }).first().click({ force: true });
+    }
+    await page.getByRole('button', { name: 'Guardar', exact: true }).click();
+    await expect(page.getByText('¡Rutina guardada en Mis Rutinas!')).toBeVisible({ timeout: 8000 });
+
+    // 2. La copia de seguridad incluye la rutina.
+    await page.locator('button[aria-label*="Ajustes"]').first().click();
+    await expect(page.getByText('Copias de Seguridad Locales')).toBeVisible({ timeout: 8000 });
+    const [descarga] = await Promise.all([
+      page.waitForEvent('download', { timeout: 15_000 }),
+      page.getByRole('button', { name: /Exportar Copia de Seguridad \(JSON\)/ }).click(),
+    ]);
+    const stream = await descarga.createReadStream();
+    const chunks = [];
+    for await (const chunk of stream) chunks.push(chunk);
+    const copia = Buffer.concat(chunks);
+    const json = JSON.parse(copia.toString('utf8'));
+    expect(json.routines).toHaveLength(1);
+    expect(json.routines[0].title).toBe('Rutina en la Copia');
+    expect(json.routines[0].exercises).toHaveLength(2);
+
+    // 3. Se borra la rutina: ya no está en «Mis Rutinas».
+    await page.getByRole('button', { name: 'Cerrar ajustes' }).click();
+    await page.getByRole('button', { name: /Mis Rutinas \(/ }).click();
+    await expect(page.getByText('Tus Rutinas Guardadas', { exact: false })).toBeVisible({
+      timeout: 8000,
+    });
+    page.once('dialog', (dialog) => dialog.accept());
+    await page
+      .getByRole('button', { name: 'Eliminar rutina Rutina en la Copia', exact: true })
+      .click();
+    await expect(page.getByRole('button', { name: /Mis Rutinas \(0\)/ })).toBeVisible({
+      timeout: 8000,
+    });
+
+    // 4. Restaurar la copia la devuelve a «Mis Rutinas» y el resumen lo dice.
+    await page.locator('button[aria-label*="Ajustes"]').first().click();
+    await expect(page.getByText('Copias de Seguridad Locales')).toBeVisible({ timeout: 8000 });
+    await page.getByLabel('Restaurar Copia de Seguridad').setInputFiles({
+      name: 'fortixam-backup-e2e.json',
+      mimeType: 'application/json',
+      buffer: copia,
+    });
+    await expect(
+      page.getByText(/¡Datos restaurados! 1 rutina\./),
+    ).toBeVisible({ timeout: 10_000 });
+
+    await page.getByRole('button', { name: 'Cerrar ajustes' }).click();
+    await expect(page.getByRole('button', { name: /Mis Rutinas \(1\)/ })).toBeVisible({
+      timeout: 8000,
+    });
+    const iniciar = page.getByRole('button', {
+      name: 'Iniciar rutina Rutina en la Copia',
+      exact: true,
+    });
+    await expect(iniciar).toBeVisible({ timeout: 8000 });
+    await expect(
+      page.getByRole('button', { name: 'Exportar rutina Rutina en la Copia', exact: true }),
+    ).toBeVisible();
+
+    // 5. Restaurar la misma copia otra vez no la duplica.
+    await page.locator('button[aria-label*="Ajustes"]').first().click();
+    await expect(page.getByText('Copias de Seguridad Locales')).toBeVisible({ timeout: 8000 });
+    await page.getByLabel('Restaurar Copia de Seguridad').setInputFiles({
+      name: 'fortixam-backup-e2e.json',
+      mimeType: 'application/json',
+      buffer: copia,
+    });
+    await expect(page.getByText(/No había nada que restaurar\./)).toBeVisible({ timeout: 10_000 });
+    await page.getByRole('button', { name: 'Cerrar ajustes' }).click();
+    await expect(page.getByRole('button', { name: /Mis Rutinas \(1\)/ })).toBeVisible({
+      timeout: 8000,
+    });
+
+    // 6. La rutina restaurada está lista para empezar.
+    await page
+      .getByRole('button', { name: 'Iniciar rutina Rutina en la Copia', exact: true })
+      .click();
+    await expect(page).toHaveURL(/\/workout\/guided$/);
   });
 });
