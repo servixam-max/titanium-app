@@ -25,9 +25,7 @@ import {
   resetUserPassword,
   getActiveUser,
   getAllAccounts,
-  SEED_USER,
-  setActiveUserId,
-  markExplicitlyAuthenticated,
+  loginAsGuest,
 } from "@/lib/auth";
 import { getServerUrl, detectActiveServer } from "@/lib/api-config";
 import {
@@ -129,6 +127,21 @@ export default function AuthModal() {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleGuestLogin = () => {
+    setErrorMsg("");
+    setSuccessMsg("");
+    const res = loginAsGuest();
+    if (!res.success || !res.user) {
+      haptics.error();
+      setErrorMsg(res.error || "No se pudo entrar como invitado");
+      return;
+    }
+    haptics.success();
+    playExerciseStart();
+    // Perfil local-only: no se llama a syncNow() ni se crean tokens.
+    setCurrentUser(res.user);
   };
 
   const handleRegister = async (e: React.FormEvent) => {
@@ -433,17 +446,11 @@ export default function AuthModal() {
 
             <button
               type="button"
-              onClick={() => {
-                haptics.success();
-                playExerciseStart();
-                markExplicitlyAuthenticated(true);
-                setActiveUserId(SEED_USER.id);
-                setCurrentUser(SEED_USER);
-              }}
+              onClick={handleGuestLogin}
               className="fx-inset fx-press flex h-[50px] w-full items-center justify-center gap-2 text-[15px] font-semibold text-foreground"
             >
               <Zap className="w-3.5 h-3.5 text-primary fill-primary" />
-              Entrar en Modo Offline (Sin Servidor)
+              Entrar como invitado en este dispositivo
             </button>
 
             <button

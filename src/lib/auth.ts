@@ -11,6 +11,17 @@ const REFRESH_TOKEN_KEY = "fortixam_refresh_token";
 const SERVER_USER_KEY = "fortixam_server_user";
 const EXPLICIT_AUTH_KEY = "fortixam_explicit_auth_v1";
 
+// Perfil invitado local-only: una identidad por instalación, generada con
+// aleatoriedad criptográfica y guardada en localStorage. Nunca se sincroniza.
+const GUEST_USER_KEY = "fortixam_guest_profile_v1";
+const GUEST_ID_PREFIX = "guest_";
+
+// Hash del registro seed legacy XAM (contraseña por defecto conocida).
+// No es una credencial utilizable: solo sirve para detectar y revocar ese
+// registro antiguo sin borrar la cuenta ni sus datos locales.
+const LEGACY_XAM_ID = "xam-seed-id";
+const LEGACY_DEFAULT_XAM_PASSWORD_HASH = "h_qw3src_8";
+
 export function isExplicitlyAuthenticated(): boolean {
   if (typeof window === "undefined") return false;
   return (
@@ -39,7 +50,9 @@ export interface AuthResult {
   error?: string;
 }
 
-function hashPassword(password: string): string {
+// Hash local legacy. No es un algoritmo seguro; se conserva para poder
+// validar las cuentas offline ya existentes. Exportado para migraciones/tests.
+export function hashPassword(password: string): string {
   let hash = 0;
   for (let i = 0; i < password.length; i++) {
     const char = password.charCodeAt(i);
@@ -48,21 +61,6 @@ function hashPassword(password: string): string {
   }
   return `h_${Math.abs(hash).toString(36)}_${password.length}`;
 }
-
-export const SEED_USER: UserAccount = {
-  id: "xam-seed-id",
-  clientId: "offline",
-  ownerUserId: "xam-seed-id",
-  username: "XAM",
-  email: "servixam@gmail.com",
-  passwordHash: hashPassword("MUSHROOM"),
-  createdAt: "2026-05-01T00:00:00.000Z",
-  modifiedAt: "2026-05-01T00:00:00.000Z",
-  lastLogin: new Date().toISOString(),
-  version: 1,
-  avatarColor: "#10B981",
-  authProvider: "local",
-};
 
 export function getActiveUserId(): string | null {
   if (typeof window === "undefined") return null;
@@ -257,22 +255,65 @@ async function serverRegister(username: string, email: string, password: string)
 }
 
 // Legacy offline account helpers (fallback)
+function isLegacyXamAccount(account: UserAccount): boolean {
+  if (!account || typeof account !== "object") return false;
+  if (account.id === LEGACY_XAM_ID) return true;
+  return typeof account.username === "string" && account.username.trim().toUpperCase() === "XAM";
+}
+
+/**
+ * Sesión legacy XAM que ya no puede considerarse autenticada: conserva la
+ * credencial por defecto conocida o se quedó sin hash tras la revocación.
+ * Las sesiones de servidor solo se invalidan si son del registro seed
+ * (id "xam-seed-id"); las cuentas reales del backend siguen vigentes.
+ */
+function isRevokedLegacySession(user: UserAccount): boolean {
+  if (!user || typeof user !== "object") return false;
+  if (user.clientId === "server") return user.id === LEGACY_XAM_ID;
+  if (user.clientId !== "offline" || !isLegacyXamAccount(user)) return false;
+  return (
+    user.passwordHash === LEGACY_DEFAULT_XAM_PASSWORD_HASH ||
+    typeof user.passwordHash !== "string" ||
+    user.passwordHash.length === 0
+  );
+}
+
+/**
+ * Revoca la credencial por defecto conocida del registro seed XAM.
+ * No borra la cuenta (su id referencia entrenamiento/progreso local) ni toca
+ * hashes que el usuario ya haya cambiado.
+ */
+function revokeLegacyDefaultCredential(accounts: UserAccount[]): {
+  accounts: UserAccount[];
+  changed: boolean;
+} {
+  let changed = false;
+  const next = accounts.map((account) => {
+    if (!isLegacyXamAccount(account)) return account;
+    if (account.passwordHash !== LEGACY_DEFAULT_XAM_PASSWORD_HASH) return account;
+    changed = true;
+    return { ...account, passwordHash: "" };
+  });
+  return { accounts: next, changed };
+}
+
 export function getLegacyAccounts(): UserAccount[] {
-  if (typeof window === "undefined") return [SEED_USER];
+  if (typeof window === "undefined") return [];
   try {
     const raw = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
-    if (!raw) {
-      saveLegacyAccounts([SEED_USER]);
-      return [SEED_USER];
-    }
-    const accounts: UserAccount[] = JSON.parse(raw);
-    if (!accounts.some((a) => a.username.toUpperCase() === "XAM")) {
-      accounts.unshift(SEED_USER);
-      saveLegacyAccounts(accounts);
-    }
-    return accounts;
+    // Instalación limpia: no se inyecta ninguna cuenta compartida/seed.
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const accounts = parsed.filter(
+      (item): item is UserAccount =>
+        Boolean(item) && typeof item === "object" && typeof (item as UserAccount).id === "string",
+    );
+    const migrated = revokeLegacyDefaultCredential(accounts);
+    if (migrated.changed) saveLegacyAccounts(migrated.accounts);
+    return migrated.accounts;
   } catch {
-    return [SEED_USER];
+    return [];
   }
 }
 
@@ -289,10 +330,14 @@ function offlineLogin(usernameOrEmail: string, passwordPlain: string): AuthResul
   );
   if (!user) return { success: false, error: "No existe cuenta offline con esos datos." };
 
-  const isSeed = user.id === SEED_USER.id || user.username.toUpperCase() === "XAM";
-  const passMatch =
-    user.passwordHash === hashPassword(passwordPlain) ||
-    (isSeed && (passwordPlain === "MUSHROOM" || passwordPlain.toLowerCase() === "mushroom"));
+  // Sin atajos: una cuenta sin hash almacenado no tiene credencial válida y
+  // nunca puede iniciar sesión (incluye el registro legacy XAM revocado).
+  if (typeof user.passwordHash !== "string" || user.passwordHash.length === 0) {
+    return { success: false, error: "Contraseña incorrecta." };
+  }
+
+  // Sin atajos: se compara únicamente contra el hash almacenado de la cuenta.
+  const passMatch = user.passwordHash === hashPassword(passwordPlain);
 
   if (!passMatch) {
     return { success: false, error: "Contraseña incorrecta." };
@@ -334,9 +379,102 @@ function offlineRegister(username: string, email: string, passwordPlain: string)
   return { success: true, user };
 }
 
-export async function loginUser(usernameOrEmail: string, passwordPlain: string): Promise<AuthResult> {
-  const cleanInput = usernameOrEmail.trim().toLowerCase();
+function randomGuestId(): string {
+  const cryptoApi = typeof globalThis !== "undefined" ? globalThis.crypto : undefined;
+  if (cryptoApi && typeof cryptoApi.randomUUID === "function") {
+    return `${GUEST_ID_PREFIX}${cryptoApi.randomUUID()}`;
+  }
+  if (cryptoApi && typeof cryptoApi.getRandomValues === "function") {
+    const bytes = new Uint8Array(24);
+    cryptoApi.getRandomValues(bytes);
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    return `${GUEST_ID_PREFIX}${hex}`;
+  }
+  throw new Error("No hay fuente criptográfica disponible para crear el perfil invitado.");
+}
 
+export function isGuestUser(user: UserAccount | null | undefined): boolean {
+  return Boolean(user && typeof user.id === "string" && user.id.startsWith(GUEST_ID_PREFIX));
+}
+
+/** ¿La sesión activa es el perfil invitado local-only de esta instalación? */
+export function isGuestSession(): boolean {
+  return isGuestUser(getActiveUser());
+}
+
+/**
+ * Devuelve el invitado guardado en esta instalación, sin crearlo.
+ * El id es único por dispositivo y estable entre arranques.
+ */
+export function getGuestUser(): UserAccount | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(GUEST_USER_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+    const user = parsed as UserAccount;
+    return isGuestUser(user) ? user : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Crea (una sola vez por instalación) el perfil invitado local. */
+function getOrCreateGuestUser(): UserAccount {
+  const existing = getGuestUser();
+  if (existing) return existing;
+
+  const now = new Date().toISOString();
+  const id = randomGuestId();
+  const user: UserAccount = {
+    id,
+    clientId: "offline",
+    ownerUserId: id,
+    username: "Invitado",
+    email: `${id}@invitado.local`,
+    passwordHash: "",
+    avatarColor: "#64748B",
+    createdAt: now,
+    modifiedAt: now,
+    lastLogin: now,
+    version: 1,
+    authProvider: "local",
+  };
+  localStorage.setItem(GUEST_USER_KEY, JSON.stringify(user));
+  return user;
+}
+
+/**
+ * Entra como invitado: identidad local-only, sin credencial y sin servidor.
+ * Limpia cualquier token/usuario de servidor previo y persiste la selección
+ * para que al reabrir la app se recupere el mismo invitado.
+ */
+export function loginAsGuest(): AuthResult {
+  if (typeof window === "undefined") {
+    return { success: false, error: "El modo invitado solo está disponible en la app." };
+  }
+  try {
+    // Nunca heredar una sesión de servidor (tokens, refresh o usuario remoto).
+    clearTokens();
+    setActiveUserId(null);
+    const guest = getOrCreateGuestUser();
+    const now = new Date().toISOString();
+    const activeGuest: UserAccount = { ...guest, lastLogin: now, modifiedAt: now };
+    localStorage.setItem(GUEST_USER_KEY, JSON.stringify(activeGuest));
+    setActiveUserId(activeGuest.id);
+    setServerUser(null);
+    markExplicitlyAuthenticated(true);
+    return { success: true, user: activeGuest };
+  } catch (err) {
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "No se pudo crear el perfil invitado.",
+    };
+  }
+}
+
+export async function loginUser(usernameOrEmail: string, passwordPlain: string): Promise<AuthResult> {
   // On native mobile app, auto-detect active server if possible
   if (isNativeApp()) {
     try {
@@ -361,21 +499,10 @@ export async function loginUser(usernameOrEmail: string, passwordPlain: string):
   const offline = offlineLogin(usernameOrEmail, passwordPlain);
   if (offline.success) return offline;
 
-  // 3. If default seed user credentials matched
-  if (cleanInput === "xam" || cleanInput === "servixam@gmail.com") {
-    if (passwordPlain === "MUSHROOM" || passwordPlain.toLowerCase() === "mushroom") {
-      setActiveUserId(SEED_USER.id);
-      setServerUser(SEED_USER);
-      markExplicitlyAuthenticated(true);
-      return { success: true, user: SEED_USER };
-    }
-    return { success: false, error: "Contraseña incorrecta." };
-  }
-
-  // 4. Return offline error rather than misleading "Sin conexión con el servidor"
+  // 3. Return offline error rather than misleading "Sin conexión con el servidor"
   return {
     success: false,
-    error: offline.error || "No existe cuenta offline con esos datos. Pulsa 'CREAR CUENTA' o 'Entrar sin conexión'.",
+    error: offline.error || "No existe cuenta offline con esos datos. Pulsa 'CREAR CUENTA' o 'Entrar como invitado'.",
   };
 }
 
@@ -413,14 +540,33 @@ export function getActiveUser(): UserAccount | null {
 
   // 1. Check server user
   const serverUser = getServerUser();
-  if (serverUser) return serverUser;
+  if (serverUser) {
+    if (isRevokedLegacySession(serverUser)) {
+      // Sesión antigua del seed XAM: no debe sobrevivir a la revocación.
+      clearTokens();
+      setActiveUserId(null);
+      markExplicitlyAuthenticated(false);
+    } else {
+      return serverUser;
+    }
+  }
 
-  // 2. Check active user ID in local legacy accounts
+  // 2. Check active user ID (invitado local o cuenta legacy)
   const activeId = getActiveUserId();
-  const accounts = getLegacyAccounts();
   if (activeId) {
+    const guest = getGuestUser();
+    if (guest && guest.id === activeId) return guest;
+    const accounts = getLegacyAccounts();
     const found = accounts.find((a) => a.id === activeId);
-    if (found) return found;
+    if (found) {
+      // Una cuenta sin hash está revocada y no mantiene la sesión abierta.
+      if (!found.passwordHash) {
+        setActiveUserId(null);
+        markExplicitlyAuthenticated(false);
+        return null;
+      }
+      return found;
+    }
   }
 
   return null;
@@ -440,6 +586,11 @@ export function resetUserPassword(
   const accounts = getLegacyAccounts();
   const idx = accounts.findIndex((a) => a.email.toLowerCase() === cleanEmail);
   if (idx === -1) return { success: false, error: "No se encontró cuenta offline con este correo." };
+  if (!accounts[idx].passwordHash) {
+    // Cuentas revocadas (seed legacy sin credencial) no se pueden reactivar
+    // por el flujo local de recuperación.
+    return { success: false, error: "Esta cuenta local está desactivada. Crea una cuenta nueva." };
+  }
   if (!verificationCode || verificationCode.trim().length !== 6) {
     return { success: false, error: "Debes ingresar el código de verificación de 6 dígitos." };
   }

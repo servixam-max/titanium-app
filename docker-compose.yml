@@ -49,8 +49,11 @@ services:
       DATABASE_NAME: ${DATABASE_NAME:-titanium}
       DATABASE_USER: ${DATABASE_USER:-titanium}
       DATABASE_PASSWORD: ${DATABASE_PASSWORD:-titanium123}
-      JWT_SECRET: ${JWT_SECRET:-fortixam_secret_jwt_key_2026_production_safe}
-      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-fortixam_refresh_secret_key_2026_production_safe}
+      # JWT: definición obligatoria de DOS secretos independientes en el entorno
+      # (JWT_SECRET y JWT_REFRESH_SECRET), de al menos 32 caracteres. Si faltan,
+      # se resuelven a vacío y el servidor falla cerrado en producción.
+      JWT_SECRET: ${JWT_SECRET:-}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-}
       NEXT_TELEMETRY_DISABLED: "1"
     ports:
       - "${WEB_PORT:-3001}:3000"

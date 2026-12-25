@@ -85,7 +85,7 @@ test.describe("Repetir un entreno del historial", () => {
     });
     await page.goto("/history");
     await page.waitForLoadState("networkidle");
-    const offline = page.getByRole("button", { name: /Modo Offline/i });
+    const offline = page.getByRole("button", { name: /invitado/i });
     if (await offline.count()) {
       await offline.first().click();
       await page.waitForTimeout(900);

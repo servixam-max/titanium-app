@@ -50,10 +50,9 @@ export async function POST(req: NextRequest) {
     }
 
     const user = result.rows[0];
-    const isSeedUser = user.username.toUpperCase() === "XAM";
-    const passMatches =
-      verifyPassword(password, user.password_hash) ||
-      (isSeedUser && (password === "MUSHROOM" || password.toLowerCase() === "mushroom"));
+    // Sin atajos: cualquier cuenta (incluidas las seed tipo XAM) solo entra si
+    // la contraseña coincide con el hash bcrypt guardado en la base de datos.
+    const passMatches = verifyPassword(password, user.password_hash);
 
     if (!passMatches) {
       return NextResponse.json({ error: "Usuario o contraseña incorrectos" }, { status: 401 });

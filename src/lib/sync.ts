@@ -10,7 +10,7 @@ import {
   nowIso,
   getClientId,
 } from "./db";
-import { fetchWithAuth, getActiveUserId } from "./auth";
+import { fetchWithAuth, getActiveUserId, isGuestSession } from "./auth";
 import { mergeEntity, resolveQueueItem } from "./sync-merge";
 import {
   SyncState,
@@ -163,6 +163,12 @@ export async function applyServerChanges(serverChanges: ServerChange[]): Promise
 }
 
 export async function syncNow(): Promise<SyncOutcome> {
+  // El invitado es una identidad local-only: no se habla con el servidor ni
+  // se envía ningún dato de entrenamiento.
+  if (isGuestSession()) {
+    return { ok: true, applied: 0, received: 0, skipped: 0 };
+  }
+
   const state = (await getSyncState()) || buildState();
   await saveSyncState({ ...state, status: "syncing", error: undefined });
 
