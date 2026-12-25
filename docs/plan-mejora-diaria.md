@@ -831,7 +831,7 @@ Estas tareas miran el artefacto, no el código fuente.
 > se pueda deshacer, que viajen todas juntas y que se encuentren cuando se
 > acumulan.
 
-- [ ] **F15.1** **La copia de seguridad se lleva también tus rutinas**: hoy
+- [x] **F15.1** **La copia de seguridad se lleva también tus rutinas**: hoy
   «Exportar Copia de Seguridad» guarda entrenamientos, pesajes y marcas por
   ejercicio, pero una rutina propia del constructor se pierde al restaurar en
   otro móvil. El archivo debe incluir las rutinas propias y al restaurarlo
@@ -841,6 +841,19 @@ Estas tareas miran el artefacto, no el código fuente.
   *(Criterio: crear una rutina, exportar la copia, borrarla y restaurar la copia
   la deja en «Mis Rutinas» igual y lista para empezar; una copia sin rutinas no
   rompe la restauración.)*
+  *(v8.5.94 · `src/lib/backup.ts` añade `routines` al archivo —las rutinas
+  propias del constructor y las importadas— y las valida al leer: las copias
+  antiguas sin `routines` siguen restaurándose igual, una copia solo con
+  rutinas ya no se rechaza como vacía y una rutina con ejercicios incompletos
+  se sanea o se descarta sin romper el resto. Al restaurar,
+  `planRoutineRestore` las guarda con el dueño de este dispositivo para que
+  vuelvan a «Mis Rutinas» sin duplicar las que ya estén (mismo id o mismo
+  contenido), el resumen dice cuántas rutinas entraron («1 rutina», «2
+  rutinas») y la lista se recarga sola con `ROUTINES_CHANGED_EVENT`. 8 pruebas
+  nuevas de lógica llevan Vitest a 916; `e2e/backup-json.spec.js` 5/5 en
+  escritorio y móvil: crear la rutina, exportar la copia, borrarla, restaurarla
+  y verla igual y lista para iniciar, y una segunda restauración no la
+  duplica.)*
 
 - [ ] **F15.2** **Duplicar una rutina guardada**: para variar un día sin
   estropear el original, cada rutina de «Mis Rutinas» debe poder duplicarse en
@@ -964,3 +977,4 @@ justo debajo y se documenta el motivo.
 | v8.5.91 | F14.4 | **Pruebas visuales que sujeten el rediseño**: Inicio, Hoy, Estadísticas y Peso se capturan a 390 × 844 con reloj fijado y datos de ejemplo, en claro y oscuro, y se comparan contra 8 referencias PNG que solo escribe el propio test (`npm run test:visual:update`), nunca a mano. El comparador (`scripts/lib/visual-diff.mjs`) reduce al 25 %, desenfoca 4 px y mide distancia YIQ por píxel, así que un botón que cambia de color o un bloque que se desplaza rompen la prueba mientras que un número distinto o un párrafo movido no pasan el umbral; las 7 pruebas de `src/lib/visual-diff.test.ts` fijan ese comportamiento. `.github/workflows/visual.yml` lo corre en cada push a `main` y pull request y, si falta Chromium, avisa en anotación, resumen del job y `test-results/visual-skip.txt` en vez de saltarse en silencio. `npm run verify` 3/3 en verde con 850 pruebas en Vitest (80 archivos) y `npm run test:visual` 8/8 en 6,8 s. |
 | v8.5.92 | F14.5 | **Cuenta atrás del descanso en la notificación**: durante el descanso la notificación del entreno muestra los segundos restantes en formato `m:ss` actualizados cada segundo y, al acabar, pasa al texto de la serie en vez de quedarse en «0:00»; al cambiar de serie el contador se reinicia con `update` sobre la misma notificación, sin volver a crearla. `textoDescansoNotificacion` en `src/lib/workout-control.ts`, suscripción mínima en `WorkoutControlsSync.tsx`; 7 pruebas nuevas de lógica, 3 de componente y 860 en Vitest. |
 | v8.5.93 | F14.6 | **Exportar e importar tus rutinas**: una rutina propia se exporta a un JSON legible —`nombre`, `ejercicios`, `series`, `repeticiones` o `segundos`, `descanso`— y se reimporta con validación (JSON roto, archivo de otra app, copia de seguridad, sin ejercicios o con series/reps inválidas se rechazan con aviso claro). `src/lib/routine-transfer.ts` (22 pruebas), botón de exportar en cada rutina (compartir nativo en el APK, descarga en web) e «Importar rutina» siempre visible; `saveRoutine` completa `ownerUserId` y `createdAt`, así que las rutinas guardadas e importadas aparecen por fin en «Mis Rutinas» y se pueden borrar. 882 pruebas en Vitest y `e2e/routine-export-import.spec.js` 3/3 en escritorio y móvil. |
+| v8.5.94 | F15.1 | **La copia de seguridad se lleva tus rutinas propias**: «Exportar Copia de Seguridad» incluye ya las rutinas del constructor y las importadas en el JSON (`routines`), validadas al leer; las copias antiguas sin rutinas se restauran igual y una copia solo con rutinas deja de rechazarse como vacía. Al restaurar vuelven a «Mis Rutinas» con el dueño de este dispositivo, sin duplicar las que ya estén (mismo id o mismo contenido), el resumen dice cuántas rutinas entraron y la lista se recarga sola. 8 pruebas nuevas (916 en Vitest) y `e2e/backup-json.spec.js` 5/5 en escritorio y móvil. |
